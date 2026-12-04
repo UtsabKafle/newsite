@@ -46,8 +46,8 @@ window.ConsicaElements.lmsPreview = function (layout) {
             <div class="flex items-center gap-4">
               <h1 class="text-xl font-bold text-theme">Dashboard</h1>
               <div class="flex items-center gap-2 border-l border-theme pl-4">
-                <img src="${base}assets/images/logow.png" class="h-4 theme-show-dark opacity-80" alt="">
-                <img src="${base}assets/images/logob.png" class="h-4 theme-show-light opacity-80" alt="">
+                <img src="${base}assets/brand/tile-dark.svg" class="h-4 theme-show-dark opacity-80" alt="">
+                <img src="${base}assets/brand/tile-light.svg" class="h-4 theme-show-light opacity-80" alt="">
                 <span class="text-[11px] font-bold tracking-widest text-theme-muted uppercase">Consica IMS</span>
               </div>
             </div>

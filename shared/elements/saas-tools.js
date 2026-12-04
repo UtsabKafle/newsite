@@ -25,8 +25,8 @@ window.ConsicaElements.saasToolsPreview = function (layout) {
             <div class="w-3 h-3 rounded-full bg-[#28C840]"></div>
           </div>
           <div class="flex items-center gap-2">
-            <img src="${base}assets/images/logow.png" class="h-3.5 theme-show-dark opacity-85" alt="Consica Logo">
-            <img src="${base}assets/images/logob.png" class="h-3.5 theme-show-light opacity-85" alt="Consica Logo">
+            <img src="${base}assets/brand/tile-dark.svg" class="h-3.5 theme-show-dark opacity-85" alt="Consica Logo">
+            <img src="${base}assets/brand/tile-light.svg" class="h-3.5 theme-show-light opacity-85" alt="Consica Logo">
             <span class="text-[11px] font-black tracking-wider text-theme-muted uppercase">Consica Workspace Console</span>
           </div>
           <div class="w-12"></div> <!-- Spacer -->

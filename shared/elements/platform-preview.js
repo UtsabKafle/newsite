@@ -23,8 +23,8 @@ window.ConsicaElements = (function() {
             <div class="w-2.5 h-2.5 rounded-full bg-[#28C840]"></div>
           </div>
           <div class="flex items-center gap-2">
-            <img src="${base}assets/images/logow.png" class="h-3.5 theme-show-dark opacity-80" alt="">
-            <img src="${base}assets/images/logob.png" class="h-3.5 theme-show-light opacity-80" alt="">
+            <img src="${base}assets/brand/tile-dark.svg" class="h-3.5 theme-show-dark opacity-80" alt="">
+            <img src="${base}assets/brand/tile-light.svg" class="h-3.5 theme-show-light opacity-80" alt="">
             <span class="text-[10px] font-bold tracking-widest text-theme-muted uppercase">Consica Platform</span>
           </div>
           <div class="w-12"></div> <!-- Spacer -->

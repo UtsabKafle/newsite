@@ -1,0 +1,34 @@
+/* Consica Labs tokens. Brand colour is the lab teal of the CL mark; saffron, coral and sage are the
+   supporting tonal families. Every fill is a role pair (X / on-X). Never hard-code a colour in a page. */
+:root{
+  color-scheme:light;
+  --primary:#006a60;--on-primary:#ffffff;--primary-c:#c4f0e6;--on-primary-c:#00201c;
+  --secondary:#4a635e;--on-secondary:#ffffff;--secondary-c:#cce8e1;--on-secondary-c:#05201c;
+  --tertiary:#8b5000;--on-tertiary:#ffffff;--tertiary-c:#ffdcbd;--on-tertiary-c:#2c1600;
+  --surface:#f4fbf8;--on-surface:#0e1f1c;--on-var:#3f4946;--outline:#6f7977;--outline-var:#bfc9c5;
+  --sf-lowest:#ffffff;--sf-low:#eef6f3;--sf:#e8f0ed;--sf-high:#e2eae7;--sf-highest:#dce5e2;
+  --float:#ffffff;--ink:#00302a;--on-ink:#d7f7ef;
+  /* tonal families: -c container, -d deep (text on a container), plain = vivid fill */
+  --mint:#4fd1bb;--mint-c:#c4f0e6;--mint-d:#00594f;
+  --saff:#ffb15c;--saff-c:#ffddb8;--saff-d:#7a4500;
+  --coral:#ff8f7e;--coral-c:#ffdad3;--coral-d:#8c1d18;
+  --sage:#b5d56a;--sage-c:#dde9c0;--sage-d:#3f5200;
+  --on-c:#0e1f1c;
+  --display:"Bricolage Grotesque","Poppins",ui-sans-serif,system-ui,sans-serif;
+  --body:"Figtree","Poppins",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r-xs:8px;--r-sm:12px;--r-md:16px;--r-lg:24px;--r-xl:32px;--r-xxl:44px;--r-pill:28px;
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --pad:clamp(20px,4vw,56px);--max:1240px;--gap:clamp(8px,1.6vw,20px);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --primary:#6bdbc8;--on-primary:#00201c;--primary-c:#005048;--on-primary-c:#c4f0e6;
+  --secondary:#b1ccc6;--on-secondary:#1c3530;--secondary-c:#324b47;--on-secondary-c:#cce8e1;
+  --tertiary:#ffb870;--on-tertiary:#4a2800;--tertiary-c:#6a3c00;--on-tertiary-c:#ffdcbd;
+  --surface:#0d1513;--on-surface:#dde5e2;--on-var:#bec9c5;--outline:#899390;--outline-var:#3f4946;
+  --sf-lowest:#111b18;--sf-low:#151f1c;--sf:#1a2522;--sf-high:#243030;--sf-highest:#2f3b38;
+  --float:#1a2522;--ink:#c4f0e6;--on-ink:#00201c;
+  --mint-c:#0b4a42;--mint-d:#8ce8d6;--saff-c:#4d3000;--saff-d:#ffc98a;
+  --coral-c:#5c201a;--coral-d:#ffb4a6;--sage-c:#2f3e10;--sage-d:#cfe68c;
+  --on-c:#dde5e2;
+}

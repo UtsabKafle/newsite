@@ -54,7 +54,7 @@ function getModuleDashboardHTML(m) {
   <link rel="stylesheet" href="../../../../shared/styles/base.css">
   <link rel="stylesheet" href="../../../../shared/styles/animations.css">
   <link rel="stylesheet" href="../../../../shared/styles/theme-overrides.css">
-  <link rel="icon" type="image/png" href="../../../../assets/images/logol.png">
+  <link rel="icon" type="image/svg+xml" href="../../../../assets/icons/favicon.svg">
   <style>
     .static-main { padding-top: var(--nav-height); }
     .static-main section { scroll-margin-top: calc(var(--nav-height) + 1rem); }
@@ -102,8 +102,8 @@ function getModuleDashboardHTML(m) {
       <nav class="max-w-[1600px] mx-auto px-5 lg:px-8 h-14 lg:h-[var(--nav-height)] flex items-center justify-between" aria-label="Main navigation">
         <a href="../../../../index.html" class="flex items-center gap-2.5">
           <span id="main-logo-trigger" class="flex items-center">
-            <img src="../../../../assets/images/logol.png" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light">
-            <img src="../../../../assets/images/logob.png" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark">
+            <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light">
+            <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark">
           </span>
           <span class="font-display font-bold text-base lg:text-lg tracking-tight uppercase">Consica Labs</span>
         </a>
@@ -244,8 +244,8 @@ function getModuleDashboardHTML(m) {
         <div class="grid gap-10 lg:grid-cols-4 lg:gap-12">
           <div class="lg:col-span-2">
             <a href="../../../../index.html" class="flex items-center gap-2.5">
-              <img src="../../../../assets/images/logol.png" alt="Consica Labs" class="h-7 html-logo-light">
-              <img src="../../../../assets/images/logob.png" alt="Consica Labs" class="h-7 html-logo-dark">
+              <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-7 html-logo-light">
+              <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-7 html-logo-dark">
               <span class="font-display font-bold text-xl tracking-tight uppercase">Consica Labs</span>
             </a>
             <p class="mt-3 text-sm text-theme-muted max-w-sm">Software &middot; EdTech &middot; SaaS &middot; Innovation Lab. Building trust through intelligent technology.</p>
@@ -331,7 +331,7 @@ function getChapterHTML(m, c) {
   <link rel="stylesheet" href="../../../../shared/styles/base.css">
   <link rel="stylesheet" href="../../../../shared/styles/animations.css">
   <link rel="stylesheet" href="../../../../shared/styles/theme-overrides.css">
-  <link rel="icon" type="image/png" href="../../../../assets/images/logol.png">
+  <link rel="icon" type="image/svg+xml" href="../../../../assets/icons/favicon.svg">
   <style>
     .static-main { padding-top: var(--nav-height); }
     .static-main section { scroll-margin-top: calc(var(--nav-height) + 1rem); }
@@ -369,8 +369,8 @@ function getChapterHTML(m, c) {
       <nav class="max-w-[1600px] mx-auto px-5 lg:px-8 h-14 lg:h-[var(--nav-height)] flex items-center justify-between" aria-label="Main navigation">
         <a href="../../../../index.html" class="flex items-center gap-2.5">
           <span id="main-logo-trigger" class="flex items-center">
-            <img src="../../../../assets/images/logol.png" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light">
-            <img src="../../../../assets/images/logob.png" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark">
+            <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light">
+            <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark">
           </span>
           <span class="font-display font-bold text-base lg:text-lg tracking-tight uppercase">Consica Labs</span>
         </a>
@@ -708,8 +708,8 @@ function getChapterHTML(m, c) {
         <div class="grid gap-10 lg:grid-cols-4 lg:gap-12">
           <div class="lg:col-span-2">
             <a href="../../../../index.html" class="flex items-center gap-2.5">
-              <img src="../../../../assets/images/logol.png" alt="Consica Labs" class="h-7 html-logo-light">
-              <img src="../../../../assets/images/logob.png" alt="Consica Labs" class="h-7 html-logo-dark">
+              <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-7 html-logo-light">
+              <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-7 html-logo-dark">
               <span class="font-display font-bold text-xl tracking-tight uppercase">Consica Labs</span>
             </a>
             <p class="mt-3 text-sm text-theme-muted max-w-sm">Software &middot; EdTech &middot; SaaS &middot; Innovation Lab. Building trust through intelligent technology.</p>
