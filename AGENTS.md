@@ -148,3 +148,4 @@
 - `shared/lab/js/course.js`: progress in localStorage (`consica-progress`), vocabulary cards, interactive quiz with score, scroll spy.
 - Top bar is always sticky: it condenses and blurs after 12px of scroll and shows a reading progress line (`.bar-prog`).
 - Tools get `shared/lab/css/tool.css` (blue palette override, local logo, Tools pill) via `lessons.mjs`.
+- Preview: https://nikithamal.github.io/consica-labs-preview/ (repo NikitHamal/consica-labs-preview, Pages from main). UtsabKafle/newsite Pages is locked to master and the github-pages environment rejects the NikitHamal branch, so `pages.yml` is manual only. Refresh the preview by copying the tracked site files (no old/, node_modules/, Django files) into that repo and pushing.
