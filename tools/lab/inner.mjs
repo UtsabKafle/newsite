@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { SITE, PRODUCTS, ACADEMY, PACKS } from './data.mjs';
-import { icon } from './layout.mjs';
+import { icon, mark } from './layout.mjs';
 
 const tn = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
 const bg = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
@@ -139,7 +139,7 @@ export function termsPage() {
 
 export function notFoundPage() {
   const body = `<section class="nf"><div>
-  <div class="glyph-big shp shp-cookie"><svg viewBox="86 70 1395 1428" aria-hidden="true"><use href="#cl-mark"/></svg></div>
+  <div class="glyph-big shp shp-cookie">${mark()}</div>
   <h1 class="display">Page not found</h1>
   <a class="btn" href="index.html">Back home ${icon('arrow')}</a>
 </div></section>`;

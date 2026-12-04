@@ -38,7 +38,7 @@ const ICONS = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 };
 export const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
-export const mark = () => '<svg viewBox="86 70 1395 1428" aria-hidden="true"><use href="#cl-mark"/></svg>';
+export const mark = () => '<svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg>';
 
 const D = fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../../assets/icons/logo.svg'), 'utf8').match(/ d="([^"]+)"/)[1];
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="${D}"/></symbol></svg>`;

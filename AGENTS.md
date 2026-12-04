@@ -128,3 +128,10 @@
 - `C:\Users\badhi\AppData\Local\Temp\opencode\fix_module3.js` (15 KB) — Node.js script for module 3 diagram-14 conversion (handles unquoted JS object keys).
 - All 10 module lesson directories (`module1/` through `module10/`) — each with `chapters/` and `diagrams/` subdirectories.
 - `C:\Users\badhi\AppData\Local\Temp\opencode\gen_module2.js` (30 KB) — Node.js generator script for module 2 enhancement: extracts NODES/CONNS/CHALLENGES from old template, adds icons/colors/labels, generates premium self-contained files with particles/tooltips/bezier/sidebar/completion-cards.
+
+## Consica Labs web design system (read before touching marketing pages)
+
+- Material 3 Expressive in the lab teal palette. Tokens: `shared/lab/css/tokens.css` (role pairs, light and dark). Never hard-code a colour. Shapes and springs: `shared/lab/css/shapes.css` (shared point count, so shapes morph).
+- Marketing pages (home, products, packs, terms, 404) are generated: edit `tools/lab/data.mjs`, `home.mjs`, `inner.mjs`, `layout.mjs`, then run `node tools/lab/build.mjs`. Do not hand-edit those HTML files.
+- Brand mark: `assets/icons/logo.svg` (currentColor), themed favicon `assets/icons/favicon.svg` (teal tile in light, mint tile in dark), static tiles in `assets/brand/`. Raster icons and OG card: `node tools/lab/brand-assets.cjs`.
+- Bans: no box shadows, no gradients, no emojis, no live badges, no taglines or helper text, no dashes as punctuation in copy.

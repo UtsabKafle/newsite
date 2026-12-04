@@ -23,7 +23,7 @@ button,input,textarea{font:inherit;color:inherit}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .5s,transform .8s var(--spring-soft);transition-delay:calc(var(--i,0)*70ms)}
 .js .rv.in{opacity:1;transform:none}
 /* shapes */
-.shp{clip-path:var(--shape,var(--shape-cookie));transition:clip-path .8s var(--spring)}
+.shp{--shape:var(--shape-cookie);--alt:var(--shape-flower);clip-path:var(--shape);transition:clip-path .8s var(--spring)}
 .shp-cookie{--shape:var(--shape-cookie);--alt:var(--shape-flower)}
 .shp-sunny{--shape:var(--shape-sunny);--alt:var(--shape-burst)}
 .shp-flower{--shape:var(--shape-flower);--alt:var(--shape-clover)}
