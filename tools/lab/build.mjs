@@ -6,6 +6,8 @@ import { SITE, PRODUCTS } from './data.mjs';
 import { page } from './layout.mjs';
 import { homeBody } from './home.mjs';
 import { productsHubPage, servicesPage, aboutPage, teamPage, labPage, careersPage, contactPage, privacyPage, toolsHubPage } from './company.mjs';
+import { COURSE, modulePage, builderPage } from './course.mjs';
+import { BUILDER } from './builder-data.mjs';
 import { productPage, academyPage, packPage, termsPage, notFoundPage } from './inner.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -28,6 +30,7 @@ const pages = [
   packPage('builder-pack'),
   productsHubPage(), servicesPage(), aboutPage(), teamPage(), labPage(), careersPage(), contactPage(), privacyPage(), toolsHubPage(),
   termsPage(),
+  ...COURSE.map(modulePage), ...BUILDER.map(builderPage),
   notFoundPage(),
 ];
 pages.forEach((p) => write(p.file, page(p)));

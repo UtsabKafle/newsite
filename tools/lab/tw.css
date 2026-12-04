@@ -1,0 +1,11 @@
+/* Source for shared/lab/css/utilities.css (compiled Tailwind utilities used by the chapter markup).
+   Rebuild: npx @tailwindcss/cli -i tools/lab/tw.css -o shared/lab/css/utilities.css --minify */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+@source "../../products/courses/lessons";
+@theme {
+  --color-brand-50:#EAF1FD;--color-brand-100:#D3E2FB;--color-brand-200:#A9C7F7;--color-brand-300:#6F9FEE;--color-brand-400:#3A7BE0;
+  --color-brand-500:#0959C8;--color-brand-600:#0747A3;--color-brand-700:#05367A;--color-brand-800:#032652;--color-brand-900:#021629;
+  --font-display:"Bricolage Grotesque","Figtree",sans-serif;
+  --font-body:"Figtree",sans-serif;
+}

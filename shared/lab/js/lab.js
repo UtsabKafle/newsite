@@ -1,4 +1,4 @@
-/* Consica Labs shared behaviour: theme, hide-on-scroll bar, mega menus, bottom sheet, reveal, contact form. No dependencies. */
+/* Consica Labs shared behaviour: theme, sticky bar, mega menus, bottom sheet, reveal, contact form. No dependencies. */
 (function () {
   var root = document.documentElement;
   var KEY = 'consica-theme';
@@ -28,20 +28,22 @@
   });
   favicon(currentTheme());
 
-  /* ---------- top bar: hide on scroll down, return on scroll up ---------- */
+  /* ---------- top bar: always sticky, condenses once the page scrolls, thin reading progress line ---------- */
   var bar = document.querySelector('.bar');
-  var lastY = window.scrollY;
+  var prog = bar && bar.querySelector('.bar-prog');
+  var ticking = false;
   function onScroll() {
+    ticking = false;
     if (!bar) return;
     var y = window.scrollY;
-    var open = document.querySelector('.dd-btn[aria-expanded="true"]');
-    if (!open && !root.classList.contains('sheet-open')) {
-      if (y > lastY + 6 && y > 160) bar.classList.add('is-hidden');
-      else if (y < lastY - 6 || y < 80) bar.classList.remove('is-hidden');
+    bar.classList.toggle('is-stuck', y > 12);
+    if (prog) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(4) : 0);
     }
-    lastY = y;
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 
   /* ---------- mega menus ---------- */
   var dds = Array.prototype.slice.call(document.querySelectorAll('.dd-btn'));

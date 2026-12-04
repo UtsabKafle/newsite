@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f8ff">
-<title>Chapter 12: Responsive Web Design | Consica Academy</title>
-<meta name="description" content="Chapter 12: Responsive Web Design. Developing pages that adjust to mobile and tablet grids">
+<title>Responsive Web Design | Building Websites | Consica Academy</title>
+<meta name="description" content="Developing pages that adjust to mobile and tablet grids">
 <link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module6/chapter-12-responsive-web-design.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module6/chapter-12-responsive-web-design.html"><meta property="og:title" content="Chapter 12: Responsive Web Design | Consica Academy"><meta property="og:description" content="Chapter 12: Responsive Web Design. Developing pages that adjust to mobile and tablet grids"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module6/chapter-12-responsive-web-design.html"><meta property="og:title" content="Responsive Web Design | Building Websites | Consica Academy"><meta property="og:description" content="Developing pages that adjust to mobile and tablet grids"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
 <link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -21,38 +21,10 @@
 <link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/base.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{brand:{DEFAULT:'#0959C8',50:'#EAF1FD',100:'#D3E2FB',200:'#A9C7F7',300:'#6F9FEE',400:'#3A7BE0',500:'#0959C8',600:'#0747A3',700:'#05367A',800:'#032652',900:'#021629'},surface:{dark:'#0b1017',darker:'#0b1017'}},fontFamily:{display:['Bricolage Grotesque','Figtree','sans-serif'],body:['Figtree','sans-serif']}}}};</script>
-<style>
-    .static-main { padding-top: var(--nav-height); }
-    .static-main section { scroll-margin-top: calc(var(--nav-height) + 1rem); }
-    .vocab-table th { background: rgba(9, 89, 200, 0.12); font-weight: 600; text-align: left; padding: 0.75rem 1rem; }
-    .vocab-table td { padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
-    .vocab-table tr:hover td { background: rgba(9, 89, 200, 0.04); }
-    .kb-check { border-left: 3px solid rgba(9, 89, 200, 0.25); padding-left: 1rem; }
-    .kb-answer { display: none; }
-    .kb-answer.revealed { display: block; }
-    .analogy-card { border-left: 3px solid rgba(9, 89, 200, 0.3); transition: border-color 0.3s ease; }
-    .analogy-card:hover { border-left-color: rgba(9, 89, 200, 0.7); }
-    .misconception-card { border-left: 3px solid rgba(239, 68, 68, 0.3); }
-    .misconception-card.corrected { border-left-color: rgba(34, 197, 94, 0.4); }
-  
-    #introduction .vocab, #how-it-works .vocab { color: #3b82f6 !important; font-weight: 500; }
-    
-  
-@media(max-width:640px){
-  .vocab-table,.vocab-table thead,.vocab-table tbody,.vocab-table tr,.vocab-table td{display:block}
-  .vocab-table thead{display:none}
-  .vocab-table tr{padding:.75rem;margin-bottom:.5rem;background:rgba(9,89,246,.02);border:1px solid rgba(9,89,246,.1);border-radius:.75rem}
-  .vocab-table td{padding:.25rem 0;border:none}
-  .vocab-table td:first-child{font-weight:600;font-size:.875rem;padding-bottom:.125rem}
-  .vocab-table td:last-child{font-size:.8125rem;padding-top:0}
-  .vocab-table td:first-child::before{content:'Term: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4)}
-  .vocab-table td:last-child::before{content:'Definition: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4);display:block;margin-top:.25rem}
-}
-
-.glass-panel{overflow-wrap:break-word;word-break:break-word}</style>
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+<style>#introduction .vocab, #how-it-works .vocab { color: #3b82f6 !important; font-weight: 500; }</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
@@ -76,6 +48,7 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
+  <i class="bar-prog" aria-hidden="true"></i>
   <div class="mega" id="mm-products" hidden>
     <div class="mega-in">
       <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
@@ -131,22 +104,27 @@
   </div>
   <div class="sheet-foot"><a class="btn" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
 </div>
-<main id="main" class="lesson static-main">
-
-
-
-
-      <article class="px-5 pt-12 pb-6 lg:px-8 lg:pt-24 lg:pb-16 max-w-[1600px] mx-auto">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Chapter 12</span>
-          <span class="h-px flex-1 bg-gradient-to-r from-brand-500/30 to-transparent"></span>
-        </div>
-
-        <h1 class="section-title text-3xl tracking-tight leading-tight lg:text-5xl">Responsive Web Design</h1>
-        <p class="mt-2.5 text-[14px] lg:mt-4 lg:text-xl text-brand-200">Developing pages that adjust to mobile and tablet grids</p>
-
-        <!-- Introduction Section -->
-        <section class="mt-8 lg:mt-12 reveal" id="introduction">
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="building-websites.html">Module 06</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 12</span></nav>
+  <div class="chero-card tn-sky">
+    <div class="chero-text">
+      <span class="chip">Chapter 12 of 14</span>
+      <h1 class="display">Responsive Web Design</h1>
+      <p class="lede">Developing pages that adjust to mobile and tablet grids</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-12-responsive-web-desig/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>6</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>3</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#introduction" data-spy="introduction"><span>01</span>Definition</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>02</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>03</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>04</span>Fun Facts</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>05</span>Interactive Diagram</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>06</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 06 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-introduction-to-websites.html" data-ch="m6c1"><span>01</span>Introduction to Websites<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-types-of-websites.html" data-ch="m6c2"><span>02</span>Types of Websites<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-how-browsers-display-websites.html" data-ch="m6c3"><span>03</span>How Browsers Display Websites<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-introduction-to-html.html" data-ch="m6c4"><span>04</span>Introduction to HTML<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-html-elements-and-tags.html" data-ch="m6c5"><span>05</span>HTML Elements and Tags<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-creating-headings-and-paragraphs.html" data-ch="m6c6"><span>06</span>Creating Headings and Paragraphs<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-adding-images-and-links.html" data-ch="m6c7"><span>07</span>Adding Images and Links<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-lists-and-tables.html" data-ch="m6c8"><span>08</span>Lists and Tables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-introduction-to-css.html" data-ch="m6c9"><span>09</span>Introduction to CSS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-colors-fonts-and-styling.html" data-ch="m6c10"><span>10</span>Colors, Fonts and Styling<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-layout-and-positioning.html" data-ch="m6c11"><span>11</span>Layout and Positioning<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-responsive-web-design.html" aria-current="page" data-ch="m6c12"><span>12</span>Responsive Web Design<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-how-websites-go-live.html" data-ch="m6c13"><span>13</span>How Websites Go Live<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-build-your-first-website.html" data-ch="m6c14"><span>14</span>Build Your First Website<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m6c12"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m6c12">
+<section class="ch-sec" id="introduction" data-n="01">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('responsive-web-design')">Responsive web design</span> is a method of building websites that automatically adapt their layouts to mobile, tablet, and desktop viewports.</p>
@@ -175,9 +153,7 @@
             </div>
           </div>
         </section>
-
-        <!-- Core Explanation -->
-        <section class="mt-6 lg:mt-10 reveal" id="how-it-works">
+<section class="ch-sec" id="how-it-works" data-n="02">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('responsive-web-design')">Responsive web design</span> uses CSS <span class="vocab cursor-pointer" onclick="scrollToVocabulary('media-query')">Media Query</span> rules like <code>@media (max-width: 768px)</code> to apply different styles at different <span class="vocab cursor-pointer" onclick="scrollToVocabulary('breakpoint')">Breakpoint</span> widths. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('viewport')">Viewport</span> meta tag tells the browser to scale the page to the device width, and a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('fluid-layout')">Fluid Layout</span> uses percentage-based widths that stretch or shrink as the screen changes size.</p>
@@ -256,9 +232,7 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Performance in responsive design matters: use <code>&lt;picture&gt;</code> elements with <code>srcset</code> attributes to serve different image resolutions based on screen width and pixel density. Pair this with lazy loading (<code>loading="lazy"</code>) so offscreen images don&rsquo;t consume bandwidth, ensuring fast initial page loads on mobile networks.</p>
           </div>
         </section>
-
-        <!-- Vocabulary -->
-        <section class="mt-6 lg:mt-10 reveal" id="vocabulary">
+<section class="ch-sec" id="vocabulary" data-n="03">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
             <div class="mt-4 overflow-x-auto">
@@ -285,9 +259,7 @@
             </div>
           </div>
         </section>
-
-        <!-- Fun Facts -->
-        <section class="mt-6 lg:mt-10 reveal" id="fun-facts">
+<section class="ch-sec" id="fun-facts" data-n="04">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -314,9 +286,7 @@
 </div>
           </div>
         </section>
-
-        <!-- Interactive Diagram Section -->
-        <section class="mt-6 lg:mt-10 reveal" id="interactive-diagram">
+<section class="ch-sec" id="interactive-diagram" data-n="05">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
             <p class="mt-4 text-theme-muted">Launch the interactive simulation in the Consica Lab Engine.</p>
@@ -343,8 +313,7 @@
             </div>
           </div>
         </section>
-<!-- Knowledge Check -->
-        <section class="mt-6 lg:mt-10 reveal" id="knowledge-check">
+<section class="ch-sec" id="knowledge-check" data-n="06">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
             <div class="mt-6 space-y-6">
@@ -379,22 +348,12 @@
             </div>
           </div>
         </section>
-
-                                                          <section class="mt-12 lg:mt-20 reveal">
-            <div class="glass-panel p-6 lg:p-8">
-              <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Chapter Navigation</h2>
-              <div class="mt-4 lg:mt-6 flex flex-col lg:flex-row items-center justify-between gap-4">
-                <a href="chapter-11-layout-and-positioning.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Previous: Chapter 11</a>
-                <a href="building-websites.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Back to Module Overview</a>
-                <a href="chapter-13-how-websites-go-live.html" class="btn-primary magnetic-btn text-sm py-3 px-6 inline-flex items-center gap-2">Next: Chapter 13 &mdash; How Websites Go Live</a>
-              </div>
-            </div>
-          </section>
-</article>
-    
-
-
-
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-11-layout-and-positioning.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Layout and Positioning</b></span></a>
+    <a class="pg pg-next" href="chapter-13-how-websites-go-live.html" data-complete="m6c12"><span><i>Next</i><b>How Websites Go Live</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
 </main>
 <footer class="footer">
   <div class="footer-in">
@@ -412,5 +371,6 @@
   </div>
 </footer>
 <script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
 </body>
 </html>

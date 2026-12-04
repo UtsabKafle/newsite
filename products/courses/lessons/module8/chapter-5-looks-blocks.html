@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f8ff">
-<title>Chapter 5: Looks Blocks | Consica Academy</title>
-<meta name="description" content="Chapter 5: Looks Blocks.">
+<title>Looks Blocks | Scratch Programming | Consica Academy</title>
+<meta name="description" content="Changing sprite costumes and adding bubble dialogues">
 <link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module8/chapter-5-looks-blocks.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module8/chapter-5-looks-blocks.html"><meta property="og:title" content="Chapter 5: Looks Blocks | Consica Academy"><meta property="og:description" content="Chapter 5: Looks Blocks."><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module8/chapter-5-looks-blocks.html"><meta property="og:title" content="Looks Blocks | Scratch Programming | Consica Academy"><meta property="og:description" content="Changing sprite costumes and adding bubble dialogues"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
 <link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -21,41 +21,11 @@
 <link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/base.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{brand:{DEFAULT:'#0959C8',50:'#EAF1FD',100:'#D3E2FB',200:'#A9C7F7',300:'#6F9FEE',400:'#3A7BE0',500:'#0959C8',600:'#0747A3',700:'#05367A',800:'#032652',900:'#021629'},surface:{dark:'#0b1017',darker:'#0b1017'}},fontFamily:{display:['Bricolage Grotesque','Figtree','sans-serif'],body:['Figtree','sans-serif']}}}};</script>
-<style>
-    .static-main{padding-top:var(--nav-height)}
-    .static-main section{scroll-margin-top:calc(var(--nav-height) + 1rem)}
-    .static-main{padding-top:3.5rem}
-    .static-main section{scroll-margin-top:4rem}
-    .static-main .glass-panel{border-radius:1rem}
-    .scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
-    .mobile-bottom-nav{box-shadow:0 -8px 32px rgba(0,0,0,.35)}
-    #mobile-drawer aside{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-    .safe-top{padding-top:env(safe-area-inset-top,0)}
-    .lesson-heading{scroll-margin-top:calc(var(--nav-height) + 1.5rem)}
-    .vocab-table th{background:rgba(9,89,200,.12);font-weight:600;text-align:left;padding:.75rem 1rem}
-    .vocab-table td{padding:.75rem 1rem;border-top:1px solid rgba(255,255,255,.05)}
-    .vocab-table tr:hover td{background:rgba(9,89,200,.04)}
-    .kb-check{border-left:3px solid rgba(9,89,200,.25);padding-left:1rem}
-    .kb-check p{margin-bottom:.25rem}
-    .kb-answer{display:none}
-    .revealed{display:block}
-    #introduction .vocab, #how-it-works .vocab{color:#3b82f6!important;font-weight:500}
-  
-@media(max-width:640px){
-  .vocab-table,.vocab-table thead,.vocab-table tbody,.vocab-table tr,.vocab-table td{display:block}
-  .vocab-table thead{display:none}
-  .vocab-table tr{padding:.75rem;margin-bottom:.5rem;background:rgba(9,89,246,.02);border:1px solid rgba(9,89,246,.1);border-radius:.75rem}
-  .vocab-table td{padding:.25rem 0;border:none}
-  .vocab-table td:first-child{font-weight:600;font-size:.875rem;padding-bottom:.125rem}
-  .vocab-table td:last-child{font-size:.8125rem;padding-top:0}
-  .vocab-table td:first-child::before{content:'Term: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4)}
-  .vocab-table td:last-child::before{content:'Definition: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4);display:block;margin-top:.25rem}
-}
-
-.glass-panel{overflow-wrap:break-word;word-break:break-word}</style>
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
+<style>.revealed{display:block}
+#introduction .vocab, #how-it-works .vocab{color:#3b82f6!important;font-weight:500}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
@@ -79,6 +49,7 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
+  <i class="bar-prog" aria-hidden="true"></i>
   <div class="mega" id="mm-products" hidden>
     <div class="mega-in">
       <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
@@ -134,26 +105,27 @@
   </div>
   <div class="sheet-foot"><a class="btn" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
 </div>
-<main id="main" class="lesson static-main">
-
-
-
-
-      <article class="px-5 pt-12 pb-6 lg:px-8 lg:pt-24 lg:pb-16 max-w-[1600px] mx-auto">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Chapter 5</span>
-          <span class="h-px flex-1 bg-gradient-to-r from-brand-500/30 to-transparent"></span>
-        </div>
-        <h1 class="section-title text-3xl tracking-tight leading-tight lg:text-5xl">Looks Blocks</h1>
-        <p class="mt-2.5 text-[14px] lg:mt-4 lg:text-xl text-brand-200">Changing sprite costumes and adding bubble dialogues</p>
-
-        
-
-
-
-
-
-<section class="mt-8 lg:mt-12 reveal" id="definition">
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="scratch-programming.html">Module 08</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 05</span></nav>
+  <div class="chero-card tn-cobalt">
+    <div class="chero-text">
+      <span class="chip">Chapter 5 of 14</span>
+      <h1 class="display">Looks Blocks</h1>
+      <p class="lede">Changing sprite costumes and adding bubble dialogues</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-05-looks-blocks/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>9</b><span>Sections</span></div><div class="stat"><b>4</b><span>Terms</span></div><div class="stat"><b>3</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#definition" data-spy="definition"><span>01</span>Definition</a></li><li><a href="#real-life-example" data-spy="real-life-example"><span>02</span>Real-Life Example</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>03</span>Interactive Diagram</a></li><li><a href="#introduction" data-spy="introduction"><span>04</span>Introduction</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>05</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>06</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>07</span>Fun Facts</a></li><li><a href="#misconceptions" data-spy="misconceptions"><span>08</span>Common Misconceptions</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>09</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 08 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-introduction-to-scratch.html" data-ch="m8c1"><span>01</span>Introduction to Scratch<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-the-scratch-interface.html" data-ch="m8c2"><span>02</span>The Scratch Interface<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-sprites-and-stage.html" data-ch="m8c3"><span>03</span>Sprites and Stage<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-motion-blocks.html" data-ch="m8c4"><span>04</span>Motion Blocks<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-looks-blocks.html" aria-current="page" data-ch="m8c5"><span>05</span>Looks Blocks<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-sound-blocks.html" data-ch="m8c6"><span>06</span>Sound Blocks<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-events.html" data-ch="m8c7"><span>07</span>Events<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-loops.html" data-ch="m8c8"><span>08</span>Loops<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-conditions.html" data-ch="m8c9"><span>09</span>Conditions<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-variables.html" data-ch="m8c10"><span>10</span>Variables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-broadcast-messages.html" data-ch="m8c11"><span>11</span>Broadcast Messages<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-simple-game-logic.html" data-ch="m8c12"><span>12</span>Simple Game Logic<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-animation-projects.html" data-ch="m8c13"><span>13</span>Animation Projects<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-build-your-own-game.html" data-ch="m8c14"><span>14</span>Build Your Own Game<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m8c5"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m8c5">
+<section class="ch-sec" id="definition" data-n="01">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('looks-blocks')">Looks blocks</span> control a sprite's appearance, enabling costume changes, speech bubbles, scale modifications, and color filter effects. Key concepts include <span class="vocab cursor-pointer" onclick="scrollToVocabulary('hat-block')">Hat Block</span>.</p>
@@ -182,8 +154,7 @@
             </div>
           </div>
         </section>
-
-<section class="mt-6 lg:mt-10 reveal" id="real-life-example">
+<section class="ch-sec" id="real-life-example" data-n="02">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Real-Life Example</h2>
             <div class="mt-4 flex flex-col lg:flex-row gap-6 items-start">
@@ -232,8 +203,7 @@
             </div>
           </div>
         </section>
-
-<section class="mt-6 lg:mt-10 reveal" id="interactive-diagram">
+<section class="ch-sec" id="interactive-diagram" data-n="03">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
             <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
@@ -260,7 +230,7 @@
             </div>
           </div>
         </section>
-<section class="mt-8 lg:mt-12 reveal" id="introduction">
+<section class="ch-sec" id="introduction" data-n="04">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In the real world, things look different depending on their color, size, and visibility. In Scratch, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('looks-blocks')">Looks Blocks</span> give you the power to control exactly how your sprites and stage appear. Want a character to fade away? Use a Looks block. Need to change the background for a new level? <span class="vocab cursor-pointer" onclick="scrollToVocabulary('looks-blocks')">Looks Blocks</span> have you covered. These blocks are the visual toolkit for your digital creations.</p>
@@ -268,8 +238,7 @@
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn how to use <span class="vocab cursor-pointer" onclick="scrollToVocabulary('looks-blocks')">Looks Blocks</span> to change costumes, adjust size, show and hide sprites, apply graphic effects like color and ghost (transparency), and use speech bubbles to make your characters communicate. By the end, you will be able to create visually dynamic projects that change and react as they run.</p>
           </div>
         </section>
-
-<section class="mt-6 lg:mt-10 reveal" id="how-it-works">
+<section class="ch-sec" id="how-it-works" data-n="05">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">The 'switch costume to ()' block changes a sprite's visual appearance to a selected costume. You can also use 'next costume' to cycle to the next costume in the list. Switching costumes rapidly creates animation effects — for example, alternating between two costumes of a bird with wings up and wings down makes it look like the bird is flying. The 'costume number' reporter block tells you which costume is currently showing.</p>
@@ -296,8 +265,7 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Costume centering is an important detail. Each costume has a center point (shown as a crosshair in the costume editor) that determines where the sprite's position coordinates refer to. By default, the center is at the middle of the costume. If you draw a character and the center point is at its feet, then setting the sprite's position to y=0 will put the feet at y=0 instead of the middle. Adjusting the center point makes positioning much more intuitive.</p>
           </div>
         </section>
-
-<section class="mt-6 lg:mt-10 reveal" id="vocabulary">
+<section class="ch-sec" id="vocabulary" data-n="06">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
             <div class="mt-4 overflow-x-auto">
@@ -315,8 +283,7 @@
             </div>
           </div>
         </section>
-
-<section class="mt-6 lg:mt-10 reveal" id="fun-facts">
+<section class="ch-sec" id="fun-facts" data-n="07">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -353,8 +320,7 @@
             </div>
           </div>
         </section>
-
-<section class="mt-8 lg:mt-12 reveal" id="misconceptions">
+<section class="ch-sec" id="misconceptions" data-n="08">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Common Misconceptions</h2>
             <div class="mt-4 space-y-4">
@@ -377,8 +343,7 @@
             </div>
           </div>
         </section>
-
-<section class="mt-6 lg:mt-10 reveal" id="knowledge-check">
+<section class="ch-sec" id="knowledge-check" data-n="09">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
             <div class="mt-6 space-y-6">
@@ -423,23 +388,12 @@
             </script>
           </div>
         </section>
-
-                                                          <section class="mt-12 lg:mt-20 reveal">
-            <div class="glass-panel p-6 lg:p-8">
-              <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Chapter Navigation</h2>
-              <div class="mt-4 lg:mt-6 flex flex-col lg:flex-row items-center justify-between gap-4">
-                <a href="chapter-4-motion-blocks.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Previous: Chapter 4</a>
-                <a href="scratch-programming.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Back to Module Overview</a>
-                <a href="chapter-6-sound-blocks.html" class="btn-primary magnetic-btn text-sm py-3 px-6 inline-flex items-center gap-2">Next: Chapter 6 &mdash; Sound Blocks</a>
-              </div>
-            </div>
-          </section>
-
-</article>
-    
-
-
-
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-4-motion-blocks.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Motion Blocks</b></span></a>
+    <a class="pg pg-next" href="chapter-6-sound-blocks.html" data-complete="m8c5"><span><i>Next</i><b>Sound Blocks</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
 </main>
 <footer class="footer">
   <div class="footer-in">
@@ -457,5 +411,6 @@
   </div>
 </footer>
 <script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
 </body>
 </html>

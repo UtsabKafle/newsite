@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f8ff">
-<title>Chapter 11: BIOS &amp; UEFI Setup | Consica Academy</title>
-<meta name="description" content="Chapter 11: BIOS & UEFI Setup. First boot, BIOS/UEFI configuration for your new computer build.">
+<title>BIOS & UEFI Setup | Computer Assembly | Consica Academy</title>
+<meta name="description" content="First boot, BIOS/UEFI configuration">
 <link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module3/chapter-11-bios-and-uefi.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module3/chapter-11-bios-and-uefi.html"><meta property="og:title" content="Chapter 11: BIOS &amp; UEFI Setup | Consica Academy"><meta property="og:description" content="Chapter 11: BIOS & UEFI Setup. First boot, BIOS/UEFI configuration for your new computer build."><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module3/chapter-11-bios-and-uefi.html"><meta property="og:title" content="BIOS & UEFI Setup | Computer Assembly | Consica Academy"><meta property="og:description" content="First boot, BIOS/UEFI configuration"><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
 <link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -21,46 +21,10 @@
 <link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/base.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/utilities.css">
 <link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{brand:{DEFAULT:'#0959C8',50:'#EAF1FD',100:'#D3E2FB',200:'#A9C7F7',300:'#6F9FEE',400:'#3A7BE0',500:'#0959C8',600:'#0747A3',700:'#05367A',800:'#032652',900:'#021629'},surface:{dark:'#0b1017',darker:'#0b1017'}},fontFamily:{display:['Bricolage Grotesque','Figtree','sans-serif'],body:['Figtree','sans-serif']}}}};</script>
-<style>
-    .static-main { padding-top: var(--nav-height); }
-    .static-main section { scroll-margin-top: calc(var(--nav-height) + 1rem); }
-    @media (max-width: 1024px) {
-      .static-main { padding-top: 3.5rem; }
-      .static-main section { scroll-margin-top: 4rem; }
-      .static-main .glass-panel { border-radius: 1rem; }
-    }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .mobile-bottom-nav { box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.35); }
-    #mobile-drawer aside { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
-    .safe-top { padding-top: env(safe-area-inset-top, 0); }
-    @media (hover: none) { .card-3d:hover { transform: none !important; } }
-    .lesson-heading { scroll-margin-top: calc(var(--nav-height) + 1.5rem); }
-    .vocab-table th { background: rgba(9, 89, 200, 0.12); font-weight: 600; text-align: left; padding: 0.75rem 1rem; }
-    .vocab-table td { padding: 0.75rem 1rem; border-top: 1px solid rgba(255, 255, 255, 0.05); }
-    .vocab-table tr:hover td { background: rgba(9, 89, 200, 0.04); }
-    .kb-check { border-left: 3px solid rgba(9, 89, 200, 0.25); padding-left: 1rem; }
-    .kb-check p { margin-bottom: 0.25rem; }
-    .kb-answer { display: none; }
-    .kb-answer.revealed { display: block; }
-  
-    .vocab { color: #3b82f6; font-weight: 500; }
-  
-@media(max-width:640px){
-  .vocab-table,.vocab-table thead,.vocab-table tbody,.vocab-table tr,.vocab-table td{display:block}
-  .vocab-table thead{display:none}
-  .vocab-table tr{padding:.75rem;margin-bottom:.5rem;background:rgba(9,89,246,.02);border:1px solid rgba(9,89,246,.1);border-radius:.75rem}
-  .vocab-table td{padding:.25rem 0;border:none}
-  .vocab-table td:first-child{font-weight:600;font-size:.875rem;padding-bottom:.125rem}
-  .vocab-table td:last-child{font-size:.8125rem;padding-top:0}
-  .vocab-table td:first-child::before{content:'Term: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4)}
-  .vocab-table td:last-child::before{content:'Definition: ';font-weight:400;font-size:.75rem;color:rgba(255,255,255,.4);display:block;margin-top:.25rem}
-}
+<link rel="stylesheet" href="../../../../shared/lab/css/course.css">
 
-.glass-panel{overflow-wrap:break-word;word-break:break-word}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
@@ -84,6 +48,7 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
     </div>
   </div>
+  <i class="bar-prog" aria-hidden="true"></i>
   <div class="mega" id="mm-products" hidden>
     <div class="mega-in">
       <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
@@ -139,21 +104,27 @@
   </div>
   <div class="sheet-foot"><a class="btn" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
 </div>
-<main id="main" class="lesson static-main">
-
-
-
-
-      <article class="px-5 pt-12 pb-6 lg:px-8 lg:pt-24 lg:pb-16 max-w-[1600px] mx-auto">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Chapter 11</span>
-          <span class="h-px flex-1 bg-gradient-to-r from-brand-500/30 to-transparent"></span>
-        </div>
-
-        <h1 class="section-title text-3xl tracking-tight leading-tight lg:text-5xl">BIOS &amp; UEFI Setup</h1>
-        <p class="mt-2.5 text-[14px] lg:mt-4 lg:text-xl text-brand-200">First boot, BIOS/UEFI configuration</p>
-
-        <section class="mt-8 lg:mt-12 reveal" id="introduction">
+<main id="main" class="lesson reader">
+<header class="chero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../../products/academy.html">Academy</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><a href="computer-assembly.html">Module 03</a><svg class="ic ic crumb-sep" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span aria-current="page">Chapter 11</span></nav>
+  <div class="chero-card tn-aqua">
+    <div class="chero-text">
+      <span class="chip">Chapter 11 of 14</span>
+      <h1 class="display">BIOS &amp; UEFI Setup</h1>
+      <p class="lede">First boot, BIOS/UEFI configuration</p>
+      <div class="btn-pair"><a class="btn" href="diagrams/diagram-11-bios/index.html">Open diagram <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a></div>
+    </div>
+    <div class="stats stats-in"><div class="stat"><b>6</b><span>Sections</span></div><div class="stat"><b>10</b><span>Terms</span></div><div class="stat"><b>3</b><span>Questions</span></div></div>
+  </div>
+</div></header>
+<div class="wrap ch-grid">
+  <aside class="ch-aside" aria-label="Chapter tools">
+    <details class="ch-box" open><summary>On this page <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc"><li><a href="#introduction" data-spy="introduction"><span>01</span>Introduction</a></li><li><a href="#how-it-works" data-spy="how-it-works"><span>02</span>How It Works</a></li><li><a href="#vocabulary" data-spy="vocabulary"><span>03</span>Vocabulary Table</a></li><li><a href="#fun-facts" data-spy="fun-facts"><span>04</span>Fun Facts</a></li><li><a href="#interactive-diagram" data-spy="interactive-diagram"><span>05</span>Interactive Diagram</a></li><li><a href="#knowledge-check" data-spy="knowledge-check"><span>06</span>Knowledge Check</a></li></ol></details>
+    <details class="ch-box ch-box-mod"><summary>Module 03 <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="toc toc-ch"><li><a href="chapter-1-what-is-computer-assembly.html" data-ch="m3c1"><span>01</span>What Is Computer Assembly?<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-safety-and-tools.html" data-ch="m3c2"><span>02</span>Safety &amp; Tools<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-the-motherboard.html" data-ch="m3c3"><span>03</span>The Motherboard<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-cpu-installation.html" data-ch="m3c4"><span>04</span>CPU Installation<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-ram-installation.html" data-ch="m3c5"><span>05</span>RAM Installation<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-storage-installation.html" data-ch="m3c6"><span>06</span>Storage Installation<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-power-supply.html" data-ch="m3c7"><span>07</span>Power Supply Unit<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-case-and-cooling.html" data-ch="m3c8"><span>08</span>Case &amp; Cooling<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-gpu-and-expansion.html" data-ch="m3c9"><span>09</span>GPU &amp; Expansion Cards<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-connecting-cables.html" data-ch="m3c10"><span>10</span>Connecting Cables<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-bios-and-uefi.html" aria-current="page" data-ch="m3c11"><span>11</span>BIOS &amp; UEFI Setup<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-installing-os.html" data-ch="m3c12"><span>12</span>Installing an OS<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-drivers-and-software.html" data-ch="m3c13"><span>13</span>Drivers &amp; Software<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-troubleshooting.html" data-ch="m3c14"><span>14</span>Troubleshooting &amp; Maintenance<i class="tick"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
+    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m3c11"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
+  </aside>
+  <article class="ch-body" data-chapter="m3c11">
+<section class="ch-sec" id="introduction" data-n="01">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
             <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
@@ -167,8 +138,7 @@
             </p>
           </div>
         </section>
-
-        <section class="mt-6 lg:mt-10 reveal" id="how-it-works">
+<section class="ch-sec" id="how-it-works" data-n="02">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
 
@@ -276,8 +246,7 @@
               Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
             </p></div>
         </section>
-
-        <section class="mt-6 lg:mt-10 reveal" id="vocabulary">
+<section class="ch-sec" id="vocabulary" data-n="03">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Vocabulary Table</h2>
             <div class="mt-4 overflow-x-auto">
@@ -304,8 +273,7 @@
             </div>
           </div>
         </section>
-
-        <section class="mt-6 lg:mt-10 reveal" id="fun-facts">
+<section class="ch-sec" id="fun-facts" data-n="04">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Fun Facts</h2>
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -342,8 +310,7 @@
             </div>
           </div>
         </section>
-
-        <section class="mt-6 lg:mt-10 reveal" id="interactive-diagram">
+<section class="ch-sec" id="interactive-diagram" data-n="05">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
             <p class="mt-4 text-theme-muted">Launch the interactive diagram to see the BIOS/UEFI setup process.</p>
@@ -371,7 +338,7 @@
             </div>
           </div>
         </section>
-<section class="mt-6 lg:mt-10 reveal" id="knowledge-check">
+<section class="ch-sec" id="knowledge-check" data-n="06">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
 
@@ -436,23 +403,12 @@
             </script>
           </div>
         </section>
-
-                                                                                  <section class="mt-12 lg:mt-20 reveal">
-            <div class="glass-panel p-6 lg:p-8">
-              <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Chapter Navigation</h2>
-              <div class="mt-4 lg:mt-6 flex flex-col lg:flex-row items-center justify-between gap-4">
-                <a href="chapter-10-connecting-cables.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Previous: Chapter 10</a>
-                <a href="computer-assembly.html" class="text-sm text-brand-300 hover:text-theme transition-colors inline-flex items-center gap-1 py-2">&larr; Back to Module Overview</a>
-                <a href="chapter-12-installing-os.html" class="btn-primary magnetic-btn text-sm py-3 px-6 inline-flex items-center gap-2">Next: Chapter 12 &mdash; Installing an OS</a>
-              </div>
-            </div>
-          </section>
-
-      </article>
-    
-
-
-
+<nav class="pager" aria-label="Chapter navigation">
+    <a class="pg pg-prev" href="chapter-10-connecting-cables.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><i>Previous</i><b>Connecting Cables</b></span></a>
+    <a class="pg pg-next" href="chapter-12-installing-os.html" data-complete="m3c11"><span><i>Next</i><b>Installing an OS</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+  </article>
+</div>
 </main>
 <footer class="footer">
   <div class="footer-in">
@@ -470,5 +426,6 @@
   </div>
 </footer>
 <script src="../../../../shared/lab/js/lab.js" defer></script>
+<script src="../../../../shared/lab/js/course.js" defer></script>
 </body>
 </html>

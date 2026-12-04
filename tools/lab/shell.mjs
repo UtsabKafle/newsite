@@ -43,6 +43,7 @@ export function nav({ root, file }) {
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">${icon('menu')}<span>Menu</span></button>
     </div>
   </div>
+  <i class="bar-prog" aria-hidden="true"></i>
   <div class="mega" id="mm-products" hidden>
     <div class="mega-in">
       <div class="mm-grid">${productRows}</div>
