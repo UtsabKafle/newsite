@@ -128,3 +128,36 @@
 .foot-cols a:hover{background:var(--foot-hover);border-radius:12px}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:20px;border-top:1px solid var(--foot-line);font-size:15px;color:var(--foot-var)}
 @media (max-width:820px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{border-radius:32px 32px 0 0}}
+
+/* ---------- phone menu: icon-only trigger, theme lives in the sheet ---------- */
+.menu-btn{width:48px;padding:0;justify-content:center;border-radius:16px}
+.menu-btn:hover{border-radius:24px}
+.sheet-foot{display:grid;grid-template-columns:1fr;gap:4px}
+.sheet-foot .sf-cta{width:100%;min-height:56px;border-radius:28px 28px 8px 8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;background:var(--sf-high);color:var(--on-surface);font:700 16px/1 var(--body);cursor:pointer;border-radius:8px;transition:background-color .2s,color .2s,border-radius .5s var(--spring),transform .4s var(--spring)}
+.seg button:first-child{border-radius:8px 8px 8px 28px}
+.seg button:last-child{border-radius:8px 8px 28px 8px}
+.seg button:active{transform:scale(.97)}
+.seg .ic{width:20px;height:20px}
+html:not([data-theme="dark"]) .seg [data-theme-set="light"],[data-theme="dark"] .seg [data-theme-set="dark"]{background:var(--primary-c);color:var(--on-primary-c)}
+@media (max-width:1020px){.bar-end .theme-btn{display:none}}
+@media (min-width:560px) and (max-width:1020px){.sheet{left:50%;right:auto;width:min(560px,100%);translate:-50% 0}}
+
+/* ---------- connected groups: horizontal pairs round the outer ends, stacked groups round the outer top and bottom ---------- */
+:root{--g-out:28px;--g-in:8px}
+@media (max-width:600px){
+  .btn-pair{display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;gap:4px}
+  .btn-pair>.btn{width:100%;min-height:56px}
+  .btn-pair>.btn:first-child,.btn-pair>.btn:first-child:hover,.btn-pair>.btn:first-child:active{border-radius:var(--g-out) var(--g-out) var(--g-in) var(--g-in)}
+  .btn-pair>.btn:last-child,.btn-pair>.btn:last-child:hover,.btn-pair>.btn:last-child:active{border-radius:var(--g-in) var(--g-in) var(--g-out) var(--g-out)}
+  .btn-pair>.btn:only-child,.btn-pair>.btn:only-child:hover{border-radius:var(--g-out)}
+  .btn-pair>.btn:not(:first-child):not(:last-child),.btn-pair>.btn:not(:first-child):not(:last-child):hover{border-radius:var(--g-in)}
+  .cta-band{flex-direction:column;align-items:stretch;border-radius:40px 40px 14px 14px}
+  .cta-band .btn{width:100%}
+  .related{grid-template-columns:1fr}
+  .related a:first-child,.related a:first-child:hover{border-radius:32px 32px 8px 8px}
+  .related a:last-child,.related a:last-child:hover{border-radius:8px 8px 32px 32px}
+  .related a:not(:first-child):not(:last-child),.related a:not(:first-child):not(:last-child):hover{border-radius:8px}
+  .mm-chips,.chips{gap:6px}
+}

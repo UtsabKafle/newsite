@@ -24,8 +24,16 @@
     favicon(next);
   }
   document.querySelectorAll('.theme-btn').forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark'); });
+    b.addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark'); syncSeg(); });
   });
+  function syncSeg() {
+    var t = currentTheme();
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === t)); });
+  }
+  document.querySelectorAll('[data-theme-set]').forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme-set')); syncSeg(); });
+  });
+  syncSeg();
   favicon(currentTheme());
 
   /* ---------- top bar: always sticky, condenses once the page scrolls, thin reading progress line ---------- */

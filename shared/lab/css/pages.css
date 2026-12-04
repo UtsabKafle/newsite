@@ -185,3 +185,54 @@ a.tile .link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font
 .cards .tile .link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:800}
 .cards .tile .chip{align-self:flex-start;background:color-mix(in srgb,var(--on-c) 12%,transparent);color:var(--on-c);height:34px;font-size:14px}
 .more{margin-top:clamp(24px,3vw,40px)}
+
+/* ---------- marquee: official logos, one per theme ---------- */
+.strip .dot{display:none}
+.strip li{gap:12px;padding:0 22px 0 14px}
+.lg{width:24px;height:24px;flex:none;object-fit:contain}
+.lg-d{display:none}
+[data-theme="dark"] .lg-l{display:none}
+[data-theme="dark"] .lg-d{display:inline}
+.stack li .lg{width:28px;height:28px}
+
+/* ---------- stacked cards on phones: one connected column, outer corners large, inner corners small ---------- */
+@media (max-width:900px){
+  .bento{gap:4px}
+  .bento .tile:nth-child(n),.bento .tile:nth-child(n):hover{grid-column:span 6;min-height:240px;border-radius:12px;transform:none}
+  .bento .tile:first-child,.bento .tile:first-child:hover{border-radius:40px 40px 12px 12px}
+  .bento .tile:last-child,.bento .tile:last-child:hover{border-radius:12px 12px 40px 40px}
+}
+@media (max-width:800px){
+  .lab{gap:4px}
+  .lab .tile:first-child,.lab .tile:first-child:hover{border-radius:40px 40px 12px 12px;transform:none}
+  .lab .tile:last-child,.lab .tile:last-child:hover{border-radius:12px 12px 40px 40px;transform:none}
+  .lab .tile{min-height:300px}
+}
+@media (max-width:560px){
+  .values,.cards{gap:4px}
+  .values .tile,.cards .tile{min-height:200px}
+  .values .tile:nth-child(n),.values .tile:nth-child(n):hover,.cards .tile:nth-child(n),.cards .tile:nth-child(n):hover{border-radius:12px;transform:none}
+  .values .tile:first-child,.values .tile:first-child:hover,.cards .tile:first-child,.cards .tile:first-child:hover{border-radius:36px 36px 12px 12px}
+  .values .tile:last-child,.values .tile:last-child:hover,.cards .tile:last-child,.cards .tile:last-child:hover{border-radius:12px 12px 36px 36px}
+  .tile{padding:24px 22px}
+  .tile h3{font-size:26px}
+  .rows li{padding:16px 18px 16px 16px;gap:16px}
+  .rows .ico,.ico{width:48px;height:48px}
+  .role{padding:20px 22px}
+  .strip{padding:12px 0}
+  .strip li{height:44px;font-size:16px}
+  .footer{border-radius:28px 28px 0 0}
+}
+@media (max-width:520px){
+  .team{gap:4px}
+  .person:nth-child(n),.person:nth-child(n):hover{border-radius:12px}
+  .person:first-child,.person:first-child:hover{border-radius:36px 36px 12px 12px}
+  .person:last-child,.person:last-child:hover{border-radius:12px 12px 36px 36px}
+  .person{padding:16px 16px 22px}
+  .avatar{max-width:260px;margin-inline:auto}
+}
+@media (max-width:480px){
+  .form{border-radius:36px 36px 14px 14px}
+  .phero-card{padding:26px 22px}
+  .contact-info .info{padding:16px 18px 16px 16px}
+}
