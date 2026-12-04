@@ -1,10 +1,18 @@
-/* Consica Labs shared behaviour: theme, floating nav, circle menu, reveal, contact form. No dependencies. */
+/* Consica Labs shared behaviour: theme, hide-on-scroll bar, mega menus, bottom sheet, reveal, contact form. No dependencies. */
 (function () {
   var root = document.documentElement;
   var KEY = 'consica-theme';
+  var COLORS = { light: '#f5f8ff', dark: '#0b1017' };
 
-  function theme() {
-    return root.getAttribute('data-theme') || 'light';
+  /* ---------- theme ---------- */
+  function currentTheme() { return root.getAttribute('data-theme') || 'light'; }
+  function favicon(next) {
+    /* the SVG favicon follows the OS theme; when the visitor picks the other one, point at the matching tile */
+    var link = document.getElementById('fav');
+    if (!link) return;
+    var base = link.getAttribute('href').replace(/[^/]*$/, '');
+    var osDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    link.setAttribute('href', base + (next === (osDark ? 'dark' : 'light') ? 'favicon.svg' : 'tile-' + next + '.svg'));
   }
   function setTheme(next) {
     root.setAttribute('data-theme', next);
@@ -12,35 +20,69 @@
     root.classList.add(next);
     try { localStorage.setItem(KEY, next); } catch (e) { /* storage blocked */ }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0d1513' : '#f4fbf8');
+    if (meta) meta.setAttribute('content', COLORS[next]);
+    favicon(next);
   }
   document.querySelectorAll('.theme-btn').forEach(function (b) {
-    b.addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark'); });
+    b.addEventListener('click', function () { setTheme(currentTheme() === 'dark' ? 'light' : 'dark'); });
   });
+  favicon(currentTheme());
 
-  var nav = document.querySelector('.nav');
-  function onScroll() { if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 12); }
-  onScroll();
+  /* ---------- top bar: hide on scroll down, return on scroll up ---------- */
+  var bar = document.querySelector('.bar');
+  var lastY = window.scrollY;
+  function onScroll() {
+    if (!bar) return;
+    var y = window.scrollY;
+    var open = document.querySelector('.dd-btn[aria-expanded="true"]');
+    if (!open && !root.classList.contains('sheet-open')) {
+      if (y > lastY + 6 && y > 160) bar.classList.add('is-hidden');
+      else if (y < lastY - 6 || y < 80) bar.classList.remove('is-hidden');
+    }
+    lastY = y;
+  }
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  var burger = document.querySelector('.burger');
-  function menu(open) {
-    root.classList.toggle('menu-open', open);
-    if (burger) {
-      burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    }
-    var m = document.getElementById('menu');
-    if (m) { if (open) m.removeAttribute('inert'); else m.setAttribute('inert', ''); }
+  /* ---------- mega menus ---------- */
+  var dds = Array.prototype.slice.call(document.querySelectorAll('.dd-btn'));
+  function closeDd(except) {
+    dds.forEach(function (b) {
+      if (b === except) return;
+      b.setAttribute('aria-expanded', 'false');
+      var p = document.getElementById(b.getAttribute('aria-controls'));
+      if (p) p.hidden = true;
+    });
   }
-  if (burger) {
-    menu(false);
-    burger.addEventListener('click', function () { menu(!root.classList.contains('menu-open')); });
-    document.querySelectorAll('.menu a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
-  }
+  dds.forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = b.getAttribute('aria-expanded') === 'true';
+      closeDd(b);
+      b.setAttribute('aria-expanded', String(!open));
+      var p = document.getElementById(b.getAttribute('aria-controls'));
+      if (p) p.hidden = open;
+    });
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.mega')) closeDd(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeDd(null); sheet(false); } });
 
-  /* reveal on scroll */
+  /* ---------- phone bottom sheet ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var sheetEl = document.getElementById('sheet');
+  var scrim = document.querySelector('.scrim');
+  function sheet(open) {
+    if (!sheetEl) return;
+    root.classList.toggle('sheet-open', open);
+    sheetEl.toggleAttribute('inert', !open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) { var f = sheetEl.querySelector('a,summary'); if (f) f.focus({ preventScroll: true }); }
+  }
+  if (menuBtn) menuBtn.addEventListener('click', function () { sheet(!root.classList.contains('sheet-open')); });
+  if (scrim) scrim.addEventListener('click', function () { sheet(false); });
+  if (sheetEl) sheetEl.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { sheet(false); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1020) sheet(false); });
+
+  /* ---------- reveal on scroll ---------- */
   var items = document.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && items.length) {
     var io = new IntersectionObserver(function (entries) {
@@ -53,7 +95,20 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* contact form: opens the visitor's mail app with the message filled in */
+  /* ---------- legacy lesson pages ---------- */
+  var legacy = document.querySelectorAll('.reveal');
+  if (legacy.length) {
+    if ('IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-visible'); lio.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+      legacy.forEach(function (el) { lio.observe(el); });
+    } else {
+      legacy.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+  }
+
+  /* ---------- contact form: opens the visitor's mail app with the message filled in ---------- */
   var form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -62,12 +117,13 @@
       var name = form.elements.name.value.trim();
       var email = form.elements.email.value.trim();
       var message = form.elements.message.value.trim();
+      var topic = form.elements.topic ? form.elements.topic.value : 'Message';
       if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
         if (note) note.textContent = 'Fill in every field with a valid email.';
         return;
       }
       var body = message + '\n\n' + name + '\n' + email;
-      window.location.href = 'mailto:info@consicalabs.com?subject=' + encodeURIComponent('Message from ' + name) + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:info@consicalabs.com?subject=' + encodeURIComponent(topic + ' from ' + name) + '&body=' + encodeURIComponent(body);
       if (note) note.textContent = 'Opening your mail app.';
       form.reset();
     });

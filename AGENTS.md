@@ -129,9 +129,13 @@
 - All 10 module lesson directories (`module1/` through `module10/`) — each with `chapters/` and `diagrams/` subdirectories.
 - `C:\Users\badhi\AppData\Local\Temp\opencode\gen_module2.js` (30 KB) — Node.js generator script for module 2 enhancement: extracts NODES/CONNS/CHALLENGES from old template, adds icons/colors/labels, generates premium self-contained files with particles/tooltips/bezier/sidebar/completion-cards.
 
-## Consica Labs web design system (read before touching marketing pages)
+## Consica Labs web design system (read before touching any page)
 
-- Material 3 Expressive in the lab teal palette. Tokens: `shared/lab/css/tokens.css` (role pairs, light and dark). Never hard-code a colour. Shapes and springs: `shared/lab/css/shapes.css` (shared point count, so shapes morph).
-- Marketing pages (home, products, packs, terms, 404) are generated: edit `tools/lab/data.mjs`, `home.mjs`, `inner.mjs`, `layout.mjs`, then run `node tools/lab/build.mjs`. Do not hand-edit those HTML files.
-- Brand mark: `assets/icons/logo.svg` (currentColor), themed favicon `assets/icons/favicon.svg` (teal tile in light, mint tile in dark), static tiles in `assets/brand/`. Raster icons and OG card: `node tools/lab/brand-assets.cjs`.
+- Material 3 Expressive in Consica blue (#0959C8). Tokens: `shared/lab/css/tokens.css` (role pairs, light and dark; tonal families azure, sky, aqua, cobalt; no purple). Never hard-code a colour. Shapes and springs: `shared/lab/css/shapes.css`.
+- Navigation is Consica's own: a flat top app bar with mega menus (Products, Company) on desktop and a bottom sheet on phones, then a solid ink footer. Markup lives in `tools/lab/shell.mjs`, styles in `components.css`, behaviour in `shared/lab/js/lab.js`. It is not the NEBians nav; do not copy NEBians shell patterns.
+- Generated pages (home, products hub, six products, academy, packs, services, about, team, lab, careers, contact, privacy, tools hub, terms, 404): edit `tools/lab/data.mjs`, `home.mjs`, `inner.mjs`, `company.mjs`, then `node tools/lab/build.mjs`. Never hand-edit those HTML files.
+- Lesson, module and diagram pages are re-skinned in place by `node tools/lab/lessons.mjs` (idempotent; reads `<main>` and swaps head, nav and footer). Lesson classes map to tokens in `shared/lab/css/legacy.css`; diagrams get `shared/lab/css/diagram.css`.
+- Before pushing: `node tools/lab/check-links.mjs` must only report the known gaps (`photo.jpg` sample text, `diag-test.html`, module8 `diagram-10-lan-wan/script.js` is missing upstream).
+- Brand mark: `assets/icons/logo.svg` (traced CL, currentColor). Favicon `assets/icons/favicon.svg` switches with the OS theme (blue tile and white mark in light, pale blue tile and navy mark in dark); lab.js swaps to `assets/brand/tile-*.svg` when the visitor picks the other theme. Raster icons and the OG card: `NODE_PATH=<dir with @resvg/resvg-js> node tools/lab/brand-assets.cjs`.
+- Pages deploy through `.github/workflows/pages.yml` (preview) from the NikitHamal branch.
 - Bans: no box shadows, no gradients, no emojis, no live badges, no taglines or helper text, no dashes as punctuation in copy.

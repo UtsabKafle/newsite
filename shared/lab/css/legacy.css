@@ -1,0 +1,64 @@
+/* Maps the original lesson markup (Tailwind utilities plus glass-panel, text-theme and friends) onto the Consica Labs
+   tokens. Loaded only by lesson and module pages, after the Tailwind runtime. Tone, hairline and shape; no shadows. */
+.lesson{--nav-height:0px;padding-bottom:24px}
+.lesson.static-main{padding-top:0!important}
+:where(.lesson *),:where(.lesson *::before),:where(.lesson *::after){border:0 solid;border-color:var(--outline-var)}
+.lesson table{border-collapse:collapse}
+.lesson button{cursor:pointer;background:none;border:0}
+.lesson [class*="shadow"]{box-shadow:none!important}
+
+.lesson .glass-panel{background:var(--sf-lowest)!important;border:1px solid var(--outline-var)!important;border-radius:28px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;color:var(--on-surface)}
+.lesson .glass-panel .glass-panel{background:var(--sf-low)!important;border-color:transparent!important;border-radius:18px!important}
+.lesson .section-label{font:700 15px/1.2 var(--body);color:var(--primary)}
+.lesson .section-title,.lesson h1,.lesson h2{font-family:var(--display);letter-spacing:-.03em}
+.lesson h1,.lesson h2,.lesson h3,.lesson h4{color:var(--on-surface);font-weight:800;text-wrap:balance}
+.lesson h3,.lesson h4{font-family:var(--display);letter-spacing:-.02em}
+
+.lesson .text-theme{color:var(--on-surface)!important}
+.lesson .text-theme-soft,.lesson .text-theme-muted{color:var(--on-var)!important}
+.lesson .text-theme-faint{color:var(--on-var)!important}
+.lesson [class*="text-brand-"],.lesson .vocab{color:var(--primary)!important}
+.lesson .vocab{font-weight:700}
+.lesson .text-green-400,.lesson .text-green-300{color:var(--aqua-d)!important}
+.lesson .text-red-400,.lesson .text-red-300{color:var(--error)!important}
+.lesson .text-yellow-400{color:var(--sky-d)!important}
+.lesson .text-blue-400{color:var(--primary)!important}
+.lesson a.hover\:text-theme:hover{color:var(--primary)!important}
+
+.lesson [class*="bg-brand-"]{background-color:color-mix(in srgb,var(--primary) 7%,var(--sf-lowest))!important}
+.lesson [class*="bg-brand-500/20"],.lesson [class*="bg-brand-500/10"]{background-color:var(--primary-c)!important}
+.lesson [class*="hover:bg-brand"]:hover{background-color:var(--primary-c)!important}
+.lesson [class*="border-brand-"],.lesson .border-theme,.lesson [class*="border-theme"]{border-color:var(--outline-var)!important}
+.lesson .bg-surface-darker,.lesson .bg-surface-dark{background:var(--surface)!important}
+.lesson [class*="bg-red-"]{background-color:var(--error-c)!important}
+.lesson [class*="border-red-"]{border-color:var(--error)!important}
+.lesson [class*="bg-green-"]{background-color:var(--aqua-c)!important}
+.lesson [class*="border-green-"]{border-color:var(--aqua-d)!important}
+.lesson [class*="bg-yellow-"]{background-color:var(--sky-c)!important}
+.lesson [class*="border-yellow-"]{border-color:var(--sky-d)!important}
+.lesson [class*="bg-blue-"]{background-color:var(--azure-c)!important}
+.lesson [class*="bg-gradient"]{background:var(--outline-var)!important;background-image:none!important;height:1px}
+.lesson hr{border-top:1px solid var(--outline-var)}
+
+.lesson .btn-primary,.lesson .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--primary);color:var(--on-primary)!important;font:700 16px/1 var(--body);cursor:pointer;transition:border-radius .5s var(--spring),transform .4s var(--spring),background-color .2s}
+.lesson .btn-ghost{background:var(--primary-c);color:var(--on-primary-c)!important}
+.lesson .btn-primary:hover,.lesson .btn-ghost:hover{border-radius:16px}
+.lesson .btn-primary:active,.lesson .btn-ghost:active{transform:scale(.95)}
+.lesson .form-input{min-height:52px;padding:0 16px;border:1.5px solid var(--outline-var);border-radius:16px;background:var(--sf-lowest);color:var(--on-surface)}
+.lesson .form-input:focus{outline:0;border-color:var(--primary)}
+
+.lesson .vocab-table th{background:var(--primary-c)!important;color:var(--on-primary-c)!important}
+.lesson .vocab-table td{border-top:1px solid var(--outline-var)!important}
+.lesson .vocab-table tr:hover td{background:var(--sf-low)!important}
+.lesson .analogy-card,.lesson .kb-check{border-left-color:var(--primary)!important}
+.lesson .misconception-card{border-left-color:var(--error)!important}
+.lesson .misconception-card.corrected{border-left-color:var(--aqua-d)!important}
+.lesson .internet-vs-web{border:1px solid var(--outline-var)!important}
+.lesson .learn-list li{color:var(--on-var)}
+.lesson input[type="radio"],.lesson input[type="checkbox"]{accent-color:var(--primary)}
+.lesson img{border-radius:20px}
+
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .4s,transform .7s var(--spring-soft)}
+.js .reveal.is-visible{opacity:1;transform:none}
+.lesson .lesson-heading{scroll-margin-top:96px}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none}}

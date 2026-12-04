@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, PRODUCTS } from './data.mjs';
 import { page } from './layout.mjs';
 import { homeBody } from './home.mjs';
+import { productsHubPage, servicesPage, aboutPage, teamPage, labPage, careersPage, contactPage, privacyPage, toolsHubPage } from './company.mjs';
 import { productPage, academyPage, packPage, termsPage, notFoundPage } from './inner.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -25,6 +26,7 @@ const pages = [
   ...PRODUCTS.filter((p) => p.slug !== 'academy').map(productPage),
   packPage('explorer-pack'),
   packPage('builder-pack'),
+  productsHubPage(), servicesPage(), aboutPage(), teamPage(), labPage(), careersPage(), contactPage(), privacyPage(), toolsHubPage(),
   termsPage(),
   notFoundPage(),
 ];
@@ -32,7 +34,7 @@ pages.forEach((p) => write(p.file, page(p)));
 
 write('manifest.webmanifest', JSON.stringify({
   name: SITE.name, short_name: 'Consica', start_url: './index.html', scope: './', display: 'standalone',
-  background_color: '#f4fbf8', theme_color: '#006a60',
+  background_color: '#f5f8ff', theme_color: '#0959c8',
   icons: [
     { src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

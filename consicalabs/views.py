@@ -23,7 +23,10 @@ def serve_static_site(request, path=""):
         "products", "shared", "assets", "contents", 
         "desktop", "mobile", "tablet", "tools", "tutor", "scratch"
     }
-    allowed_files = {"index.html", "404.html", "terms-and-conditions.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml"}
+    allowed_files = {
+        "index.html", "404.html", "terms-and-conditions.html", "favicon.ico", "manifest.webmanifest", "robots.txt", "sitemap.xml",
+        "about.html", "team.html", "lab.html", "careers.html", "contact.html", "services.html", "privacy.html",
+    }
 
     # Determine the first segment of the path
     parts = normalized_path.split(os.sep)

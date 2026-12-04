@@ -3,6 +3,7 @@ import { icon, mark } from './layout.mjs';
 
 const rv = (i = 0) => `class="rv" style="--i:${i}"`;
 const shapes = ['cookie', 'flower', 'sunny', 'clover'];
+const more = (href, label) => `<div class="more rv"><a class="btn btn-tonal" href="${href}">${label} ${icon('arrow')}</a></div>`;
 
 function hero() {
   return `<section class="hero" id="hero">
@@ -25,7 +26,7 @@ function hero() {
 }
 
 function products() {
-  const tn = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
+  const tn = { azure: 'tn-azure', sky: 'tn-sky', aqua: 'tn-aqua', cobalt: 'tn-cobalt' };
   const tiles = PRODUCTS.map((p, i) => {
     const cls = i === 0 ? 'tn-pri' : tn[p.tone];
     return `<a class="tile ${cls} rv" style="--i:${i}" href="products/${p.file}">
@@ -37,21 +38,23 @@ function products() {
   return `<section class="block" id="products"><div class="wrap">
   <h2 class="h2 rv">Product universe</h2>
   <div class="bento">${tiles}</div>
+  ${more('products/index.html', 'All products')}
 </div></section>`;
 }
 
 function services() {
   return `<section class="block" id="services"><div class="wrap split">
-  <div class="split-sticky"><h2 class="h2 rv">What we build</h2></div>
+  <div class="split-sticky"><h2 class="h2 rv">What we build</h2>${more('services.html', 'All services')}</div>
   <ul class="rows">${SERVICES.map(([t, d, ic, tone], i) => `<li ${rv(i)}><span class="ico shp shp-${shapes[i % 4]} t-${tone}">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
 </div></section>`;
 }
 
 function vision() {
-  const tn = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
+  const tn = { azure: 'tn-azure', sky: 'tn-sky', aqua: 'tn-aqua', cobalt: 'tn-cobalt' };
   return `<section class="block" id="vision"><div class="wrap">
   <p class="statement rv">Software should not be a set of <em>isolated islands</em>. It should be one fluid ecosystem.</p>
   <div class="values">${VALUES.map(([t, d, ic, tone], i) => `<div class="tile ${tn[tone]} rv" style="--i:${i}"><span class="ico shp shp-${shapes[i % 4]} t-${tone}">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  ${more('about.html', 'About us')}
 </div></section>`;
 }
 
@@ -59,22 +62,25 @@ function team() {
   return `<section class="block" id="team"><div class="wrap">
   <h2 class="h2 rv">Leadership and culture</h2>
   <div class="team">${TEAM.map(([n, r, img], i) => `<article class="person rv" style="--i:${i}"><div class="avatar shp"><img src="assets/images/team/${img}.jpg" alt="${n}" width="560" height="560" loading="lazy"></div><h3>${n}</h3><p>${r}</p></article>`).join('')}</div>
+  ${more('team.html', 'Meet the team')}
 </div></section>`;
 }
 
 function lab() {
   return `<section class="block" id="lab"><div class="wrap">
   <h2 class="h2 rv">Innovation Lab</h2>
-  <div class="lab">${LAB.map(([t, tag, d], i) => `<article class="tile ${i ? 'tn-pri' : 'tn-saff'} rv" style="--i:${i}"><span class="lab-shape shp shp-${i ? 'sunny' : 'flower'}" ${i ? '' : 'style="background:var(--on-c);opacity:.9"'}></span><span class="chip">${tag}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+  <div class="lab">${LAB.map(([t, tag, d], i) => `<article class="tile ${i ? 'tn-pri' : 'tn-sky'} rv" style="--i:${i}"><span class="lab-shape shp shp-${i ? 'sunny' : 'flower'}" ${i ? '' : 'style="background:var(--on-c);opacity:.9"'}></span><span class="chip">${tag}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+  ${more('lab.html', 'Innovation Lab')}
 </div></section>`;
 }
 
 function quotes() {
-  const tn = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
+  const tn = { azure: 'tn-azure', sky: 'tn-sky', aqua: 'tn-aqua', cobalt: 'tn-cobalt' };
   return `<section class="block" id="testimonials"><div class="wrap">
   <h2 class="h2 rv">What partners say</h2>
 </div>
 <div class="wrap"><div class="quotes" tabindex="0" aria-label="Partner testimonials">${QUOTES.map(([q, n, r, tone]) => `<figure class="quote ${tn[tone]}"><blockquote>${q}</blockquote><figcaption><b>${n}</b><span>${r}</span></figcaption></figure>`).join('')}</div></div>
+<div class="wrap">${more('about.html', 'More about us')}</div>
 </section>`;
 }
 
@@ -82,6 +88,7 @@ function careers() {
   return `<section class="block" id="careers"><div class="wrap">
   <h2 class="h2 rv">Build the future with us</h2>
   <div class="roles">${ROLES.map(([t, d], i) => `<div class="role rv" style="--i:${i}"><div><h3>${t}</h3><p>${d}</p></div><a class="btn btn-tonal btn-sm" href="mailto:${SITE.email}?subject=${encodeURIComponent('Application: ' + t)}">Apply ${icon('arrow')}</a></div>`).join('')}</div>
+  ${more('careers.html', 'All careers')}
 </div></section>`;
 }
 
@@ -91,8 +98,8 @@ function contact() {
   <div class="contact">
     <div class="contact-info rv">
       <div class="info"><span class="ico shp shp-cookie">${icon('pin')}</span><div><b>${SITE.location}</b><span>Location</span></div></div>
-      <a class="info" href="https://wa.me/${SITE.whatsapp.replace(/^0+/, '')}"><span class="ico shp shp-flower t-saff">${icon('chat')}</span><div><b>${SITE.whatsapp}</b><span>WhatsApp</span></div></a>
-      <a class="info" href="mailto:${SITE.email}"><span class="ico shp shp-sunny t-coral">${icon('mail')}</span><div><b>${SITE.email}</b><span>Email</span></div></a>
+      <a class="info" href="https://wa.me/977${SITE.whatsapp.replace(/^0+/, '')}"><span class="ico shp shp-flower t-sky">${icon('chat')}</span><div><b>${SITE.whatsapp}</b><span>WhatsApp</span></div></a>
+      <a class="info" href="mailto:${SITE.email}"><span class="ico shp shp-sunny t-aqua">${icon('mail')}</span><div><b>${SITE.email}</b><span>Email</span></div></a>
     </div>
     <form class="form rv" id="contact-form" novalidate style="--i:2">
       <h3>Send a message</h3>

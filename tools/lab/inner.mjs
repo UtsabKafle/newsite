@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import { SITE, PRODUCTS, ACADEMY, PACKS } from './data.mjs';
 import { icon, mark } from './layout.mjs';
 
-const tn = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
-const bg = { mint: 'tn-mint', saff: 'tn-saff', coral: 'tn-coral', sage: 'tn-sage' };
+const tn = { azure: 'tn-azure', sky: 'tn-sky', aqua: 'tn-aqua', cobalt: 'tn-cobalt' };
+const bg = { azure: 'tn-azure', sky: 'tn-sky', aqua: 'tn-aqua', cobalt: 'tn-cobalt' };
 const shapes = ['cookie', 'flower', 'sunny', 'clover'];
 const mail = (subject) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 const back = (href, label) => `<a class="pill-back" href="${href}">${icon('back')}${label}</a>`;
@@ -23,10 +23,10 @@ export function productPage(p) {
     ? `<section class="block-sm"><div class="wrap"><div class="cards">${p.features.map(([t, d, ic], i) => `<div class="tile ${tn[p.tone]} rv" style="--i:${i}"><span class="ico shp shp-${shapes[i % 4]} t-${p.tone}">${icon(ic)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div></div></section>`
     : '';
   const body = `<section class="phero"><div class="wrap">
-  ${back(root + 'index.html#products', 'All products')}
+  ${back('index.html', 'All products')}
   <div class="phero-card ${bg[p.tone]}">
     <div><h1 class="display">${p.name}</h1><p class="lede">${p.title}. ${p.lede}</p>
-    <div class="btn-pair"><a class="btn" href="${mail('Demo request: ' + p.name)}">Request a demo ${icon('arrow')}</a><a class="btn btn-tonal" href="${root}index.html#products">View all products</a></div></div>
+    <div class="btn-pair"><a class="btn" href="${mail('Demo request: ' + p.name)}">Request a demo ${icon('arrow')}</a><a class="btn btn-tonal" href="index.html">View all products</a></div></div>
     <span class="phero-art shp t-${p.tone}">${icon(p.icon)}</span>
   </div></div></section>
 ${feats}
@@ -39,8 +39,8 @@ export function academyPage() {
   const p = PRODUCTS[0];
   const A = ACADEMY;
   const body = `<section class="phero"><div class="wrap">
-  ${back(root + 'index.html#products', 'All products')}
-  <div class="phero-card tn-mint">
+  ${back('index.html', 'All products')}
+  <div class="phero-card tn-azure">
     <div><h1 class="display">${p.name}</h1><p class="lede">${p.title}. ${p.lede}</p>
     <div class="btn-pair"><a class="btn" href="#packs">Tech packs ${icon('arrow')}</a><a class="btn btn-tonal" href="${mail('Demo request: Consica Academy')}">Request a demo</a></div></div>
     <span class="phero-art shp">${icon('grad')}</span>
@@ -53,7 +53,7 @@ export function academyPage() {
 
 <section class="block-sm"><div class="wrap split">
   <div class="split-sticky"><h2 class="h2 rv">Building confident builders</h2></div>
-  <ul class="rows">${A.builders.map(([t, d, ic], i) => `<li class="rv" style="--i:${i}"><span class="ico shp shp-${shapes[i]} t-${['mint', 'saff', 'coral'][i]}">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
+  <ul class="rows">${A.builders.map(([t, d, ic], i) => `<li class="rv" style="--i:${i}"><span class="ico shp shp-${shapes[i]} t-${['azure', 'sky', 'aqua'][i]}">${icon(ic)}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
 </div></section>
 
 <section class="block-sm"><div class="wrap">
@@ -68,7 +68,7 @@ export function academyPage() {
 
 <section class="block-sm"><div class="wrap split">
   <div class="split-sticky"><h2 class="h2 rv">Empower the educators</h2></div>
-  <ul class="rows">${A.educators.map(([t, d], i) => `<li class="rv" style="--i:${i}"><span class="ico shp shp-${shapes[i]} t-${['mint', 'saff', 'coral', 'sage'][i]}">${icon(['users', 'chip', 'book', 'chat'][i])}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
+  <ul class="rows">${A.educators.map(([t, d], i) => `<li class="rv" style="--i:${i}"><span class="ico shp shp-${shapes[i]} t-${['azure', 'sky', 'aqua', 'cobalt'][i]}">${icon(['users', 'chip', 'book', 'chat'][i])}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>
 </div></section>
 
 <section class="block-sm"><div class="wrap">
@@ -89,7 +89,7 @@ export function packPage(slug) {
   const k = PACKS[slug];
   const other = PACKS[k.other];
   const root = '../../';
-  const tones = ['mint', 'saff', 'coral', 'sage'];
+  const tones = ['azure', 'sky', 'aqua', 'cobalt'];
   const chips = [k.cls, k.level, k.count, k.extra].filter(Boolean).map((c) => `<span class="chip">${c}</span>`).join('');
   const body = `<section class="phero"><div class="wrap">
   ${back('../academy.html', 'Consica Academy')}

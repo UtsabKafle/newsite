@@ -1,23 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#006a60">
-
-  <title>Chapter 11: NFTs and Tokens | Consica Academy</title>
-  <meta name="description" content="Chapter 11: NFTs and Tokens.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config={theme:{extend:{colors:{brand:{DEFAULT:'#0959C8',50:'#E8F1FC',100:'#C5DBF7',200:'#8EB8EF',300:'#5694E4',400:'#2475D9',500:'#0959C8',600:'#0747A3',700:'#05367A',800:'#032652',900:'#021629'}},surface:{dark:'#0A0E17',darker:'#060910',card:'rgba(255,255,255,0.04)',glass:'rgba(255,255,255,0.06)'}},fontFamily:{display:['Poppins','system-ui','sans-serif'],body:['Inter','system-ui','sans-serif']},boxShadow:{glow:'0 0 60px rgba(9, 89, 200, 0.25)','glow-lg':'0 0 100px rgba(9, 89, 200, 0.35)',glass:'0 8px 32px rgba(0, 0, 0, 0.24)'}}}}</script>
-  <script>(function(){var s=localStorage.getItem('consica-theme');var t=s||'dark';if(!s&&window.matchMedia('(prefers-color-scheme:light)').matches)t='light';document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add(t);})();</script>
-  <link rel="stylesheet" href="../../../../shared/styles/base.css">
-  <link rel="stylesheet" href="../../../../shared/styles/animations.css">
-  <link rel="stylesheet" href="../../../../shared/styles/theme-overrides.css">
-  <link rel="icon" type="image/svg+xml" href="../../../../assets/icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../../../assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f8ff">
+<title>Chapter 11: NFTs and Tokens | Consica Academy</title>
+<meta name="description" content="Chapter 11: NFTs and Tokens.">
+<link rel="canonical" href="https://consicalabs.com/products/courses/lessons/module9/chapter-11-nfts-and-tokens.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://consicalabs.com/products/courses/lessons/module9/chapter-11-nfts-and-tokens.html"><meta property="og:title" content="Chapter 11: NFTs and Tokens | Consica Academy"><meta property="og:description" content="Chapter 11: NFTs and Tokens."><meta property="og:site_name" content="Consica Labs"><meta property="og:image" content="https://consicalabs.com/assets/images/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../../assets/icons/favicon.svg" type="image/svg+xml" id="fav">
+<link rel="icon" href="../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../../../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap">
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('consica-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.setAttribute('data-theme',t);r.classList.add(t,'js');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b1017':'#f5f8ff'})()</script>
+<link rel="stylesheet" href="../../../../shared/lab/css/tokens.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/shapes.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/base.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/components.css">
+<link rel="stylesheet" href="../../../../shared/lab/css/legacy.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{brand:{DEFAULT:'#0959C8',50:'#EAF1FD',100:'#D3E2FB',200:'#A9C7F7',300:'#6F9FEE',400:'#3A7BE0',500:'#0959C8',600:'#0747A3',700:'#05367A',800:'#032652',900:'#021629'},surface:{dark:'#0b1017',darker:'#0b1017'}},fontFamily:{display:['Bricolage Grotesque','Figtree','sans-serif'],body:['Figtree','sans-serif']}}}};</script>
+<style>
     .static-main{padding-top:var(--nav-height)}
     .static-main section{scroll-margin-top:calc(var(--nav-height) + 1rem)}
     .static-main{padding-top:3.5rem}
@@ -50,73 +57,88 @@
 
 .glass-panel{overflow-wrap:break-word;word-break:break-word}</style>
 </head>
-<body class="font-body bg-surface-darker text-theme antialiased overflow-x-hidden scrollbar-none pb-16 lg:pb-0">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  <div id="app-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-surface-darker"><div class="flex flex-col items-center gap-4"><div class="loader-ring" role="status" aria-label="Loading"></div><p class="text-sm text-theme-muted font-display tracking-wide">Consica Labs</p></div></div>
-  <div id="aurora-layer" class="aurora-layer pointer-events-none fixed inset-0 z-0" aria-hidden="true"><div class="aurora-blob aurora-blob-1"></div><div class="aurora-blob aurora-blob-2"></div><div class="aurora-blob aurora-blob-3"></div><div class="aurora-mesh"></div></div>
-  <div id="app-root" class="relative z-10 min-h-screen">
-    <header class="fixed top-0 left-0 right-0 z-40 glass-nav safe-top">
-      <nav class="max-w-[1600px] mx-auto px-5 lg:px-8 h-14 lg:h-[var(--nav-height)] flex items-center justify-between" aria-label="Main navigation">
-        <a href="../../../../index.html" class="flex items-center gap-2.5">
-          <span id="main-logo-trigger" class="flex items-center">
-            <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-light max-w-full">
-            <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-6 lg:h-7 html-logo-dark max-w-full">
-          </span>
-          <span class="font-display font-bold text-base lg:text-lg tracking-tight uppercase">Consica Labs</span>
-        </a>
-        <div class="hidden lg:flex items-center gap-8">
-          <a href="../../../../index.html#hero" class="nav-link text-sm">Home</a>
-          <a href="../../../../index.html#products" class="nav-link text-sm">Products</a>
-          <a href="../../../../index.html#services" class="nav-link text-sm">Services</a>
-          <a href="../../../../index.html#vision" class="nav-link text-sm">Philosophy</a>
-          <a href="../../../../index.html#team" class="nav-link text-sm">Team</a>
-          <a href="../../../../index.html#lab" class="nav-link text-sm">Lab</a>
-          <a href="../../../../index.html#testimonials" class="nav-link text-sm">Testimonials</a>
-          <a href="../../../../index.html#careers" class="nav-link text-sm">Careers</a>
-          <a href="../../../../index.html#contact" class="nav-link text-sm">Contact</a>
-        </div>
-        <div class="nav-actions flex items-center gap-3">
-          <button type="button" class="theme-toggle-btn p-2 rounded-lg glass-panel text-theme-muted hover:text-theme transition-colors" aria-label="Toggle theme">
-            <svg class="w-5 h-5 theme-show-dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
-            <svg class="w-5 h-5 theme-show-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-          </button>
-          <a href="../../../../index.html#contact" class="btn-primary magnetic-btn text-sm py-3 px-5 hidden sm:inline-flex">Contact</a>
-          <button type="button" id="mobile-menu-btn" class="p-2 rounded-lg glass-panel lg:hidden" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-          </button>
-        </div>
-      </nav>
-    </header>
-    <div id="logo-branding-overlay" class="logo-overlay"><img class="max-w-full" src="../../../../assets/images/consica.png" alt="Consica Labs"></div>
-    <div id="mobile-drawer" class="fixed inset-0 z-50 translate-x-full transition-transform duration-300" aria-hidden="true" inert>
-      <div class="absolute inset-0 bg-black/60" id="drawer-backdrop"></div>
-      <aside class="absolute right-0 top-0 bottom-0 w-[min(100%,320px)] glass-panel border-l border-theme p-6 flex flex-col">
-        <div class="flex justify-between items-center mb-8"><span class="font-display font-semibold">Menu</span><button type="button" id="mobile-menu-close" class="p-2" aria-label="Close menu">&times;</button></div>
-        <div class="flex flex-col gap-4">
-          <a href="../../../../index.html#hero" class="mobile-nav-link text-lg text-theme-soft py-2">Home</a>
-          <a href="../../../../index.html#products" class="mobile-nav-link text-lg text-theme-soft py-2">Products</a>
-          <a href="../../../../index.html#services" class="mobile-nav-link text-lg text-theme-soft py-2">Services</a>
-          <a href="../../../../index.html#vision" class="mobile-nav-link text-lg text-theme-soft py-2">Philosophy</a>
-          <a href="../../../../index.html#team" class="mobile-nav-link text-lg text-theme-soft py-2">Team</a>
-          <a href="../../../../index.html#lab" class="mobile-nav-link text-lg text-theme-soft py-2">Lab</a>
-          <a href="../../../../index.html#testimonials" class="mobile-nav-link text-lg text-theme-soft py-2">Testimonials</a>
-          <a href="../../../../index.html#careers" class="mobile-nav-link text-lg text-theme-soft py-2">Careers</a>
-          <a href="../../../../index.html#contact" class="mobile-nav-link text-lg text-theme-soft py-2">Contact</a>
-        </div>
-        <div class="drawer-contact-row mt-auto pt-6 flex flex-col gap-3"><a href="../../../../index.html#contact" class="btn-primary magnetic-btn text-center w-full">Contact</a></div>
-      </aside>
-    </div>
-    <nav class="mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 glass-nav pb-safe lg:hidden" aria-label="Quick navigation">
-      <div class="flex justify-around items-center h-16 px-2">
-        <a href="../../../../index.html#hero" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5V20H5v-9.5z"/></svg><span class="text-[10px] font-medium">Home</span></a>
-        <a href="../../../../index.html#products" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg><span class="text-[10px] font-medium">Products</span></a>
-        <a href="../../../../index.html#services" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg><span class="text-[10px] font-medium">Services</span></a>
-        <a href="../../../../index.html#contact" class="bottom-nav-item flex flex-col items-center gap-0.5 text-theme-faint hover:text-brand-300 transition-colors min-w-[64px] py-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 6h16v12H4V6l8 7 8-7"/></svg><span class="text-[10px] font-medium">Contact</span></a>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cl-mark" viewBox="86 70 1395 1428"><path fill="currentColor" fill-rule="evenodd" d="M868 73.3A714 714 0 1 0 800 1498H1481V1193H800A409 409 0 1 1 868 380.7Z M868 587.4V657A479 479 0 0 0 953 926A208 208 0 1 1 868 587.4Z M931 73H1218V657A129 127 0 0 0 1347 784H1481V1071H1347A416 414 0 0 1 931 657Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <div class="bar-in">
+    <a class="brand" href="../../../../index.html" aria-label="Consica Labs home"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span><span class="brand-name">Consica Labs</span></a>
+    <nav class="bar-nav" aria-label="Primary">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-products">Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+      <a class="bar-link is-on" href="../../../../products/academy.html" aria-current="page">Academy</a>
+      <a class="bar-link" href="../../../../services.html">Services</a>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="mm-company">Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
     </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <a class="btn btn-sm bar-cta" href="../../../../contact.html">Contact us</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+    </div>
+  </div>
+  <div class="mega" id="mm-products" hidden>
+    <div class="mega-in">
+      <div class="mm-grid"><a class="mm-row" href="../../../../products/academy.html">
+        <span class="ico shp shp-cookie t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+        <span class="mm-text"><b>Consica Academy</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/ai-systems.html">
+        <span class="ico shp shp-flower t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>
+        <span class="mm-text"><b>AI Systems</b><i>Intelligence</i></span></a><a class="mm-row" href="../../../../products/lms.html">
+        <span class="ico shp shp-sunny t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg></span>
+        <span class="mm-text"><b>LMS Platforms</b><i>EdTech</i></span></a><a class="mm-row" href="../../../../products/school-systems.html">
+        <span class="ico shp shp-clover t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg></span>
+        <span class="mm-text"><b>School Systems</b><i>Education</i></span></a><a class="mm-row" href="../../../../products/saas-tools.html">
+        <span class="ico shp shp-burst t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
+        <span class="mm-text"><b>SaaS Tools</b><i>SaaS</i></span></a><a class="mm-row" href="../../../../products/enterprise.html">
+        <span class="ico shp shp-pebble t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg></span>
+        <span class="mm-text"><b>Enterprise Software</b><i>Enterprise</i></span></a></div>
+      <aside class="mm-feature">
+        <h3>Consica Academy</h3>
+        <div class="mm-chips">
+          <a class="chip" href="../../../../products/courses/explorer-pack.html">Explorer Pack</a>
+          <a class="chip" href="../../../../products/courses/builder-pack.html">Builder Pack</a>
+          <a class="chip" href="../../../../tools/index.html">Tools</a>
+        </div>
+        <a class="btn btn-sm mm-all" href="../../../../products/index.html">All products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </aside>
+    </div>
+  </div>
+  <div class="mega mega-sm" id="mm-company" hidden>
+    <div class="mega-in"><div class="mm-grid mm-grid-sm"><a class="mm-row" href="../../../../about.html">
+        <span class="ico shp shp-sunny t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <span class="mm-text"><b>About</b></span></a><a class="mm-row" href="../../../../team.html">
+        <span class="ico shp shp-clover t-aqua"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span>
+        <span class="mm-text"><b>Team</b></span></a><a class="mm-row" href="../../../../lab.html">
+        <span class="ico shp shp-burst t-cobalt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <span class="mm-text"><b>Innovation Lab</b></span></a><a class="mm-row" href="../../../../careers.html">
+        <span class="ico shp shp-pebble t-azure"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span>
+        <span class="mm-text"><b>Careers</b></span></a><a class="mm-row" href="../../../../contact.html">
+        <span class="ico shp shp-cookie t-sky"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></span>
+        <span class="mm-text"><b>Contact</b></span></a></div></div>
+  </div>
+</header>
+<div class="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu" inert>
+  <div class="sheet-grab" aria-hidden="true"></div>
+  <div class="sheet-body">
+    <details class="sh-group"><summary>Products <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../products/academy.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span>Consica Academy</span></a><a class="sh-link" href="../../../../products/ai-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span>AI Systems</span></a><a class="sh-link" href="../../../../products/lms.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M2 13l10 5 10-5"/></svg><span>LMS Platforms</span></a><a class="sh-link" href="../../../../products/school-systems.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6M12 9v2"/></svg><span>School Systems</span></a><a class="sh-link" href="../../../../products/saas-tools.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>SaaS Tools</span></a><a class="sh-link" href="../../../../products/enterprise.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2"/></svg><span>Enterprise Software</span></a><a class="sh-link" href="../../../../products/index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>All products</span></a></div>
+    </details>
+    <a class="sh-top" href="../../../../products/academy.html">Academy</a>
+    <a class="sh-top" href="../../../../services.html">Services</a>
+    <details class="sh-group"><summary>Company <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sh-list"><a class="sh-link" href="../../../../about.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>About</span></a><a class="sh-link" href="../../../../team.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span>Team</span></a><a class="sh-link" href="../../../../lab.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg><span>Innovation Lab</span></a><a class="sh-link" href="../../../../careers.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg><span>Careers</span></a><a class="sh-link" href="../../../../contact.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg><span>Contact</span></a></div>
+    </details>
+  </div>
+  <div class="sheet-foot"><a class="btn" href="../../../../contact.html">Contact us <svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="icon-btn theme-btn" type="button" aria-label="Toggle theme"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></div>
+</div>
+<main id="main" class="lesson static-main">
 
 
-    <main id="main-content" class="static-main">
+
+
       <article class="px-5 pt-12 pb-6 lg:px-8 lg:pt-24 lg:pb-16 max-w-[1600px] mx-auto">
         <div class="flex items-center gap-3 mb-4">
           <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-500/20 text-brand-200 uppercase tracking-wide">Chapter 11</span>
@@ -363,51 +385,26 @@
           </section>
 
 </article>
-    </main>
+    
 
-    <footer class="border-t border-theme pb-28 lg:pb-16 pt-16">
-      <div class="px-5 lg:max-w-[1600px] lg:mx-auto lg:px-8">
-        <div class="grid gap-10 lg:grid-cols-4 lg:gap-12">
-          <div class="lg:col-span-2">
-            <a href="../../../../index.html" class="flex items-center gap-2.5">
-              <img src="../../../../assets/brand/tile-light.svg" alt="Consica Labs" class="h-7 html-logo-light max-w-full">
-              <img src="../../../../assets/brand/tile-dark.svg" alt="Consica Labs" class="h-7 html-logo-dark max-w-full">
-              <span class="font-display font-bold text-xl tracking-tight uppercase">Consica Labs</span>
-            </a>
-            <p class="mt-3 text-sm text-theme-muted max-w-sm">Software &middot; EdTech &middot; SaaS &middot; Innovation Lab. Building trust through intelligent technology.</p>
-          </div>
-          <div>
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-theme-faint mb-4">Products</h4>
-            <ul class="space-y-2 text-sm text-theme-muted">
-              <li><a href="../../../academy.html" class="hover:text-theme transition-colors">Consica Academy</a></li>
-              <li><a href="../../../ai-systems.html" class="hover:text-theme transition-colors">AI Systems</a></li>
-              <li><a href="../../../lms.html" class="hover:text-theme transition-colors">LMS Platforms</a></li>
-              <li><a href="../../../school-systems.html" class="hover:text-theme transition-colors">School Systems</a></li>
-              <li><a href="../../../saas-tools.html" class="hover:text-theme transition-colors">SaaS Tools</a></li>
-              <li><a href="../../../enterprise.html" class="hover:text-theme transition-colors">Enterprise Software</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 class="text-xs font-semibold uppercase tracking-wider text-theme-faint mb-4">Academy</h4>
-            <ul class="space-y-2 text-sm text-theme-muted">
-              <li><a href="../../explorer-pack.html" class="hover:text-theme transition-colors">Explorer Pack</a></li>
-              <li><a href="../../builder-pack.html" class="hover:text-theme transition-colors">Builder Pack</a></li>
-              <li><a href="../../../../index.html#contact" class="hover:text-theme transition-colors">Contact</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="mt-12 pt-8 border-t border-theme flex flex-col gap-4 lg:flex-row lg:justify-between lg:items-center text-sm text-theme-faint">
-          <p>&copy; 2026 Consica Labs. All rights reserved.</p>
-          <p>info@consicalabs.com</p>
-        </div>
-      </div>
-    </footer>
+
+
+</main>
+<footer class="footer">
+  <div class="footer-in">
+    <div class="foot-top">
+      <a class="foot-word" href="../../../../index.html"><span class="brand-tile"><svg viewBox="0 0 1395 1428" aria-hidden="true"><use href="#cl-mark" width="1395" height="1428"/></svg></span>Consica Labs</a>
+      <a class="btn btn-foot" href="mailto:info@consicalabs.com"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>info@consicalabs.com</a>
+    </div>
+    <div class="foot-cols">
+      <div><h4>Products</h4><a href="../../../../products/academy.html">Consica Academy</a><a href="../../../../products/ai-systems.html">AI Systems</a><a href="../../../../products/lms.html">LMS Platforms</a><a href="../../../../products/school-systems.html">School Systems</a><a href="../../../../products/saas-tools.html">SaaS Tools</a><a href="../../../../products/enterprise.html">Enterprise Software</a></div>
+      <div><h4>Academy</h4><a href="../../../../products/courses/explorer-pack.html">Explorer Pack</a><a href="../../../../products/courses/builder-pack.html">Builder Pack</a><a href="../../../../tools/index.html">Tools</a><a href="../../../../services.html">Services</a></div>
+      <div><h4>Company</h4><a href="../../../../about.html">About</a><a href="../../../../team.html">Team</a><a href="../../../../lab.html">Innovation Lab</a><a href="../../../../careers.html">Careers</a><a href="../../../../contact.html">Contact</a></div>
+      <div><h4>Legal</h4><a href="../../../../terms-and-conditions.html">Terms and Conditions</a><a href="../../../../privacy.html">Privacy</a></div>
+    </div>
+    <div class="foot-base"><span>&copy; 2026 Consica Labs</span><span>Shivasatakshi, Nepal</span></div>
   </div>
-  <script src="../../../../shared/data/brand.js" defer></script>
-  <script src="../../../../shared/data/products.js" defer></script>
-  <script src="../../../../shared/utils/dom.js" defer></script>
-  <script src="../../../../shared/utils/accessibility.js" defer></script>
-  <script src="../../../../shared/scripts/animation-engine.js" defer></script>
-  <script src="../../../../shared/scripts/static-init.js" defer></script>
+</footer>
+<script src="../../../../shared/lab/js/lab.js" defer></script>
 </body>
 </html>

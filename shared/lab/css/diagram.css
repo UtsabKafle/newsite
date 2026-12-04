@@ -1,0 +1,24 @@
+/* Consica Labs skin for the self-contained interactive diagrams. Loaded after each diagram's own styles.css:
+   remaps the shared custom properties to the lab tokens and removes shadows. */
+html[data-theme="dark"]{
+  --bg:#0b1017;--bg2:#080c12;--bg-secondary:#080c12;--surface:#151c26;--surface2:#202833;--surface3:#2a323e;--card:#151c26;--hover:#202833;
+  --text:#e1e7f1;--text-primary:#e1e7f1;--text2:#bcc5d6;--text-secondary:#bcc5d6;--text3:#8f99ab;--text-muted:#8f99ab;--text-faint:#8f99ab;--muted:#8f99ab;
+  --accent:#3b7be8;--accent-hover:#5b93f0;--accent2:#9dbfff;--brand:#3b7be8;--brand-light:#9dbfff;
+  --border:#3a4352;--border2:#3a4352;--border-hover:#8791a4;--glass:#151c26;--glass-border:#3a4352;--shadow:none;--glow:transparent;
+  --color-input:#6fa3ff;--color-process:#5ccbf5;--color-output:#4fd8cf;--color-storage:#8fa8f2;--warning:#5ccbf5;--success:#4fd8cf;--danger:#ffb4ab;--error:#ffb4ab;
+}
+html[data-theme="light"]{
+  --bg:#f5f8ff;--bg2:#edf2fc;--bg-secondary:#edf2fc;--surface:#ffffff;--surface2:#e6edf9;--surface3:#dfe7f6;--card:#ffffff;--hover:#e6edf9;
+  --text:#0b1626;--text-primary:#0b1626;--text2:#3f4a5e;--text-secondary:#3f4a5e;--text3:#5b667a;--text-muted:#5b667a;--text-faint:#5b667a;--muted:#5b667a;
+  --accent:#0959c8;--accent-hover:#0747a3;--accent2:#0959c8;--brand:#0959c8;--brand-light:#0747a3;
+  --border:#c4cee2;--border2:#c4cee2;--border-hover:#6c778c;--glass:#ffffff;--glass-border:#c4cee2;--shadow:none;--glow:transparent;
+  --color-input:#0959c8;--color-process:#00677a;--color-output:#00605a;--color-storage:#1a3a8c;--warning:#00677a;--success:#00605a;--danger:#ba1a1a;--error:#ba1a1a;
+}
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+body,button,input,select,textarea{font-family:"Figtree",ui-sans-serif,system-ui,sans-serif}
+.lab-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 16px;background:var(--bg);border-bottom:1px solid var(--border);position:relative;z-index:5}
+.lab-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--surface2);color:var(--text);font:700 15px/1 "Figtree",sans-serif;text-decoration:none;transition:border-radius .5s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.lab-bar a:hover{border-radius:14px;background:var(--surface3)}
+.lab-bar .lab-home{padding:0 14px 0 8px;background:none}
+.lab-bar .lab-home img{width:32px;height:32px;border-radius:10px}
+.lab-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
