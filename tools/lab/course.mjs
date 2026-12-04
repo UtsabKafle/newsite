@@ -14,7 +14,7 @@ const TONES = ['azure', 'sky', 'aqua', 'cobalt'];
 const SHAPES = ['cookie', 'flower', 'sunny', 'clover', 'burst', 'pebble'];
 const tone = (n) => TONES[(n - 1) % 4];
 const pad = (n) => String(n).padStart(2, '0');
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const esc = (s) => s.replace(/\s+\u2014\s+/g, ', ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clean = (t) => t.replace(/\s*[\u2014|-]\s*Interactive Diagram.*$/i, '').trim();
 const mail = (subject) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

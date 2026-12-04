@@ -53,8 +53,12 @@ for (const f of ['tools/codequest.html', 'tools/html.html', 'tools/psim.html', '
   let s = fs.readFileSync(file, 'utf8');
   const root = rootOf(file);
   s = s.replace(/<!--lab:icons-->[\s\S]*?<!--\/lab:icons-->\r?\n?/, '').replace(/<link rel="(?:shortcut )?icon"[^>]*>\s*/g, '').replace(/<meta name="theme-color"[^>]*>\s*/g, '');
-  const block = `<!--lab:icons-->\n<link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">\n<meta name="theme-color" content="#0959c8">\n<!--/lab:icons-->\n`;
-  s = s.replace('</head>', block + '</head>');
+  const block = `<!--lab:icons-->\n<link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">\n<meta name="theme-color" content="#0959c8">\n<link rel="stylesheet" href="${root}shared/lab/css/tool.css">\n<!--/lab:icons-->\n`;
+  s = s.replace(/https:\/\/www\.consicalabs\.com\/assets\/[^"']*(?:logo|tile)[^"']*/g, `${root}assets/brand/tile-light.svg`);
+  s = s.replace(/<!--lab:home-->[\s\S]*?<!--\/lab:home-->\r?\n?/, '');
+  const isTools = f === 'tools/index.html';
+  const pill = `<!--lab:home--><a class="tool-home" href="${root}tools/index.html" aria-label="All tools"><img src="${root}assets/brand/tile-light.svg" alt="">Tools</a><!--/lab:home-->\n`;
+  s = s.replace('</head>', block + '</head>').replace(/<\/body>/, pill + '</body>');
   fs.writeFileSync(file, s);
   tools++;
 }

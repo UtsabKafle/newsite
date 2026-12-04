@@ -1,0 +1,14 @@
+/* Consica Labs palette for the standalone tools. Loaded last; recolours the original palettes to Consica blue. */
+:root{--sun:#a9c7ff;--sun-dim:rgba(169,199,255,.16)}
+img[src$="tile-dark.svg"],img[src$="tile-light.svg"]{background:transparent!important;padding:0!important;height:34px!important;width:34px!important;border-radius:11px!important}
+.bg-purple-600,.bg-purple-500{background-color:#3a5fc8!important}
+.bg-purple-600:hover,.hover\:bg-purple-500:hover{background-color:#4a72dd!important}
+.bg-green-600,.bg-brand-green,.bg-green-500:not(.rounded-full){background-color:#0959c8!important}
+.bg-green-600:hover,.hover\:bg-green-500:hover{background-color:#1a6ee0!important}
+.text-brand-green{color:#0959c8!important}
+.bg-green-50{background-color:#eaf1fd!important}
+.code-block.loop-block{background-color:#3a5fc8!important;border-bottom-color:#2a47a0!important}
+header.bg-green-600,header.bg-brand-green{background-color:#0959c8!important}
+.tool-home{position:fixed;right:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 8px;border-radius:22px;background:#0959c8;color:#fff;font:700 15px/1 "Figtree",system-ui,sans-serif;text-decoration:none;transition:border-radius .5s cubic-bezier(.3,1.5,.5,1)}
+.tool-home:hover{border-radius:12px}
+.tool-home img{width:30px!important;height:30px!important;border-radius:10px!important;background:#fff!important;padding:3px!important}
