@@ -1,10 +1,11 @@
-// Site shell: header with its two menus, search and theme, the phone menu, and the footer. Used by every generated page.
+// Site shell: header with its products menu, search and theme, the phone menu, and the footer. Used by every generated page.
 import fs from 'node:fs';
-import { SITE, NAV, PRODUCTS, CATEGORY } from './data.mjs';
+import { SITE, NAV, PRODUCTS } from './data.mjs';
 import { icon, mark, wordmark } from './icons.mjs';
 
 const lettering = fs.readFileSync(new URL('./svg/footer-lettering.svg', import.meta.url), 'utf8').trim();
 const modes = (id) => `<div class="seg" role="radiogroup" aria-label="Theme"${id ? ` id="${id}"` : ''}><button type="button" role="radio" aria-checked="true" data-mode="light">Light</button><button type="button" role="radio" aria-checked="false" data-mode="dark">Dark</button></div>`;
+const logo = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${mark()}</a>`;
 const brand = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${mark()}<span class="brand-word">${wordmark}<span>labs</span></span></a>`;
 
 export function nav({ root, file }) {
@@ -12,18 +13,18 @@ export function nav({ root, file }) {
   const cur = (p) => (file === p ? ' aria-current="page"' : '');
   const inAcademy = file === 'products/academy.html' || file.startsWith('products/courses/') || file.startsWith('tools/');
   const inProducts = file.startsWith('products/') && !inAcademy;
-  const inCompany = NAV.company.items.some(([, p]) => p === file) && file !== 'contact.html';
   const pack = [['Explorer Pack', 'products/courses/explorer-pack.html'], ['Builder Pack', 'products/courses/builder-pack.html'], ['Tools', 'tools/index.html'], ['All products', 'products/index.html']];
   const link = ([label, p]) => `<a href="${u(p)}"${cur(p)}>${label}</a>`;
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
-    ${brand(u('index.html'))}
+    ${logo(u('index.html'))}
     <nav class="bar-nav" aria-label="Main">
       <button class="nl${inProducts ? ' is-on' : ''}" type="button" aria-expanded="false" aria-controls="drop-products">Products ${icon('chevron')}</button>
       <a class="nl${inAcademy ? ' is-on' : ''}" href="${u('products/academy.html')}"${cur('products/academy.html')}>Academy</a>
       <a class="nl" href="${u('services.html')}"${cur('services.html')}>Services</a>
-      <button class="nl${inCompany ? ' is-on' : ''}" type="button" aria-expanded="false" aria-controls="drop-company">Company ${icon('chevron')}</button>
+      <a class="nl" href="${u('about.html')}"${cur('about.html')}>About</a>
+      <a class="nl" href="https://ai.consicalabs.com/">AI Lab</a>
       <a class="nl" href="${u('contact.html')}"${cur('contact.html')}>Contact</a>
     </nav>
     <div class="bar-end">
@@ -34,14 +35,14 @@ export function nav({ root, file }) {
           <details${inProducts ? ' open' : ''}><summary>Products ${icon('chevron')}</summary><div>${PRODUCTS.map((p) => link([p.name, 'products/' + p.file])).join('')}${link(pack[3])}</div></details>
           ${link(['Academy', 'products/academy.html'])}
           ${link(['Services', 'services.html'])}
-          <details${inCompany ? ' open' : ''}><summary>Company ${icon('chevron')}</summary><div>${NAV.company.items.filter(([, p]) => p !== 'contact.html').map(link).join('')}</div></details>
+          ${link(['About', 'about.html'])}
+          ${link(['AI Lab', 'https://ai.consicalabs.com/'])}
           ${link(['Contact', 'contact.html'])}
         </nav><div class="menu-end">Appearance ${modes()}</div></div>
       </details>
     </div>
   </div>
-  <div class="drop" id="drop-products" hidden><div class="drop-grid">${PRODUCTS.map((p) => `<a href="${u('products/' + p.file)}"${cur('products/' + p.file)}>${p.name}<small>${CATEGORY[p.slug]}</small></a>`).join('')}</div><div class="drop-foot">${pack.map(link).join('')}</div></div>
-  <div class="drop" id="drop-company" hidden><div class="drop-grid one">${NAV.company.items.filter(([, p]) => p !== 'contact.html').map(link).join('')}</div></div>
+  <div class="drop" id="drop-products" hidden><div class="drop-grid">${PRODUCTS.map((p) => `<a href="${u('products/' + p.file)}"${cur('products/' + p.file)}>${p.name}</a>`).join('')}</div><div class="drop-foot">${pack.map(link).join('')}</div></div>
 </header>`;
 }
 
@@ -55,7 +56,7 @@ export function footer({ root }) {
       <div class="foot-cols">
         ${col('Products', PRODUCTS.map((p) => [p.name, 'products/' + p.file]))}
         ${col('Academy', [['Explorer Pack', 'products/courses/explorer-pack.html'], ['Builder Pack', 'products/courses/builder-pack.html'], ['Tools', 'tools/index.html'], ['Services', 'services.html']])}
-        ${col('Company', NAV.company.items)}
+        ${col('Company', NAV.company)}
         ${col('Legal', [['Terms and Conditions', 'terms-and-conditions.html'], ['Privacy', 'privacy.html']])}
       </div>
     </div>

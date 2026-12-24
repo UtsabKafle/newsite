@@ -27,12 +27,12 @@
   const bar = $('.bar'), find = $('.find'), menu = $('.menu'), drops = $$('[aria-controls^=drop-]');
   let lastY = scrollY;
   addEventListener('scroll', () => {
-    const y = scrollY, moved = y - lastY; lastY = y;
+    const y = scrollY, moved = y - lastY; lastY = y; bar.toggleAttribute('data-moved', y > 4);
     if (y < 80 || moved < -3) bar.removeAttribute('data-away');
     else if (moved > 3 && !bar.contains(document.activeElement) && !$('[aria-expanded=true]', bar)) bar.setAttribute('data-away', '');
   }, { passive: true });
 
-  // ---- Products and Company.
+  // ---- The products menu.
   const shut = (but) => drops.forEach((b) => { if (b === but) return; b.setAttribute('aria-expanded', 'false'); document.getElementById(b.getAttribute('aria-controls')).hidden = true; });
   drops.forEach((b) => b.addEventListener('click', () => {
     const box = document.getElementById(b.getAttribute('aria-controls')), open = box.hidden; shut(b); closeFind();
@@ -111,14 +111,6 @@
     const to = (v) => { goal = v; fill = getComputedStyle(card).getPropertyValue('--tide').trim(); if (!frame) { last = performance.now(); frame = requestAnimationFrame(paint); } };
     card.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') to(1); }); card.addEventListener('pointerleave', () => to(0));
     card.addEventListener('focusin', () => to(1)); card.addEventListener('focusout', () => to(0));
-  }
-
-  // ---- What partners say: pick one.
-  for (const box of $$('.qt')) {
-    const tabs = $$('.qt-list button', box), says = $$('.qt-all > figure', box);
-    const pick = (i, focus) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; }); says.forEach((s, j) => s.classList.toggle('on', i === j)); if (focus) tabs[i].focus(); };
-    tabs.forEach((t, i) => { t.addEventListener('click', () => pick(i)); t.addEventListener('keydown', (e) => { const go = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (go === undefined) return; e.preventDefault(); pick((go + tabs.length) % tabs.length, true); }); });
-    pick(0);
   }
 
   // ---- Home: scrolling brings the islands together, then lays the bridges.

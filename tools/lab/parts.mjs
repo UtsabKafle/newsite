@@ -1,6 +1,6 @@
 // The parts pages are put together from. Each one is drawn by shared/lab/css/site.css.
 import fs from 'node:fs';
-import { SITE, TEAM, QUOTES, STACK } from './data.mjs';
+import { SITE, TEAM, STACK, MODELS } from './data.mjs';
 import { icon, plate } from './layout.mjs';
 
 export const mail = (subject) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
@@ -29,6 +29,7 @@ export const cols = (list) => `<div class="cols">${list.map(([t, d, kind]) => `<
 export const numbered = (list) => `<ol class="cols two">${list.map(([t, d], i) => `<li><span class="n">${i + 1}</span><h3 class="h3">${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 export const rows = (list) => `<div>${list.map(([t, d]) => `<div class="wy-row duo"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`;
 export const goRows = (list) => `<div>${list.map(([t, d, href, label]) => `<div class="wy-row go"><h3>${t}</h3><p>${d}</p><a class="link" href="${href}">${label} ${icon('arrow', 'arr')}</a></div>`).join('')}</div>`;
+export const models = () => goRows(MODELS.map(([n, d, href]) => [n, d, href, 'Open']));
 export const lines = (list) => `<div class="pg-rows">${list.map(([t, d, art, tone]) => `<div class="pg-row tone-${tone}"><div class="pg-line"><h3>${t}</h3><p class="pg-sum"><span>${d}</span></p></div><div class="pg-pic">${plate(art, { rest: true })}</div></div>`).join('')}</div>`;
 export const pair = (title, inner) => `<div class="pair"><h2 class="h2">${title}</h2>${inner}</div>`;
 export const closing = (title, acts) => sec(`<div class="pair rule"><h2 class="h2">${title}</h2><div class="acts">${acts}</div></div>`);
@@ -37,8 +38,6 @@ const shapes = JSON.parse(fs.readFileSync(new URL('./svg/shapes.json', import.me
 const looks = [['m3-sunny', 'blue', '50% 0'], ['m3-clover8', 'pink', '50% 22%'], ['m3-squircle', 'green', '50% 40%'], ['m3-cookie6', 'amber', '50% 22%']];
 export const people = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${looks.map(([s]) => `<clipPath id="${s}" clipPathUnits="objectBoundingBox"><path d="${shapes[s]}"/></clipPath>`).join('')}</defs></svg>
 <ul class="pp-row">${TEAM.map(([n, r, img], i) => `<li class="pp tone-${looks[i][1]}"><div class="pp-pic"><svg class="pp-back" viewBox="0 0 1 1" aria-hidden="true"><path d="${shapes[looks[i][0]]}"/></svg><img src="assets/images/team/${img}.jpg" alt="${n}" width="560" height="560" loading="lazy" decoding="async" style="clip-path:url(#${looks[i][0]});--at:${looks[i][2]}"></div><h3 class="h3">${n}</h3><p>${r}</p></li>`).join('')}</ul>`;
-
-export const quotes = () => `<div class="qt"><div class="qt-list" role="tablist" aria-label="Partners">${QUOTES.map(([, n], i) => `<button type="button" role="tab" id="qt-${i}" aria-controls="qs-${i}">${n}</button>`).join('')}</div><div class="qt-all">${QUOTES.map(([q, n, r], i) => `<figure id="qs-${i}" role="tabpanel" aria-labelledby="qt-${i}"><blockquote>${q}</blockquote><figcaption><b>${n}</b>, ${r}</figcaption></figure>`).join('')}</div></div>`;
 
 const LOGO = { 'Node.js': 'nodejs' };
 const logo = (n) => { const f = LOGO[n] || n.toLowerCase(), one = (x, c) => `<img class="lg-i ${c}" src="assets/logos/${x}.svg" alt="" width="26" height="26" loading="lazy">`; return `<li>${one(f, 'l')}${one(f + '-dark', 'd')}${n}</li>`; };

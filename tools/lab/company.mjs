@@ -1,53 +1,39 @@
 // Company pages: products hub, services, about, team, lab, careers, contact, privacy, tools hub.
-import { SITE, SERVICES, VALUES, ROLES, PROCESS, PERKS, TOOLS, STORY } from './data.mjs';
-import { mail, button, intro, sec, headed, cards, cols, numbered, rows, goRows, lines, pair, closing, people, quotes, stackGrid, contact, form } from './parts.mjs';
-import { productCards, labList } from './home.mjs';
+import { SITE, SERVICES, TOOLS } from './data.mjs';
+import { button, link, intro, sec, headed, cards, goRows, lines, models, pair, closing, people, stackGrid, contact, form } from './parts.mjs';
+import { productCards } from './home.mjs';
 import { reading } from './inner.mjs';
 
 const talk = button('contact.html', 'Talk to us');
 const page = (file, title, desc, parts, root = '') => ({ file, root, title, desc, body: parts.join('\n') });
 
 export const productsHubPage = () => page('products/index.html', 'Products | Consica Labs', 'Academy, AI systems, LMS, school systems, SaaS tools and enterprise software from Consica Labs.', [
-  intro({ title: 'Products', text: 'Six products, one ecosystem.', art: 'village' }).replace('class="plate"', 'class="plate low"'),
+  intro({ title: 'Products', art: 'village' }).replace('class="plate"', 'class="plate low"'),
   sec(productCards()),
   sec(pair('Learn with the Academy', goRows([['Explorer Pack', 'Class 5 to 7', 'courses/explorer-pack.html', 'Open'], ['Builder Pack', 'Class 8 to 10', 'courses/builder-pack.html', 'Open'], ['Tools and playgrounds', 'Open in the browser. No installs.', '../tools/index.html', 'Open']]))),
   closing('Not sure which fits?', button('../contact.html', 'Talk to us')),
 ], '../');
 
-export const servicesPage = () => page('services.html', 'Services | Consica Labs', 'Web and mobile apps, LMS, AI architectures, enterprise systems and security consulting.', [
-  intro({ title: 'Services', text: 'Engineering and design for teams that need it done properly.', art: 'toolkit', acts: button('contact.html', 'Start a project') + button('#process', 'How we work', true) }),
-  sec(headed('What we build') + lines(SERVICES)),
-  sec(headed('How we work') + cols(PROCESS.map(([t, d], i) => [t, d, `Step ${i + 1}`])), { id: 'process' }),
+export const servicesPage = () => page('services.html', 'Services | Consica Labs', 'Web applications, mobile apps, learning platforms and AI from Consica Labs.', [
+  intro({ title: 'Services', text: 'We design, build and look after software for schools, businesses and startups.', art: 'toolkit', acts: button('contact.html', 'Start a project') }),
+  sec(lines(SERVICES)),
   sec(pair('Our stack', stackGrid()), { id: 'stack' }),
   closing('Have a project in mind?', talk),
 ]);
 
-export const aboutPage = () => page('about.html', 'About | Consica Labs', 'Consica Labs unites software engineering, education technology and SaaS into one ecosystem.', [
-  intro({ title: 'Software should not be a set of isolated islands.', text: 'It should be one fluid ecosystem.', art: 'village' }).replace('class="plate"', 'class="plate low"'),
-  sec(cols(VALUES)),
-  sec(pair('What we do', rows(STORY))),
-  sec(headed('What partners say') + quotes()),
-  closing('Meet the people behind it', button('team.html', 'Team') + button('careers.html', 'Careers', true)),
+export const aboutPage = () => page('about.html', 'About | Consica Labs', 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', [
+  intro({ title: 'Software should not be a set of isolated islands.', text: 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', art: 'village', acts: talk }).replace('class="plate"', 'class="plate low"'),
+  sec(headed('Team') + people(), { id: 'team' }),
+  sec(pair('What we do', goRows([
+    ['Consica Academy', 'Coding, robotics and AI for school students.', 'products/academy.html', 'Open'],
+    ['Products', 'Learning, school, subscription and business software.', 'products/index.html', 'Open'],
+    ['Services', 'Web, mobile and AI work for clients.', 'services.html', 'Open'],
+  ]))),
+  sec(pair('AI Lab', models())),
 ]);
 
-export const teamPage = () => page('team.html', 'Team | Consica Labs', 'The people building Consica Labs.', [
-  intro({ title: 'Team', text: 'The people building Consica Labs.', art: 'tea' }),
-  sec(people()),
-  closing('Want to work with us?', button('careers.html', 'Open roles') + button('contact.html', 'Contact', true)),
-]);
-
-export const labPage = () => page('lab.html', 'Innovation Lab | Consica Labs', 'Edge computer vision and decentralized learning protocols from the Consica Labs Innovation Lab.', [
-  intro({ title: 'Innovation Lab', text: 'Where tomorrow gets prototyped today.', art: 'telescope' }),
-  sec(labList()),
-  closing('Research with us', button(mail('Lab collaboration'), 'Collaborate') + button('careers.html', 'Careers', true)),
-]);
-
-export const careersPage = () => page('careers.html', 'Careers | Consica Labs', 'Open roles at Consica Labs in engineering and education.', [
-  intro({ title: 'Careers', text: 'Build the future with us.', art: 'chair' }),
-  sec(headed('Open roles') + goRows(ROLES.map(([t, d]) => [t, d, mail('Application: ' + t), 'Apply']))),
-  sec(headed('Why Consica') + cols(PERKS)),
-  closing('Do not see your role?', button(mail('Open application'), 'Send an application')),
-]);
+// Pages that are gone keep their address and lead on, so old links still work.
+export const moved = [['team.html', 'about.html#team', 'Team'], ['lab.html', 'https://ai.consicalabs.com/', 'AI Lab'], ['careers.html', 'contact.html', 'Contact']];
 
 export const contactPage = () => page('contact.html', 'Contact | Consica Labs', 'Contact Consica Labs by email, WhatsApp or the form.', [
   `<section class="intro wrap"><div class="intro-words"><h1>Contact</h1><div style="margin-top:1.75rem">${contact()}</div></div>${intro({ title: '', art: 'postbox' }).match(/<figure[\s\S]*<\/figure>/)[0]}</section>`,
