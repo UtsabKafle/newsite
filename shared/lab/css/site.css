@@ -259,6 +259,7 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
 .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:2rem clamp(1.25rem,2.4vw,2.5rem); }
 
 @media (min-width:621px) and (max-width:1100px) { .cols:not(.two):has(> :nth-child(4):last-child) { grid-template-columns:1fr 1fr; } }
+@media (min-width:901px) { .cols:not(.two):has(> :nth-child(6):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .cols > * { padding-top:1.125rem; border-top:1px solid var(--ink); }
 .cols .h3 + p { margin-top:.5rem; }
 .cols p { font-size:1rem; color:var(--ink2); text-wrap:pretty; }
@@ -392,7 +393,7 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
   .intro .plate { margin-block:-1vw -3vw; }
 }
 
-/* ---- Home. Six islands, one for each product, joined by bridges. --T is the side of one island's square. */
+/* ---- Home. An island for each product, joined by bridges. --T is the side of one island's square. */
 .ar { --T:clamp(13rem,min(21.5vw,(100svh - var(--bar) - 9rem) / 1.54),31rem); display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(1rem,2vw,2rem); padding-top:clamp(.5rem,1.4vh,1.25rem); padding-bottom:var(--gap); overflow:clip; }
 .ar h1 span { white-space:nowrap; }
 .ar h1 { max-width:8.6em; font-size:clamp(2.375rem,1.1rem + 2.7vw,4.5rem); line-height:1.06; letter-spacing:-.05em; }
@@ -408,6 +409,7 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
 :is(.ar-isle,.ar-span) :is(.plate,canvas) { width:100%; height:100%; aspect-ratio:1; }
 .i-a { --x:0; --y:0; --ay:-.2; z-index:1; } .i-b { --x:.6; --y:.3; --ax:.1; --ay:-.12; z-index:3; } .i-c { --x:1.2; --y:.6; --ax:.22; z-index:5; }
 .i-d { --x:-.6; --y:.3; --ax:-.22; z-index:3; } .i-e { --x:0; --y:.6; --ax:-.1; --ay:.12; z-index:5; } .i-f { --x:.6; --y:.9; --ay:.2; z-index:7; }
+.i-g { --x:-.6; --y:.9; --ax:-.2; --ay:.14; z-index:7; } .s-ge { --x:-.3; --y:.75; z-index:6; }
 .s-ab { --x:.3; --y:.15; z-index:2; } .s-da { --x:-.3; --y:.15; z-index:2; } .s-eb { --x:.3; --y:.45; z-index:4; } .s-de { --x:-.3; --y:.45; z-index:4; } .s-bc { --x:.9; --y:.45; z-index:4; } .s-ef { --x:.3; --y:.75; z-index:6; } .s-fc { --x:.9; --y:.75; z-index:6; }
 /* They start apart, drift together, and then the bridges go down. */
 @media (prefers-reduced-motion:no-preference) {
@@ -417,7 +419,7 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
   .ar-sea.far .ar-span { clip-path:inset(-10% 110% -10% -10%); }
   .ar-sea.far .ar-span.left { clip-path:inset(-10% -10% -10% 110%); }
 }
-.ar-tabs { grid-column:1/-1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; }
+.ar-tabs { grid-column:1/-1; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
 .ar-tabs a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:.5rem; border-radius:8px; background:var(--s1); font-size:var(--t-small); font-weight:500; line-height:1.25; text-align:center; transition:border-radius .35s var(--out),background-color .2s,color .2s; }
 .ar-tabs a:first-child { border-radius:24px 8px 8px 24px; } .ar-tabs a:last-child { border-radius:8px 24px 24px 8px; }
 .ar-tabs a.on { border-radius:24px; background:var(--ink); color:var(--bg); }
@@ -427,6 +429,8 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
   .ar-sea { margin-inline:-30vw; }
   .ar-tabs { display:none; }
 }
+.tags { display:flex; flex-wrap:wrap; gap:.5rem; }
+.tags li { padding:.5rem 1.125rem; border-radius:99px; background:var(--s1); font-weight:500; }
 /* ---- Table */
 .tb { overflow-x:auto; }
 .tb table { width:100%; border-collapse:collapse; font-size:1rem; font-variant-numeric:tabular-nums; }

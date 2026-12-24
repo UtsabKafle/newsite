@@ -21,7 +21,7 @@ const pages = [
   {
     file: 'index.html', root: '', current: '',
     title: 'Consica Labs | Software, EdTech and SaaS',
-    desc: 'Consica Labs builds software, education technology and AI in Nepal: learning platforms, school systems, SaaS and a coding academy.',
+    desc: 'Consica Labs builds NEBians, Consica Academy and small Nepali AI models, with learning, school and business systems, in Nepal.',
     body: homeBody(),
   },
   academyPage(),

@@ -1,14 +1,15 @@
 import fs from 'node:fs';
 import { PRODUCTS, ACADEMY, PACKS, MODULE_ART, TOOLS } from './data.mjs';
-import { mail, button, link, intro, sec, headed, cards, cols, numbered, models, closing } from './parts.mjs';
+import { mail, button, link, intro, sec, headed, cards, cols, numbered, models, pair, closing } from './parts.mjs';
 
 const productCard = (p) => ({ href: p.file, name: p.name, sum: p.blurb, art: p.plate, tone: p.tone });
 
 export function productPage(p) {
-  const others = PRODUCTS.filter((x) => x.slug !== p.slug && x.slug !== 'academy').slice(0, 2);
+  const others = PRODUCTS.filter((x) => (p.slug === 'nebians' ? ['academy', 'lms'] : ['nebians', p.slug === 'school-systems' ? 'lms' : 'school-systems']).includes(x.slug));
   const body = [
-    intro({ trail: [['Products', 'index.html'], [p.name]], title: p.name, text: p.blurb, art: p.plate, acts: button(mail('Demo request: ' + p.name), 'Request a demo') + button('index.html', 'All products', true) }),
+    intro({ trail: [['Products', 'index.html'], [p.name]], title: p.name, text: p.blurb, art: p.plate, acts: p.site ? button(p.site, 'Open ' + p.name) + button(p.app, 'Get the app', true) : button(mail('Demo request: ' + p.name), 'Request a demo') + button('index.html', 'All products', true) }),
     p.features.length ? sec(cols(p.features)) : '',
+    p.levels ? sec(pair('For every level', `<ul class="tags">${p.levels.map((l) => `<li>${l}</li>`).join('')}</ul>`)) : '',
     p.slug === 'ai-systems' ? sec(headed('Our models', link('../lab.html', 'AI Lab')) + models()) : '',
     sec(headed('Related products') + cards(others.map(productCard), { half: true })),
   ].join('\n');
@@ -16,13 +17,13 @@ export function productPage(p) {
 }
 
 export function academyPage() {
-  const p = PRODUCTS[0], A = ACADEMY;
+  const p = PRODUCTS.find((x) => x.slug === 'academy'), A = ACADEMY;
   const art = Object.fromEntries(TOOLS.map((t) => [t[0], [t[4], t[5]]]));
   const body = [
     intro({ trail: [['Products', 'index.html'], [p.name]], title: p.name, text: p.blurb, art: p.plate, acts: button('#packs', 'See the packs') + button(mail('Demo request: Consica Academy'), 'Request a demo', true) }),
     sec(headed('Packs') + cards(A.packs.map(([slug, n, cls, lvl, mods, d, a, tone]) => ({ href: `courses/${slug}.html`, name: n, kind: `${cls}, ${mods.toLowerCase()}`, sum: d, art: a, tone })), { half: true }), { id: 'packs' }),
     sec(headed('Tools and playgrounds', link('../tools/index.html', 'All tools')) + cards(A.tools.map(([n, kind, d, href]) => ({ href: `../${href}`, name: n, kind, sum: d, art: art[n][0], tone: art[n][1] })), { four: true })),
-    sec(headed('Related products') + cards(PRODUCTS.filter((x) => ['lms', 'school-systems'].includes(x.slug)).map(productCard), { half: true })),
+    sec(headed('Related products') + cards(PRODUCTS.filter((x) => ['nebians', 'lms'].includes(x.slug)).map(productCard), { half: true })),
   ].join('\n');
   return { file: 'products/academy.html', root: '../', title: 'Consica Academy | Consica Labs', desc: p.blurb, body };
 }

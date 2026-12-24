@@ -13,13 +13,27 @@ export const SITE = {
 // plate: the drawing that stands for a product (shared/lab/art/plates). tone: plain | blue | red | green | amber | pink
 export const PRODUCTS = [
   {
-    slug: 'academy', file: 'academy.html', name: 'Consica Academy', plate: 'academy', tone: 'amber',
+    slug: 'nebians', file: 'nebians.html', name: 'NEBians', plate: 'nebians', tone: 'blue', own: true,
+    blurb: 'Free notes, past papers and answers for students in Nepal, with a forum to ask in. On the web and Android.',
+    site: 'https://nebians.consica.com.np/', app: 'https://play.google.com/store/apps/details?id=com.neb.ians',
+    features: [
+      ['Notes and ebooks', 'Every chapter, every subject.'],
+      ['Past papers', 'Board papers and model questions.'],
+      ['Student forum', 'Ask. Students and teachers answer.'],
+      ['Study books', 'Lessons in plain language, with every textbook exercise solved, built on the CDC syllabus.'],
+      ['Neby', 'Lost on a page? Ask Neby.'],
+      ['Result checker', 'Look up exam results.'],
+    ],
+    levels: ['School', 'Plus two', 'Diploma', "Bachelor's", "Master's", 'Entrance'],
+  },
+  {
+    slug: 'academy', file: 'academy.html', name: 'Consica Academy', plate: 'academy', tone: 'amber', own: true,
     blurb: 'Coding, robotics and AI for school students, taught through interactive chapters and real projects.',
     features: [],
   },
   {
     slug: 'ai-systems', file: 'ai-systems.html', name: 'AI Systems', plate: 'mind', tone: 'blue',
-    blurb: 'Nepali speech, reading and writing models from our AI Lab, and custom AI built around your data.',
+    blurb: 'AI built around your data and your work, by the team behind our own Nepali models.',
     features: [],
   },
   {
@@ -71,6 +85,7 @@ export const SERVICES = [
 
 // The AI Lab, as released on ai.consicalabs.com. A new model is one more entry here; every page follows.
 export const AI = 'https://ai.consicalabs.com/';
+export const AI_CARD = { name: 'Consica Labs AI', sum: 'Small models that speak, hear, read and write Nepali, and run on your own device.', art: 'telescope', tone: 'pink' };
 export const MODELS = [
   { name: 'Sakhiya TTS', kind: 'Text to speech', href: 'models/sakhiya', plate: 'songbird', tone: 'pink',
     sum: 'Speaks Nepali aloud. Six sizes, the smallest a 58 KB file.' },

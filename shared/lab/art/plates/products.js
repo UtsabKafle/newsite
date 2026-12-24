@@ -1,4 +1,4 @@
-// The six products, each one a thing you could pick up. The same six stand on the islands of the home page.
+// The products, each one a thing you could pick up. The same ones stand on the islands of the home page.
 (({InkPress:P})=>{
   const {clamp,mix,step,rnd,noise,fbm,curve,tube,lathe,grid,join,bend,ball,slab,box,rod,move,rx,ry,rz,size,place,at,TAU,PI}=P.K,{sin,cos,abs,floor,hypot,pow,max,min}=Math;
   const {quad,person}=P.parts,cyl=(r,h,seg=36,b=.03)=>lathe([[0,h],[r-b,h],[r,h-b],[r,b],[r-b,0],[0,0]],seg);
@@ -37,6 +37,20 @@
     add(rod([-.5,.86,0],[.5,3.1,0],.026,8),deep);add(ball(.06,10),core,move(.51,3.12,0));
   };
   O.mind.moving=(t)=>{const c=[0,1.98,0],tip=rz(-.42),a=t*.42;return[[band(.99,.05,.02),{...brass,ink:0,tex:ticks(48)},rx(.41),ry(a),tip,move(...c)],[hoop(.99,.026,6),brass,rx(PI/2),ry(a),tip,move(...c)],[hoop(.99,.026,6),brass,rx(PI/2),ry(a+PI/2),tip,move(...c)],[band(.7,.04,.02),core,rx(1.15),ry(-a*1.7),tip,move(...c)],[ball(.3,24),core,move(...c)],[ball(.1,12),deep,move(.7,0,0),ry(-a*1.7),rx(.2),tip,move(...c)]];};
+
+  // NEBians: a street library with its badge on the roof, and someone asking a question beside it.
+  const petal=(R,n,d,k=.07)=>slab([...Array(n*10)].map((_,i)=>{const a=i/(n*10)*TAU,r=R*(1+k*cos(a*n));return[r*cos(a),r*sin(a)];}),d,.02);
+  O.nebians=(S,add)=>{
+    const frame=m(0,.5,{shine:.2,spec:.35}),inside=m(0,.2),step=m(0,.72),W=2.5,shelf=[.3,1.02,1.74];
+    add(box(3.1,.12,1.6,.03),step,move(0,.06,.1));add(box(2.8,.12,1.2,.03),m(0,.82),move(0,.18,0));
+    add(box(W,2.2,.06,.01),inside,move(0,1.36,-.34));for(const x of[-W/2,0,W/2])add(box(.12,2.26,.8,.02),frame,move(x,1.36,0));
+    for(const y of[...shelf,2.46])add(box(W+.12,.1,.8,.02),frame,move(0,y-.04,0));
+    shelf.forEach((y,r)=>{for(const side of[0,1]){let x=(side?0:-W/2)+.11;const end=(side?W/2:0)-.09;for(let i=0;x<end-.09;i++){const w=.1+.07*rnd(i,r,side),h=.42+.17*rnd(i,r,side+4);if(x+w>end)break;if(rnd(i,r,side+7)>.1)add(box(w-.012,h,.5,.012),m([0,1,3,2,1,3][floor(6*rnd(i,r,side+9))],.62+.3*rnd(i,r,3),{spec:.2,tex:(t,u,v,X,Y)=>t*(abs(Y-y-h*.72)<.022?1.6:1)}),rz(rnd(i,r,side+2)>.86?-.1:0),move(x+w/2,y+.01+h/2,.08));x+=w;}}});
+    add(slab([[-1.5,0],[1.5,0],[1.28,.24],[-1.28,.24]],1.06,.03),m(0,.38,{shine:.2,spec:.3}),move(0,2.5,0));add(rod([0,2.7,0],[0,3.0,0],.05,8),step);
+    add(petal(.62,12,.2),m(0,.56,{shine:.25,spec:.45}),move(0,3.36,0));const q=sign(S,'N',200,200,170,600);add(quad(.86,.86),{ink:0,flat:1,tone:1.12,edge:0,hole:(u,v)=>q(u,v)<.5},move(0,3.36,.115));
+    const b=[move(1.92,2.0,.35)];add(slab(curve([[-.52,-.24],[-.3,-.36],[-.36,-.62],[-.02,-.38],[.36,-.36],[.54,-.18],[.54,.2],[.36,.36],[-.36,.36],[-.54,.18]],4,true,.4),.16,.03),m(1,.7,{shine:.2,spec:.4}),...b);
+    for(const x of[-.24,0,.24])add(ball(.07,12),m(0,1.1),move(x,0,.09),...b);
+  };
 
   // LMS Platforms: a stack of books, and progress growing out of the open one.
   const book=(add,w,h,d,ink,y,turn,x=0)=>{const o=[ry(turn),move(x,y,0)],c=m(ink,.62,{spec:.25}),pg=m(0,1.0,{tex:(t,u,v,X,Y)=>t*(.82+.2*(sin(Y*190)>0?1:0))});
@@ -95,7 +109,7 @@
   // The beam, in loose dots, sweeping round.
   O.lighthouse.live=(S,g,t,k,p,r)=>{const a=t*.7,c=cos(a),d=sin(a);for(let i=0;i<150;i++){const q=rnd(i,1),s=i%2?1:-1,l=pow(q,.8)*r,w=(rnd(i,2)-.5)*l*.24;if(rnd(i,floor(t*7),3)<.35)continue;const f=.35+.65*abs(c);k.dotAt(p[0]+s*c*l,p[1]+w+d*l*.1,2+3*q,{ink:'amber',level:S.dark?4:2,alpha:(1-q)*f*1.1});}};
 
-  const list=['academy','mind','books','school','till','lighthouse'],lamp=[0,2.94,0];
+  const list=['academy','mind','nebians','books','school','till','lighthouse'],lamp=[0,2.94,0];
 
   // A plate of one object: camera, ground, light, and marks rising either side.
   const still=(name,o,draw,moving,live)=>P.define(name,{h:o.h||750,faces:[500,600],build(S){
@@ -106,8 +120,8 @@
   P.objects=O;P.objectNames=list;P.solids={cyl,cone,m,sign,hoop,band};
 
   // One product on its own, for its card and its page.
-  const views={academy:{to:[.1,1.3,0],lens:2.7,turn:-.28},mind:{to:[0,1.62,0],lens:2.5,turn:.2},books:{to:[0,1.42,0],lens:2.45,turn:-.3},school:{to:[0,1.58,0],lens:2.3,turn:-.42},till:{to:[.05,1.18,0],lens:2.75,turn:-.5},lighthouse:{to:[.3,1.86,0],lens:2.05,turn:-.35}};
-  const words={academy:['if','for','+','=',':)','*'],mind:['+','·','*','अ','=','~'],books:['अ','+','क','·','*','ख'],school:['·','+','*','·'],till:['रु','+','·','रु','*'],lighthouse:['·','+','·','*']};
+  const views={academy:{to:[.1,1.3,0],lens:2.7,turn:-.28},mind:{to:[0,1.62,0],lens:2.5,turn:.2},nebians:{to:[.3,1.8,0],lens:2.05,turn:-.02},books:{to:[0,1.42,0],lens:2.45,turn:-.3},school:{to:[0,1.58,0],lens:2.3,turn:-.42},till:{to:[.05,1.18,0],lens:2.75,turn:-.5},lighthouse:{to:[.3,1.86,0],lens:2.05,turn:-.35}};
+  const words={academy:['if','for','+','=',':)','*'],mind:['+','·','*','अ','=','~'],nebians:['?','·','+','क','?','·'],books:['अ','+','क','·','*','ख'],school:['·','+','*','·'],till:['रु','+','·','रु','*'],lighthouse:['·','+','·','*']};
   for(const n of list)P.define(n,{h:750,faces:[500,600],build(S){
     const v=views[n];S.cam={eye:[-3.0,3.6,10.4],to:v.to,lens:v.lens,shift:[0,0]};S.light=[-.6,1,.7];S.reach=4;S.ground=0;S.ao=.5;S.shadow=1100;
     const turn=ry(v.turn),add=(mesh,mat,...o)=>S.add(mesh,mat,...o,turn);O[n](S,add);
@@ -120,7 +134,7 @@
   const rock=(R,seed)=>grid(72,16,(u,v)=>{const a=u*TAU,k=1+.13*noise(cos(a)*1.4+seed,sin(a)*1.4,5)+.05*noise(cos(a)*5+seed,sin(a)*5,6);let r,y;if(v<.5){const q=v*2;r=R*k*q;y=.03*noise(cos(a)*q*3+seed,sin(a)*q*3,8)*q-.1*pow(q,8);}else{const q=(v-.5)*2,j=1+.06*noise(a*7,q*6+seed,9);r=R*k*(1+.05*sin(q*9)-.12*q)*j;y=-.1-.72*q;}return[r*cos(a),y,-r*sin(a)];},{loopU:true});
   const tree=(add,x,z,h,seed)=>{add(tube([[x,0,z],[x+.03,h*.5,z]],.04,6),m(0,.35));for(let i=0;i<4;i++)add(ball(h*(.24-.03*i),12),m(2,.6,{tex:(t,u,v)=>t*(.75+.5*rnd(floor(u*14),floor(v*9),seed+i))}),move(x+.12*h*(rnd(i,seed)-.5),h*(.52+.17*i),z+.12*h*(rnd(i,seed,2)-.5)));};
   const land=(S,add,R,seed)=>{add(rock(R,seed),{ink:(u,v,X,Y)=>v<.47?2:0,tone:.92,spec:.05,edge:.8,tex:(t,u,v,X,Y,Z)=>v<.47?t*(.86+.2*noise(X*5,Z*5,seed)):t*(.5+.4*fbm(X*2.4+Z*2,Y*7,seed,4))});};
-  const isle={academy:[.86,1],mind:[.8,2],books:[.84,3],school:[.82,4],till:[.86,5],lighthouse:[.84,6]};
+  const isle={academy:[.86,1],mind:[.8,2],nebians:[.72,7],books:[.84,3],school:[.82,4],till:[.86,5],lighthouse:[.84,6]};
   const spots=[[-1.5,.5],[1.52,-.5],[-1.2,-1.0],[1.3,.95]];
   function isleOn(S,n,i,...ops){
     const[s,seed]=isle[n],add=(mesh,mat,...o)=>S.add(mesh,mat,...o,...ops),up=(mesh,mat,...o)=>S.add(mesh,mat,...o,size(s),ry(-.3),move(0,.02,0),...ops);
@@ -149,10 +163,10 @@
   // Everything on one shore: the about page and the share card.
   P.define('village',{faces:[500,600],build(S){
     S.cam={eye:[-2,26,46],to:[0,.7,.2],lens:5.9,shift:[0,-14]};S.light=[-.6,1,.62];S.reach=7;S.ao=.4;S.shadow=1500;S.sweep=.2;S.grain=.07;
-    const pts=[[-4.3,.7],[-2.5,-1.4],[-.5,.9],[1.3,-1.3],[3.1,1.0],[4.7,-1.0]],base=grid(120,16,(u,v)=>{const a=u*TAU,k=1+.1*noise(cos(a)*2+3,sin(a)*2,5)+.04*noise(cos(a)*8,sin(a)*8,6);let r,y;if(v<.5){r=v*2;y=-.1*pow(r,10);}else{const q=(v-.5)*2;r=1.0-.05*q+.02*noise(a*20,q*5,3);y=-.1-.8*q;}return[6.5*k*r*cos(a),y,-3.1*k*r*sin(a)];},{loopU:true});
+    const pts=[[-4.7,.7],[-3.2,-1.4],[-1.6,.95],[-.1,-1.4],[1.55,1.0],[3.1,-1.3],[4.7,.75]],base=grid(120,16,(u,v)=>{const a=u*TAU,k=1+.1*noise(cos(a)*2+3,sin(a)*2,5)+.04*noise(cos(a)*8,sin(a)*8,6);let r,y;if(v<.5){r=v*2;y=-.1*pow(r,10);}else{const q=(v-.5)*2;r=1.0-.05*q+.02*noise(a*20,q*5,3);y=-.1-.8*q;}return[6.5*k*r*cos(a),y,-3.1*k*r*sin(a)];},{loopU:true});
     const way=curve(pts,10),near=(X,Z)=>way.reduce((b,p)=>min(b,hypot(p[0]-X,p[1]-Z)),9);
     S.add(base,{ink:(u,v,X,Y,Z)=>v<.47?near(X,Z-.45)<.24+.05*noise(X*4,Z*4,2)?3:2:0,tone:.92,spec:.05,edge:.8,tex:(t,u,v,X,Y,Z)=>v<.47?t*(.88+.2*noise(X*4,Z*4,5)):t*(.5+.4*fbm(X*2+Z*2,Y*6,5,4))});
-    const T=n=>[size(.6),ry(-.3),move(pts[list.indexOf(n)][0],0,pts[list.indexOf(n)][1]-.35)];for(const n of list)O[n](S,(mesh,mat,...o)=>S.add(mesh,mat,...o,...T(n)));
+    const T=n=>[size(.56),ry(-.3),move(pts[list.indexOf(n)][0],0,pts[list.indexOf(n)][1]-.35)];for(const n of list)O[n](S,(mesh,mat,...o)=>S.add(mesh,mat,...o,...T(n)));
     for(let i=0;i<26;i++){const a=rnd(i,1)*TAU,q=.72+.2*rnd(i,2),x=6.2*q*cos(a),z=2.9*q*sin(a);if(pts.some(p=>hypot(p[0]-x,p[1]-.35-z)<1.05)||near(x,z-.45)<.45)continue;tree((a,b,...o)=>S.add(a,b,...o),x,z,.45+.3*rnd(i,3),i);}
     for(let i=0;i<9;i++){const p=way[floor(rnd(i,11)*(way.length-1))];S.add(person({armL:.4,armR:.5+rnd(i,3)}),m(i%2?0:1,i%2?.28:.6),size(.27),ry(rnd(i,4)*3),move(p[0]+.1,.0,p[1]+.45));}
     S.after=shore(S,-.7,6.4,.3);

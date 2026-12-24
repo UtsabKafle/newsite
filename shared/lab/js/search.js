@@ -1,6 +1,7 @@
 // Written by tools/lab/build.mjs.
 window.CONSICA_PAGES = [["Home","Consica Labs","index.html"],
 ["Consica Academy","Products","products/academy.html"],
+["NEBians","Products","products/nebians.html"],
 ["AI Systems","Products","products/ai-systems.html"],
 ["LMS Platforms","Products","products/lms.html"],
 ["School Systems","Products","products/school-systems.html"],

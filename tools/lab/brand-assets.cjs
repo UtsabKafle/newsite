@@ -11,7 +11,7 @@ const mark = (g, x, y, h, fill) => { g.save(); g.translate(x, y); g.scale(h / 18
 w('assets/brand/consica-labs-mark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1779.5 1820" role="img" aria-label="Consica Labs"><path fill="currentColor" d="${M}"/></svg>\n`);
 w('assets/brand/tile-dark.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#F4EFE7"/><svg x="12" y="11" width="40" height="41" viewBox="0 0 1779.5 1820"><path fill="#16120E" d="${M}"/></svg></svg>\n`);
 { const c = C.createCanvas(512, 512), g = c.getContext('2d'); g.fillStyle = '#101329'; g.fillRect(0, 0, 512, 512); mark(g, 256 - 128 * 1779.5 / 1820, 128, 256, '#fff'); w('assets/icons/icon-maskable-512.png', c.toBuffer('image/png')); }
-// The share picture: the line from the home page over the one shore all six products stand on.
+// The share picture: the line from the home page over the one shore all the products stand on.
 for (const f of ['press.js', 'parts.js', 'products.js']) require(art + f);
 {
   const c = C.createCanvas(1200, 630), g = c.getContext('2d'), p = C.createCanvas(1, 1); g.fillStyle = '#E8EDFA'; g.fillRect(0, 0, 1200, 630);

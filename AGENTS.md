@@ -132,16 +132,17 @@
 ## Consica Labs web design system (read before touching any page)
 
 - The site shares one design system with ai.consicalabs.com: Poppins only, white or near-black ground, ink text, soft tinted cards, hairlines, black pill buttons with a gold edge, and dotted ink drawings made in code. Tokens and every component live in `shared/lab/css/site.css`. Type is in rem with a little screen width mixed in, so it follows the reader's own text size and zoom.
-- Generated pages (home, products hub, six products, academy, packs, module pages, services, about (with the team), AI Lab, contact, privacy, tools hub, terms, 404): edit `tools/lab/data.mjs` (content), `parts.mjs` (shared components), `home.mjs`, `inner.mjs`, `company.mjs`, `course.mjs`, `shell.mjs` (header, menus, footer), then run `node tools/lab/build.mjs`. Never hand-edit those HTML files. The build also writes `sitemap.xml`, the manifest and `shared/lab/js/search.js`, the list behind the search icon.
+- Generated pages (home, products hub, seven products, academy, packs, module pages, services, about (with the team), AI Lab, contact, privacy, tools hub, terms, 404): edit `tools/lab/data.mjs` (content), `parts.mjs` (shared components), `home.mjs`, `inner.mjs`, `company.mjs`, `course.mjs`, `shell.mjs` (header, menus, footer), then run `node tools/lab/build.mjs`. Never hand-edit those HTML files. The build also writes `sitemap.xml`, the manifest and `shared/lab/js/search.js`, the list behind the search icon.
 - Chapters, diagrams and tools are re-rendered in place by `node tools/lab/lessons.mjs` (idempotent). Run it after changing the header, the footer or the reader.
 - `shared/lab/js/site.js` holds all shared behaviour: theme (`consica-theme`, follows the device until someone chooses), header, menus, search, contact form, and the motion on cards, lines, quotes and the home page islands.
-- Drawings: `shared/lab/art/plates/`. `press.js` and `parts.js` are the engine shared with the AI site, `products.js` has the six products and their islands, `company.js` the company pages, `academy.js` the packs and modules. A page shows one with `plate('name')` from `layout.mjs`, which also loads the right files. Workers do the slow half; without them the page draws by itself.
+- Drawings: `shared/lab/art/plates/`. `press.js` and `parts.js` are the engine shared with the AI site, `products.js` has the products and their islands, `company.js` the company pages, `academy.js` the packs and modules. A page shows one with `plate('name')` from `layout.mjs`, which also loads the right files. Workers do the slow half; without them the page draws by itself.
 - Fonts are served from `shared/lab/fonts`. Nothing on the generated pages or chapters loads from another company; keep it so, or update the Privacy page.
 - Icons and the share picture: `NODE_PATH=<dir with @napi-rs/canvas> node tools/lab/brand-assets.cjs`.
 - Before pushing: `node tools/lab/check-links.mjs` must only report the known gaps (`photo.jpg` sample text, `diag-test.html`, module8 `diagram-10-lan-wan/script.js`).
 - Content: only what exists. No invented testimonials, open roles, research projects, percentages or slogans. `team.html` and `careers.html` only lead on to the pages that replaced them.
+- Products: `own: true` in `data.mjs` marks our own (NEBians, Consica Academy, with the AI models beside them); the rest show under Systems we build. NEBians facts come from its public site.
 - AI Lab: models, releases and articles are lists in `data.mjs` (`MODELS`, `RELEASES`, `RESEARCH`). When ai.consicalabs.com ships a model, add it there and rebuild.
-- Home hero: words on the left, six islands joined by bridges on the right, product names underneath. It stays one screen tall.
+- Home hero: words on the left, seven islands joined by bridges on the right, product names underneath. It stays one screen tall.
 - The top bar shows the mark alone, never the full name. Check pages at 1024 to 1200 pixels too: buttons stay side by side and no label wraps.
 - Bans: no box shadows, no gradients, no emojis, no live badges, no taglines or helper text, no dashes as punctuation in copy.
 

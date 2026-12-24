@@ -8,6 +8,9 @@ const modes = (id) => `<div class="seg" role="radiogroup" aria-label="Theme"${id
 const logo = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${mark()}</a>`;
 const brand = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${mark()}<span class="brand-word">${wordmark}<span>labs</span></span></a>`;
 
+// Our own products first, the AI models among them, then the systems.
+const ALL = PRODUCTS.map((p) => [p.name, 'products/' + p.file]); ALL.splice(1, 0, ['Consica Labs AI', 'lab.html']);
+
 export function nav({ root, file }) {
   const u = (p) => (/^https?:/.test(p) ? p : root + p);
   const cur = (p) => (file === p ? ' aria-current="page"' : '');
@@ -32,7 +35,7 @@ export function nav({ root, file }) {
       <button class="ico theme-toggle" type="button" aria-label="Switch theme"><span class="th th-sun">${icon('sun')}</span><span class="th th-moon">${icon('moon')}</span></button>
       <details class="menu"><summary class="ico" aria-label="Open menu">${icon('menu', 'm-open')}${icon('close', 'm-close')}</summary>
         <div class="menu-in"><nav aria-label="Menu">
-          <details${inProducts ? ' open' : ''}><summary>Products ${icon('chevron')}</summary><div>${PRODUCTS.map((p) => link([p.name, 'products/' + p.file])).join('')}${link(pack[3])}</div></details>
+          <details${inProducts ? ' open' : ''}><summary>Products ${icon('chevron')}</summary><div>${ALL.map(link).join('')}${link(pack[3])}</div></details>
           ${link(['Academy', 'products/academy.html'])}
           ${link(['Services', 'services.html'])}
           ${link(['About', 'about.html'])}
@@ -42,7 +45,7 @@ export function nav({ root, file }) {
       </details>
     </div>
   </div>
-  <div class="drop" id="drop-products" hidden><div class="drop-grid">${PRODUCTS.map((p) => `<a href="${u('products/' + p.file)}"${cur('products/' + p.file)}>${p.name}</a>`).join('')}</div><div class="drop-foot">${pack.map(link).join('')}</div></div>
+  <div class="drop" id="drop-products" hidden><div class="drop-grid">${ALL.map(link).join('')}</div><div class="drop-foot">${pack.map(link).join('')}</div></div>
 </header>`;
 }
 
@@ -54,7 +57,7 @@ export function footer({ root }) {
     <div class="foot-top">
       <div class="foot-me">${brand(u('index.html'))}<a href="mailto:${SITE.email}">${SITE.email}</a>${modes()}</div>
       <div class="foot-cols">
-        ${col('Products', PRODUCTS.map((p) => [p.name, 'products/' + p.file]))}
+        ${col('Products', ALL)}
         ${col('Academy', [['Explorer Pack', 'products/courses/explorer-pack.html'], ['Builder Pack', 'products/courses/builder-pack.html'], ['Tools', 'tools/index.html'], ['Services', 'services.html']])}
         ${col('Company', NAV.company)}
         ${col('Legal', [['Terms and Conditions', 'terms-and-conditions.html'], ['Privacy', 'privacy.html']])}

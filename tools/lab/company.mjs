@@ -1,7 +1,7 @@
 // Company pages: products hub, services, about, team, lab, careers, contact, privacy, tools hub.
 import { SITE, SERVICES, TOOLS, AI, RELEASES, RESEARCH } from './data.mjs';
 import { button, link, intro, sec, headed, cards, goRows, lines, models, pair, closing, cols, people, stackGrid, contact, form } from './parts.mjs';
-import { productCards } from './home.mjs';
+import { productCards, systemCards } from './home.mjs';
 import { reading } from './inner.mjs';
 
 const talk = button('contact.html', 'Talk to us');
@@ -9,7 +9,8 @@ const page = (file, title, desc, parts, root = '') => ({ file, root, title, desc
 
 export const productsHubPage = () => page('products/index.html', 'Products | Consica Labs', 'Academy, AI systems, LMS, school systems, SaaS tools and enterprise software from Consica Labs.', [
   intro({ title: 'Products', art: 'village' }).replace('class="plate"', 'class="plate low"'),
-  sec(productCards()),
+  sec(productCards('', '../')),
+  sec(headed('Systems we build') + systemCards('')),
   sec(pair('Learn with the Academy', goRows([['Explorer Pack', 'Class 5 to 7', 'courses/explorer-pack.html', 'Open'], ['Builder Pack', 'Class 8 to 10', 'courses/builder-pack.html', 'Open'], ['Tools and playgrounds', 'Open in the browser. No installs.', '../tools/index.html', 'Open']]))),
   closing('Not sure which fits?', button('../contact.html', 'Talk to us')),
 ], '../');
@@ -25,8 +26,9 @@ export const aboutPage = () => page('about.html', 'About | Consica Labs', 'Consi
   intro({ title: 'Software should not be a set of isolated islands.', text: 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', art: 'village', acts: talk }).replace('class="plate"', 'class="plate low"'),
   sec(headed('Team') + people(), { id: 'team' }),
   sec(pair('What we do', goRows([
+    ['NEBians', 'Free study material and a forum for students in Nepal.', 'products/nebians.html', 'Open'],
     ['Consica Academy', 'Coding, robotics and AI for school students.', 'products/academy.html', 'Open'],
-    ['Products', 'Learning, school, subscription and business software.', 'products/index.html', 'Open'],
+    ['Systems', 'Learning, school, subscription and business software.', 'products/index.html', 'Open'],
     ['Services', 'Web, mobile and AI work for clients.', 'services.html', 'Open'],
   ]))),
   sec(headed('AI Lab', link('lab.html', 'More from the lab')) + models()),
