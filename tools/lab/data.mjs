@@ -10,110 +10,110 @@ export const SITE = {
 };
 
 
-// tone: azure | sky | aqua | cobalt
+// plate: the drawing that stands for a product (shared/lab/art/plates). tone: plain | blue | red | green | amber | pink
 export const PRODUCTS = [
   {
-    slug: 'academy', file: 'academy.html', name: 'Consica Academy', icon: 'grad', tone: 'azure',
+    slug: 'academy', file: 'academy.html', name: 'Consica Academy', plate: 'academy', tone: 'amber',
     blurb: 'Premium coding education for the next generation. Mentorship, physical computing, and project-ready skills.',
     title: 'Premium coding education for the next generation',
     lede: 'Structured learning paths, live mentorship, and project-based curricula designed to launch careers in technology.',
     features: [],
   },
   {
-    slug: 'ai-systems', file: 'ai-systems.html', name: 'AI Systems', icon: 'spark', tone: 'sky',
+    slug: 'ai-systems', file: 'ai-systems.html', name: 'AI Systems', plate: 'mind', tone: 'blue',
     blurb: 'Enterprise AI that augments decision-making. Custom models, ML pipelines, and secure automation.',
     title: 'Enterprise AI that augments human decision-making',
     lede: 'Custom AI pipelines, intelligent automation, and responsible ML systems integrated into your workflows.',
     features: [
-      ['Custom models', 'Models fitted to your data and your decisions.', 'spark'],
-      ['ML pipelines', 'Training, evaluation and deployment that repeat cleanly.', 'network'],
-      ['Secure automation', 'Agents and workflows that respect your access rules.', 'lock'],
+      ['Custom models', 'Models fitted to your data and your decisions.'],
+      ['ML pipelines', 'Training, evaluation and deployment that repeat cleanly.'],
+      ['Secure automation', 'Agents and workflows that respect your access rules.'],
     ],
   },
   {
-    slug: 'lms', file: 'lms.html', name: 'LMS Platforms', icon: 'layers', tone: 'aqua',
+    slug: 'lms', file: 'lms.html', name: 'LMS Platforms', plate: 'books', tone: 'green',
     blurb: 'Learning management at institutional scale. Integrated testing, progress analytics, and custom portals.',
     title: 'Learning management at institutional scale',
     lede: 'Integrated testing, progress analytics, and custom portals for institutions that teach at volume.',
     features: [
-      ['Integrated testing', 'Quizzes and exams inside the same learning flow.', 'check'],
-      ['Progress analytics', 'See where every learner and class stands.', 'chart'],
-      ['Custom portals', 'Student, teacher and parent views for your institution.', 'users'],
+      ['Integrated testing', 'Quizzes and exams inside the same learning flow.'],
+      ['Progress analytics', 'See where every learner and class stands.'],
+      ['Custom portals', 'Student, teacher and parent views for your institution.'],
     ],
   },
   {
-    slug: 'school-systems', file: 'school-systems.html', name: 'School Systems', icon: 'school', tone: 'cobalt',
+    slug: 'school-systems', file: 'school-systems.html', name: 'School Systems', plate: 'school', tone: 'red',
     blurb: 'Unified school operations. Attendance, grading, fee tracking, and messaging in one central app.',
     title: 'Unified operations for modern institutions',
     lede: 'Attendance, grading, communication, and admin tools in one cohesive school management ecosystem.',
     features: [
-      ['Attendance', 'Daily records for every class, in a few taps.', 'check'],
-      ['Grading', 'Marks, reports and transcripts without spreadsheets.', 'chart'],
-      ['Fee tracking', 'Dues, receipts and reminders in one ledger.', 'coin'],
-      ['Messaging', 'Notices that reach staff, students and parents.', 'chat'],
+      ['Attendance', 'Daily records for every class, in a few taps.'],
+      ['Grading', 'Marks, reports and transcripts without spreadsheets.'],
+      ['Fee tracking', 'Dues, receipts and reminders in one ledger.'],
+      ['Messaging', 'Notices that reach staff, students and parents.'],
     ],
   },
   {
-    slug: 'saas-tools', file: 'saas-tools.html', name: 'SaaS Tools', icon: 'cube', tone: 'azure',
+    slug: 'saas-tools', file: 'saas-tools.html', name: 'SaaS Tools', plate: 'till', tone: 'pink',
     blurb: 'Subscription software built to scale. Billing, user roles, APIs, and micro-analytics pre-integrated.',
     title: 'Subscription products built to scale',
     lede: 'Multi-tenant architecture, billing, analytics, and delightful UX for B2B and B2C SaaS ventures.',
     features: [
-      ['Billing', 'Plans, invoices and renewals that just work.', 'coin'],
-      ['User roles', 'Teams, permissions and tenant isolation.', 'key'],
-      ['APIs', 'Clean interfaces for partners and your own apps.', 'plug'],
-      ['Micro-analytics', 'Usage signals without a data team.', 'chart'],
+      ['Billing', 'Plans, invoices and renewals that just work.'],
+      ['User roles', 'Teams, permissions and tenant isolation.'],
+      ['APIs', 'Clean interfaces for partners and your own apps.'],
+      ['Micro-analytics', 'Usage signals without a data team.'],
     ],
   },
   {
-    slug: 'enterprise', file: 'enterprise.html', name: 'Enterprise Software', icon: 'building', tone: 'sky',
+    slug: 'enterprise', file: 'enterprise.html', name: 'Enterprise Software', plate: 'lighthouse', tone: 'plain',
     blurb: 'Mission-critical systems for complex organizations. High availability, robust security, and long term scale.',
     title: 'Mission-critical systems for large organizations',
     lede: 'Custom platforms, integrations, and long-term engineering partnerships for enterprise transformation.',
     features: [
-      ['High availability', 'Architecture that stays up when it matters.', 'bolt'],
-      ['Robust security', 'Audits, hardening and secure delivery pipelines.', 'shield'],
-      ['Long-term scale', 'Systems that grow with your organization.', 'layers'],
+      ['High availability', 'Architecture that stays up when it matters.'],
+      ['Robust security', 'Audits, hardening and secure delivery pipelines.'],
+      ['Long-term scale', 'Systems that grow with your organization.'],
     ],
   },
 ];
 
 export const SERVICES = [
-  ['Web Applications', 'Responsive, performance-tuned applications on modern client-side architectures.', 'globe', 'azure'],
-  ['Mobile Apps', 'Native and hybrid apps with premium animation and smooth gestures.', 'phone', 'sky'],
-  ['LMS Solutions', 'Learning platforms structured for engagement, reporting, and scale.', 'book', 'aqua'],
-  ['AI Architectures', 'Pipelines, fine-tuned agentic models, and custom cognitive layers.', 'spark', 'cobalt'],
-  ['Enterprise Suite', 'High-availability systems for complex data streams and reporting.', 'building', 'azure'],
-  ['Security Consulting', 'Code audits, vulnerability scanning, hardening, and secure DevOps.', 'shield', 'sky'],
+  ['Web Applications', 'Responsive, performance-tuned applications on modern client-side architectures.', 'browser', 'blue'],
+  ['Mobile Apps', 'Native and hybrid apps with premium animation and smooth gestures.', 'phone', 'green'],
+  ['LMS Solutions', 'Learning platforms structured for engagement, reporting, and scale.', 'books', 'amber'],
+  ['AI Architectures', 'Pipelines, fine-tuned agentic models, and custom cognitive layers.', 'mind', 'blue'],
+  ['Enterprise Suite', 'High-availability systems for complex data streams and reporting.', 'lighthouse', 'plain'],
+  ['Security Consulting', 'Code audits, vulnerability scanning, hardening, and secure DevOps.', 'padlock', 'amber'],
 ];
 
 export const STACK = ['TypeScript', 'Python', 'Node.js', 'PostgreSQL', 'TensorFlow', 'OpenAI', 'AWS', 'Docker', 'Tailwind', 'Flutter', 'Dart', 'GraphQL', 'Kubernetes'];
 
 export const VALUES = [
-  ['Trust', 'Resilient systems that run secure operations and protect privacy by default.', 'shield', 'azure'],
-  ['Innovation', 'Advanced paradigms in AI and edge computing, prototyped before products need them.', 'flask', 'sky'],
-  ['Intelligence', 'Fine-tuned tools that cut noise so organizations can focus on strategy.', 'chip', 'aqua'],
-  ['Scale', 'Flexible multi-tenant databases that grow from classrooms to nations.', 'layers', 'cobalt'],
+  ['Trust', 'Resilient systems that run secure operations and protect privacy by default.'],
+  ['Innovation', 'Advanced paradigms in AI and edge computing, prototyped before products need them.'],
+  ['Intelligence', 'Fine-tuned tools that cut noise so organizations can focus on strategy.'],
+  ['Scale', 'Flexible multi-tenant databases that grow from classrooms to nations.'],
 ];
 
 export const TEAM = [
-  ['Bikram Adhikari', 'Co-Founder and CEO', 'bikram'],
+  ['Bikram Adhikari', 'Co-Founder and CEO', 'bikram-close'],
   ['Utsab Kafle', 'Co-Founder and CTO', 'utsab'],
   ['Nikit Hamal', 'Head of Operations', 'nikit'],
   ['Sujan Kafle', 'Lead Accountant, Finance', 'sujan'],
 ];
 
 export const LAB = [
-  ['Consica Vision ML', 'R&D', 'Edge computer vision that recognizes objects on the device itself, with no data sent back to servers.', 'eye'],
-  ['Decentralized LMS Protocols', 'Beta', 'Coursework, curriculum packages and student records distributed across encrypted peer-to-peer static databases.', 'network'],
+  ['Consica Vision ML', 'R&D', 'Edge computer vision that recognizes objects on the device itself, with no data sent back to servers.'],
+  ['Decentralized LMS Protocols', 'Beta', 'Coursework, curriculum packages and student records distributed across encrypted peer-to-peer static databases.'],
 ];
 
 export const QUOTES = [
-  ['The software architecture built for our B2C SaaS platform is robust and highly optimized. Our application loads in under 400ms, and subscriptions have scaled without a hitch.', 'Lami Nepal', 'SaaS Partner', 'azure'],
-  ['Partnering with Consica Labs let us elevate our training programs. Their infrastructure helped us deliver advanced IT and coding courses to practical-minded learners.', 'Geekbind', 'EdTech Partner', 'sky'],
-  ['Their educational systems transformed how we train students and gave us the technical foundation to deliver hands-on machine learning seamlessly.', 'Nepal AI Academy', 'EdTech Partner', 'aqua'],
-  ['Consica Labs has been instrumental in organizing our counseling workflows. Their platforms give our tutors the tools to guide students across Nepal.', 'Guiders Tech Nepal', 'Tutoring Partner', 'cobalt'],
-  ['They restructured our administrative tech stack. The School Management platform reduced student registration friction by 75% and simplified grading immensely.', 'Principal, Shree Sagarmatha', 'Academic Partner', 'azure'],
+  ['The software architecture built for our B2C SaaS platform is robust and highly optimized. Our application loads in under 400ms, and subscriptions have scaled without a hitch.', 'Lami Nepal', 'SaaS Partner'],
+  ['Partnering with Consica Labs let us elevate our training programs. Their infrastructure helped us deliver advanced IT and coding courses to practical-minded learners.', 'Geekbind', 'EdTech Partner'],
+  ['Their educational systems transformed how we train students and gave us the technical foundation to deliver hands-on machine learning seamlessly.', 'Nepal AI Academy', 'EdTech Partner'],
+  ['Consica Labs has been instrumental in organizing our counseling workflows. Their platforms give our tutors the tools to guide students across Nepal.', 'Guiders Tech Nepal', 'Tutoring Partner'],
+  ['They restructured our administrative tech stack. The School Management platform reduced student registration friction by 75% and simplified grading immensely.', 'Principal, Shree Sagarmatha', 'Academic Partner'],
 ];
 
 export const ROLES = [
@@ -129,9 +129,9 @@ export const ACADEMY = {
     ['Future-Ready Skills', 'Preparing for the evolving technological landscape.'],
   ],
   builders: [
-    ['Problem Solvers', 'Tackle real-world challenges through logical decomposition.', 'target'],
-    ['Digital Citizens', 'Navigate the digital world safely, ethically, and responsibly.', 'shield'],
-    ['Creators', 'Turn abstract ideas into tangible digital reality.', 'spark'],
+    ['Problem Solvers', 'Tackle real-world challenges through logical decomposition.'],
+    ['Digital Citizens', 'Navigate the digital world safely, ethically, and responsibly.'],
+    ['Creators', 'Turn abstract ideas into tangible digital reality.'],
   ],
   paths: [
     ['Class 3 to 4', 'Digital Literacy', 'Safe internet use and creative computing with visual tools.'],
@@ -140,8 +140,8 @@ export const ACADEMY = {
     ['Class 11 to 12', 'Engineering', 'Advanced software engineering, AI/ML fundamentals, and career-ready skills.'],
   ],
   packs: [
-    ['explorer-pack', 'Explorer Pack', 'Class 5 to 7', 'Beginner', '10 Modules', 'From how the internet works to building first programs and robots.', 'azure'],
-    ['builder-pack', 'Builder Pack', 'Class 8 to 10', 'Intermediate', '7 Modules', 'Write real code, build hardware, work with AI tools, and ship applications.', 'sky'],
+    ['explorer-pack', 'Explorer Pack', 'Class 5 to 7', 'Beginner', '10 Modules', 'From how the internet works to building first programs and robots.', 'backpack', 'amber'],
+    ['builder-pack', 'Builder Pack', 'Class 8 to 10', 'Intermediate', '7 Modules', 'Write real code, build hardware, work with AI tools, and ship applications.', 'toolbox', 'blue'],
   ],
   educators: [
     ['Pedagogy Workshops', 'Teaching programming, robotics and AI effectively in a classroom.'],
@@ -151,22 +151,22 @@ export const ACADEMY = {
   ],
   free: ['Visual Explainer Series', 'Activity Templates', 'Open Code Repositories', 'Community Sessions'],
   tools: [
-    ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'Play', 'game', 'azure'],
-    ['HTML Playground', 'Playground', 'Write HTML, CSS and JavaScript and see it come alive instantly.', 'tools/html.html', 'Start coding', 'code', 'sky'],
-    ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'Start coding', 'terminal', 'aqua'],
-    ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'Start building', 'globe', 'cobalt'],
+    ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'Play'],
+    ['HTML Playground', 'Playground', 'Write HTML, CSS and JavaScript and see it come alive instantly.', 'tools/html.html', 'Start coding'],
+    ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'Start coding'],
+    ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'Start building'],
   ],
 };
 
 export const PACKS = {
   'explorer-pack': {
-    name: 'Explorer Pack', level: 'Beginner', cls: 'Class 5 to 7', count: '10 Modules', other: 'builder-pack', tone: 'azure',
+    name: 'Explorer Pack', plate: 'backpack', level: 'Beginner', cls: 'Class 5 to 7', count: '10 Modules', other: 'builder-pack',
     title: 'Foundational discovery for the next generation',
     lede: 'From understanding how the internet works to building first programs and robots. No prior experience needed.',
     approach: [
-      ['Visual Simulations', 'Interactive demos for every module. See how things work, not just read about them.', 'eye'],
-      ['Hands-On Activities', 'A4 paper assignments, website tasks, and physical activities in every module.', 'flask'],
-      ['Creative Assignments', 'Dramas, games, builds and experiments after every module.', 'spark'],
+      ['Visual Simulations', 'Interactive demos for every module. See how things work, not just read about them.'],
+      ['Hands-On Activities', 'A4 paper assignments, website tasks, and physical activities in every module.'],
+      ['Creative Assignments', 'Dramas, games, builds and experiments after every module.'],
     ],
     modules: [
       ['How Internet Works', 'Packets, DNS, servers, and the invisible infrastructure of the web.', 'lessons/module1/how-computer-works.html'],
@@ -195,13 +195,13 @@ export const PACKS = {
     ],
   },
   'builder-pack': {
-    name: 'Builder Pack', level: 'Intermediate', cls: 'Class 8 to 10', count: '7 Modules', extra: '10 Projects', other: 'explorer-pack', tone: 'sky',
+    name: 'Builder Pack', plate: 'toolbox', level: 'Intermediate', cls: 'Class 8 to 10', count: '7 Modules', extra: '10 Projects', other: 'explorer-pack',
     title: 'Deep application for aspiring engineers',
     lede: 'Write real code, build hardware, work with AI, and create applications that solve real problems.',
     approach: [
-      ['Project-Based Learning', 'Websites, apps, robots and AI agents from day one.', 'code'],
-      ['AI-First Approach', 'Use and create with Gemini, Claude Code and NotebookLM.', 'spark'],
-      ['Hands-On Hardware', 'Robotics with Nodemcu, smart systems with sensors, remote-controlled builds.', 'chip'],
+      ['Project-Based Learning', 'Websites, apps, robots and AI agents from day one.'],
+      ['AI-First Approach', 'Use and create with Gemini, Claude Code and NotebookLM.'],
+      ['Hands-On Hardware', 'Robotics with Nodemcu, smart systems with sensors, remote-controlled builds.'],
     ],
     modules: [
       ['Python Programming', 'Variables, loops, functions, and clean readable code from day one.', 'builder/python-programming.html'],
@@ -238,11 +238,12 @@ export const NAV = {
   company: {
     label: 'Company',
     items: [
-      ['About', 'about.html', 'target'],
-      ['Team', 'team.html', 'users'],
-      ['Innovation Lab', 'lab.html', 'flask'],
-      ['Careers', 'careers.html', 'code'],
-      ['Contact', 'contact.html', 'mail'],
+      ['About', 'about.html'],
+      ['Team', 'team.html'],
+      ['Innovation Lab', 'lab.html'],
+      ['AI Lab', 'https://ai.consicalabs.com/'],
+      ['Careers', 'careers.html'],
+      ['Contact', 'contact.html'],
     ],
   },
 };
@@ -250,31 +251,37 @@ export const NAV = {
 export const CATEGORY = { academy: 'EdTech', 'ai-systems': 'Intelligence', lms: 'EdTech', 'school-systems': 'Education', 'saas-tools': 'SaaS', enterprise: 'Enterprise' };
 
 export const PROCESS = [
-  ['Discover', 'We map your users, constraints and goals before any screen is drawn.', 'target'],
-  ['Design', 'Flows and interfaces tested on real people, then locked into a system.', 'bulb'],
-  ['Build', 'Small releases on a stack we know cold, reviewed and shipped weekly.', 'code'],
-  ['Operate', 'Monitoring, support and iteration after launch. We stay on the hook.', 'shield'],
+  ['Discover', 'We map your users, constraints and goals before any screen is drawn.'],
+  ['Design', 'Flows and interfaces tested on real people, then locked into a system.'],
+  ['Build', 'Small releases on a stack we know cold, reviewed and shipped weekly.'],
+  ['Operate', 'Monitoring, support and iteration after launch. We stay on the hook.'],
 ];
 
 export const PERKS = [
-  ['Remote friendly', 'Work from Shivasatakshi or from home.', 'globe'],
-  ['Learning budget', 'Courses, books and conferences are covered.', 'book'],
-  ['Real ownership', 'Small team. You ship what you design.', 'bolt'],
-  ['Premium tooling', 'The machines and software you ask for.', 'chip'],
+  ['Remote friendly', 'Work from Shivasatakshi or from home.'],
+  ['Learning budget', 'Courses, books and conferences are covered.'],
+  ['Real ownership', 'Small team. You ship what you design.'],
+  ['Premium tooling', 'The machines and software you ask for.'],
 ];
 
 export const TOOLS = [
-  ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'game', 'azure'],
-  ['HTML Playground', 'Playground', 'Write HTML, CSS and JavaScript and see it come alive instantly.', 'tools/html.html', 'code', 'sky'],
-  ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'terminal', 'aqua'],
-  ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'globe', 'cobalt'],
-  ['ESP32 Circuit Simulator', 'Simulator', 'Wire photorealistic components to an ESP32 and watch the circuit run.', 'tools/psim.html', 'chip', 'azure'],
-  ['ESP32 Simulator Classic', 'Simulator', 'The first version of the circuit simulator, kept for existing lessons.', 'tools/sim.html', 'chip', 'sky'],
-  ['Journey of a Webpage', 'Interactive', 'Follow a request from the browser to a server and back.', 'tools/journey-of-a-webpage/index.html', 'route', 'aqua'],
+  ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'academy', 'amber'],
+  ['HTML Playground', 'Playground', 'Write HTML, CSS and JavaScript and see it come alive instantly.', 'tools/html.html', 'browser', 'blue'],
+  ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'snake', 'green'],
+  ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'blocks', 'pink'],
+  ['ESP32 Circuit Simulator', 'Simulator', 'Wire photorealistic components to an ESP32 and watch the circuit run.', 'tools/psim.html', 'breadboard', 'plain'],
+  ['ESP32 Simulator Classic', 'Simulator', 'The first version of the circuit simulator, kept for existing lessons.', 'tools/sim.html', 'chip', 'amber'],
+  ['Journey of a Webpage', 'Interactive', 'Follow a request from the browser to a server and back.', 'tools/journey-of-a-webpage/index.html', 'globe', 'red'],
 ];
 
 export const STORY = [
-  ['Academy', 'A coding curriculum with an interactive simulation for every lesson, from Class 3 to Class 12.', 'grad'],
-  ['Platforms', 'Learning and school management systems built with the institutions that use them.', 'layers'],
-  ['Innovation Lab', 'Research into on-device vision and decentralized learning, prototyped before it is needed.', 'flask'],
+  ['Academy', 'A coding curriculum with an interactive simulation for every lesson, from Class 3 to Class 12.'],
+  ['Platforms', 'Learning and school management systems built with the institutions that use them.'],
+  ['Innovation Lab', 'Research into on-device vision and decentralized learning, prototyped before it is needed.'],
 ];
+
+// Every module's own drawing and ink, in the order of the pack.
+export const MODULE_ART = {
+  'explorer-pack': [['globe', 'blue'], ['computer', 'plain'], ['board', 'green'], ['chip', 'amber'], ['phone', 'pink'], ['browser', 'blue'], ['arm', 'amber'], ['blocks', 'red'], ['chain', 'plain'], ['toolbox', 'green']],
+  'builder-pack': [['snake', 'green'], ['browser', 'blue'], ['breadboard', 'plain'], ['mind', 'pink'], ['academy', 'amber'], ['toolkit', 'red'], ['chain', 'blue']],
+};

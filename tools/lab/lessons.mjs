@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page, head } from './layout.mjs';
+import { page, mark } from './layout.mjs';
+import { wordmark } from './icons.mjs';
 import { COURSE, READER_CSS, chapterPage } from './course.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -30,34 +31,38 @@ for (const m of COURSE) {
 }
 
 // ---- diagrams ----
-const FIG = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap">';
+// Fonts come from this site. Whatever a page asked Google for goes.
+const ownFonts = (s) => s.replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, '').replace(/@import url\(['"]?https:\/\/fonts\.googleapis[^)]*\);?\s*/g, '');
+const icons = (root) => `<link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">\n<link rel="stylesheet" href="${root}shared/lab/css/fonts.css">`;
+const back = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const logo = mark().replace('<svg', '<svg class="lab-m"') + wordmark.replace('<svg', '<svg class="lab-w"');
 for (const file of walk(LESSONS).filter((f) => f.endsWith('/index.html') && f.includes('/diagrams/'))) {
   let s = fs.readFileSync(file, 'utf8');
   const root = rootOf(file);
   s = s.replace(/<!--lab:head-->[\s\S]*?<!--\/lab:head-->\n?/, '').replace(/<!--lab:bar-->[\s\S]*?<!--\/lab:bar-->\n?/, '');
-  s = s.replace(/<link rel="icon"[^>]*>\s*/g, '');
+  s = ownFonts(s).replace(/<link rel="icon"[^>]*>\s*/g, '');
   const moduleDir = path.dirname(path.dirname(path.dirname(file)));
   const overview = fs.readdirSync(moduleDir).find((n) => n.endsWith('.html') && !n.startsWith('chapter-'));
   const backHref = overview ? `../../${overview}` : '../../../../';
-  const headBlock = `<!--lab:head-->\n<link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">\n<meta name="theme-color" content="#0959c8">\n${FIG}\n<link rel="stylesheet" href="${root}shared/lab/css/diagram.css">\n<!--/lab:head-->\n`;
-  const barBlock = `<!--lab:bar-->\n<div class="lab-bar"><a class="lab-home" href="${root}index.html" aria-label="Consica Labs home"><img src="${root}assets/icons/favicon-32.png" alt="" width="32" height="32">Consica Labs</a><a href="${backHref}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Module</a></div>\n<!--/lab:bar-->\n`;
+  const headBlock = `<!--lab:head-->\n${icons(root)}\n<meta name="theme-color" content="#ffffff">\n<link rel="stylesheet" href="${root}shared/lab/css/diagram.css">\n<!--/lab:head-->\n`;
+  const barBlock = `<!--lab:bar-->\n<div class="lab-bar"><a class="lab-home" href="${root}index.html" aria-label="Consica Labs home">${logo}</a><a href="${backHref}">${back}Module</a></div>\n<!--/lab:bar-->\n`;
   // diagram.css must come after the diagram's own styles.css, so it goes just before </head>
   s = s.replace('</head>', headBlock + '</head>').replace(/<body([^>]*)>\n?/, (m) => m + barBlock);
   fs.writeFileSync(file, s);
   diagrams++;
 }
 
-// ---- standalone tools: favicon and theme colour only ----
+// ---- standalone tools: icons, fonts, inks and the way back ----
 for (const f of ['tools/codequest.html', 'tools/html.html', 'tools/psim.html', 'tools/sim.html', 'tools/python.html', 'tools/webpage.html', 'tools/journey-of-a-webpage/index.html']) {
   const file = path.join(ROOT, f);
   let s = fs.readFileSync(file, 'utf8');
   const root = rootOf(file);
   s = s.replace(/<!--lab:icons-->[\s\S]*?<!--\/lab:icons-->\r?\n?/, '').replace(/<link rel="(?:shortcut )?icon"[^>]*>\s*/g, '').replace(/<meta name="theme-color"[^>]*>\s*/g, '');
-  const block = `<!--lab:icons-->\n<link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">\n<meta name="theme-color" content="#0959c8">\n<link rel="stylesheet" href="${root}shared/lab/css/tool.css">\n<!--/lab:icons-->\n`;
+  s = ownFonts(s);
+  const block = `<!--lab:icons-->\n${icons(root)}\n<meta name="theme-color" content="#0b0c10">\n<link rel="stylesheet" href="${root}shared/lab/css/tool.css">\n<!--/lab:icons-->\n`;
   s = s.replace(/https:\/\/www\.consicalabs\.com\/assets\/[^"']*(?:logo|tile)[^"']*/g, `${root}assets/brand/tile-light.svg`);
   s = s.replace(/<!--lab:home-->[\s\S]*?<!--\/lab:home-->\r?\n?/, '');
-  const isTools = f === 'tools/index.html';
-  const pill = `<!--lab:home--><a class="tool-home" href="${root}tools/index.html" aria-label="All tools"><img src="${root}assets/brand/tile-light.svg" alt="">Tools</a><!--/lab:home-->\n`;
+  const pill = `<!--lab:home--><a class="tool-home" href="${root}tools/index.html" aria-label="All tools">${back}Tools</a><!--/lab:home-->\n`;
   s = s.replace('</head>', block + '</head>').replace(/<\/body>/, pill + '</body>');
   fs.writeFileSync(file, s);
   tools++;

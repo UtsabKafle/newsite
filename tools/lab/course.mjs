@@ -4,133 +4,71 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, PACKS } from './data.mjs';
+import { MODULE_ART } from './data.mjs';
 import { BUILDER } from './builder-data.mjs';
-import { icon } from './icons.mjs';
+import { icon, plate } from './layout.mjs';
+import { mail, button, crumbs, intro, sec, headed, rows, numbered, pair, pad } from './parts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const COURSE = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/lab/course.json'), 'utf8'));
-const TONES = ['azure', 'sky', 'aqua', 'cobalt'];
-const SHAPES = ['cookie', 'flower', 'sunny', 'clover', 'burst', 'pebble'];
-const tone = (n) => TONES[(n - 1) % 4];
-const pad = (n) => String(n).padStart(2, '0');
 const esc = (s) => s.replace(/\s+\u2014\s+/g, ', ').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const clean = (t) => t.replace(/\s*[\u2014|-]\s*Interactive Diagram.*$/i, '').trim();
-const mail = (subject) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const COURSE_CSS = ['tokens', 'shapes', 'base', 'components', 'pages', 'course'];
-export const READER_CSS = ['tokens', 'shapes', 'base', 'components', 'utilities', 'legacy', 'course'];
+export const COURSE_CSS = ['fonts', 'site', 'course'];
+export const READER_CSS = ['fonts', 'utilities', 'site', 'course'];
 export const moduleHref = (m) => `products/courses/lessons/${m.dir}/${m.file}`;
 
-const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([label, href], i) => (href ? `<a href="${href}">${label}</a>` : `<span aria-current="page">${label}</span>`) + (i < items.length - 1 ? icon('chevron', 'ic crumb-sep') : '')).join('')}</nav>`;
-
-function stat(n, label) { return `<div class="stat"><b>${n}</b><span>${label}</span></div>`; }
+const reader = (root) => `\n<script src="${root}shared/lab/js/course.js" defer></script>`;
+const count = (n, one, many = one + 's') => `<span><b>${n}</b> ${n === 1 ? one : many}</span>`;
+// Every module of the pack, one line that slides, with this one marked.
+const rail = (list, at) => `<nav class="rail" aria-label="Modules">${list.map(([href, title], i) => (i === at ? `<span aria-current="page">${pad(i + 1)} ${title}</span>` : `<a href="${href}">${pad(i + 1)} ${title}</a>`)).join('')}</nav>`;
+const pager = (prev, next, attrs = '') => `<nav class="pager" aria-label="Previous and next">
+  <a href="${prev[0]}">${icon('back', 'arr back')}<span><small>${prev[2]}</small>${esc(prev[1])}</span></a>
+  <a href="${next[0]}"${attrs}><span><small>${next[2]}</small>${esc(next[1])}</span>${icon('arrow', 'arr')}</a></nav>`;
 
 /* ---------------- module overview ---------------- */
 export function modulePage(m) {
-  const root = '../../../../';
-  const t = tone(m.n);
+  const root = '../../../../', i = m.n - 1, art = MODULE_ART['explorer-pack'][i];
   const diagrams = m.chapters.filter((c) => c.diagram).length + m.extras.length;
-  const terms = m.chapters.reduce((a, c) => a + c.terms, 0);
-  const questions = m.chapters.reduce((a, c) => a + c.quiz, 0);
-  const prev = COURSE[m.n - 2], next = COURSE[m.n];
-  const rail = COURSE.map((x) => `<a class="rail-chip${x.n === m.n ? ' is-on' : ''}" href="${x.n === m.n ? '#' : `../${x.dir}/${x.file}`}"${x.n === m.n ? ' aria-current="page"' : ''}><b>${pad(x.n)}</b><span>${x.title}</span></a>`).join('');
-  const rows = m.chapters.map((c, i) => `<li class="chrow rv" style="--i:${i % 4}" data-ch="m${m.n}c${c.n}">
-      <a class="chrow-main" href="${c.file}"><span class="chrow-num">${pad(c.n)}</span><span class="chrow-text"><h3>${esc(c.short || c.title)}</h3><p>${esc(c.sub)}</p></span></a>
-      <span class="chrow-meta"><span class="meta-chip">${c.terms} terms</span><span class="meta-chip">${c.quiz} questions</span></span>
-      ${c.diagram ? `<a class="chrow-diag" href="${c.diagram}/index.html" aria-label="Open the diagram for ${esc(c.short || c.title)}">${icon('network')}<span>Diagram</span></a>` : ''}
-      <span class="chrow-done" aria-hidden="true">${icon('check')}</span></li>`).join('');
-  const extras = m.extras.length ? `<section class="block-sm"><div class="wrap">
-    <h2 class="h2 rv">More diagrams</h2>
-    <ul class="dgrid">${m.extras.map((e, i) => `<li class="rv" style="--i:${i % 4}"><a class="dtile" href="${e.dir}/index.html"><span class="ico shp shp-${SHAPES[i % 6]} t-${TONES[i % 4]}">${icon('network')}</span><span>${esc(clean(e.title))}</span>${icon('arrow')}</a></li>`).join('')}</ul>
-  </div></section>` : '';
-  const body = `<section class="mhero"><div class="wrap">
-  ${crumbs([['Academy', `${root}products/academy.html`], ['Explorer Pack', `${root}products/courses/explorer-pack.html`], [`Module ${pad(m.n)}`, '']])}
-  <div class="mhero-card tn-${t}">
-    <div class="mhero-text">
-      <span class="chip">Module ${pad(m.n)} of ${COURSE.length}</span>
-      <h1 class="display">${esc(m.title)}</h1>
-      <p class="lede">${esc(m.subtitle)}</p>
-      <div class="btn-pair"><a class="btn" href="${m.chapters[0].file}" data-start="m${m.n}" data-first="${m.chapters[0].file}">Start chapter 1 ${icon('arrow')}</a><a class="btn btn-tonal" href="#chapters">All chapters</a></div>
-    </div>
-    <div class="mhero-art"><span class="mhero-shape shp shp-${SHAPES[(m.n - 1) % 6]} t-${t}"></span><b class="mhero-num">${pad(m.n)}</b></div>
-  </div>
-  <div class="stats">${stat(m.chapters.length, 'Chapters')}${stat(diagrams, 'Diagrams')}${stat(terms, 'Terms')}${stat(questions, 'Questions')}
-    <div class="stat stat-prog" data-prog="m${m.n}" data-total="${m.chapters.length}"><b data-prog-n>0%</b><span>Complete</span><i class="meter"><i></i></i></div></div>
-  <div class="rail" role="navigation" aria-label="Modules">${rail}</div>
-</div></section>
-
-<section class="block-sm"><div class="wrap split">
-  <div class="split-sticky"><h2 class="h2 rv">What you will learn</h2></div>
-  <div>
-    ${m.paras.length ? `<div class="prose rv">${m.paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
-    <ul class="outcomes">${m.outcomes.map((o, i) => `<li class="rv" style="--i:${i % 2}"><span class="ico shp shp-${SHAPES[i % 6]} t-${TONES[i % 4]}">${icon('check')}</span><span>${esc(o)}</span></li>`).join('')}</ul>
-  </div>
-</div></section>
-
-<section class="block-sm" id="chapters"><div class="wrap">
-  <h2 class="h2 rv">Chapters</h2>
-  <ol class="chlist">${rows}</ol>
-</div></section>
-${extras}
-<section class="block-sm"><div class="wrap">
-  <div class="related">
-    ${prev ? `<a href="../${prev.dir}/${prev.file}">${icon('back')}<span>${esc(prev.title)}</span></a>` : `<a href="${root}products/courses/explorer-pack.html">${icon('back')}<span>Explorer Pack</span></a>`}
-    ${next ? `<a href="../${next.dir}/${next.file}"><span>${esc(next.title)}</span>${icon('arrow')}</a>` : `<a href="${root}products/courses/builder-pack.html"><span>Builder Pack</span>${icon('arrow')}</a>`}
-  </div>
-</div></section>`;
-  return { file: moduleHref(m), root, title: `${m.title} | Explorer Pack | Consica Academy`, desc: m.subtitle, css: COURSE_CSS, body, scripts: '\n<script src="' + root + 'shared/lab/js/course.js" defer></script>' };
+  const terms = m.chapters.reduce((a, c) => a + c.terms, 0), questions = m.chapters.reduce((a, c) => a + c.quiz, 0);
+  const prev = COURSE[i - 1], next = COURSE[i + 1];
+  const list = m.chapters.map((c) => `<li class="ch-row" data-ch="m${m.n}c${c.n}">
+      <a class="ch-main" href="${c.file}"><span class="n">${pad(c.n)}</span><span><b>${esc(c.short || c.title)}</b><small>${esc(c.sub)}</small></span></a>
+      ${c.diagram ? `<a class="ch-diagram" href="${c.diagram}/index.html" aria-label="Open the diagram for ${esc(c.short || c.title)}">${icon('network')}<span>Diagram</span></a>` : '<span></span>'}
+      <span class="ch-tick" aria-label="Completed">${icon('check')}</span></li>`).join('');
+  const body = [
+    rail(COURSE.map((x) => [`../${x.dir}/${x.file}`, esc(x.title)]), i),
+    intro({ trail: [['Academy', `${root}products/academy.html`], ['Explorer Pack', `${root}products/courses/explorer-pack.html`], [`Module ${m.n}`]], title: esc(m.title), text: esc(m.subtitle), art: art[0],
+      meta: count(m.chapters.length, 'chapter') + count(diagrams, 'diagram') + count(terms, 'term') + count(questions, 'question') + `<span data-prog="m${m.n}" data-total="${m.chapters.length}"><b data-prog-n>0%</b> complete</span>`,
+      acts: button(m.chapters[0].file, 'Start chapter 1', false, ` data-start="m${m.n}" data-first="${m.chapters[0].file}"`) + button('#chapters', 'All chapters', true) }),
+    sec(pair('What you will learn', `<div class="text">${m.paras.map((p) => `<p class="learn-p">${esc(p)}</p>`).join('')}<ul class="ticks">${m.outcomes.map((o) => `<li>${icon('check')}${esc(o)}</li>`).join('')}</ul></div>`)),
+    sec(headed('Chapters') + `<ol class="ch-list">${list}</ol>`, { id: 'chapters' }),
+    m.extras.length ? sec(headed('More diagrams') + `<ul class="dg-list">${m.extras.map((e) => `<li><a href="${e.dir}/index.html">${esc(clean(e.title))}${icon('arrow', 'arr')}</a></li>`).join('')}</ul>`) : '',
+    sec(pager(prev ? [`../${prev.dir}/${prev.file}`, prev.title, 'Previous module'] : [`${root}products/courses/explorer-pack.html`, 'Explorer Pack', 'All modules'], next ? [`../${next.dir}/${next.file}`, next.title, 'Next module'] : [`${root}products/courses/builder-pack.html`, 'Builder Pack', 'Next pack'])),
+  ].join('\n');
+  return { file: moduleHref(m), root, title: `${m.title} | Explorer Pack | Consica Academy`, desc: m.subtitle, css: COURSE_CSS, body, scripts: reader(root) };
 }
 
 /* ---------------- builder pack module ---------------- */
 export function builderPage(b, i) {
-  const root = '../../../';
-  const prev = BUILDER[i - 1], next = BUILDER[i + 1];
-  const rail = BUILDER.map((x, j) => `<a class="rail-chip${j === i ? ' is-on' : ''}" href="${j === i ? '#' : x.slug + '.html'}"><b>${pad(j + 1)}</b><span>${x.title}</span></a>`).join('');
-  const body = `<section class="mhero"><div class="wrap">
-  ${crumbs([['Academy', `${root}products/academy.html`], ['Builder Pack', '../builder-pack.html'], [`Module ${pad(i + 1)}`, '']])}
-  <div class="mhero-card tn-${b.tone}">
-    <div class="mhero-text">
-      <span class="chip">Module ${pad(i + 1)} of ${BUILDER.length}</span>
-      <h1 class="display">${esc(b.title)}</h1>
-      <p class="lede">${esc(b.blurb)}</p>
-      <div class="btn-pair"><a class="btn" href="${mail('Syllabus request: ' + b.title)}">Request syllabus ${icon('arrow')}</a>${b.link ? `<a class="btn btn-tonal" href="${root}${b.link[0]}">${b.link[1]}</a>` : '<a class="btn btn-tonal" href="#units">Units</a>'}</div>
-    </div>
-    <div class="mhero-art"><span class="mhero-shape shp shp-${SHAPES[i % 6]} t-${b.tone}"></span><b class="mhero-num">${pad(i + 1)}</b></div>
-  </div>
-  <div class="stats">${stat(b.units.length, 'Units')}${stat(b.outcomes.length, 'Outcomes')}${stat(b.projects.length, 'Projects')}${stat(b.tools.length, 'Tools')}</div>
-  <div class="rail" role="navigation" aria-label="Modules">${rail}</div>
-</div></section>
-
-<section class="block-sm"><div class="wrap split">
-  <div class="split-sticky"><h2 class="h2 rv">What you will learn</h2></div>
-  <ul class="outcomes">${b.outcomes.map((o, j) => `<li class="rv" style="--i:${j % 2}"><span class="ico shp shp-${SHAPES[j % 6]} t-${TONES[j % 4]}">${icon('check')}</span><span>${esc(o)}</span></li>`).join('')}</ul>
-</div></section>
-
-<section class="block-sm" id="units"><div class="wrap">
-  <h2 class="h2 rv">Units</h2>
-  <ol class="chlist">${b.units.map(([t, d], j) => `<li class="chrow chrow-static rv" style="--i:${j % 4}"><div class="chrow-main"><span class="chrow-num">${pad(j + 1)}</span><span class="chrow-text"><h3>${esc(t)}</h3><p>${esc(d)}</p></span></div></li>`).join('')}</ol>
-</div></section>
-
-<section class="block-sm"><div class="wrap split">
-  <div class="split-sticky"><h2 class="h2 rv">Projects</h2></div>
-  <ul class="rows">${b.projects.map(([t, d], j) => `<li class="rv" style="--i:${j}"><span class="ico shp shp-${SHAPES[(j + 2) % 6]} t-${TONES[(j + 1) % 4]}">${icon('flask')}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ul>
-</div></section>
-
-<section class="block-sm"><div class="wrap"><div class="chips">${b.tools.map((t) => `<span class="chip chip-line">${esc(t)}</span>`).join('')}</div></div></section>
-
-<section class="block-sm"><div class="wrap">
-  <div class="related">
-    ${prev ? `<a href="${prev.slug}.html">${icon('back')}<span>${esc(prev.title)}</span></a>` : `<a href="../builder-pack.html">${icon('back')}<span>Builder Pack</span></a>`}
-    ${next ? `<a href="${next.slug}.html"><span>${esc(next.title)}</span>${icon('arrow')}</a>` : `<a href="../builder-pack.html"><span>Builder Pack</span>${icon('arrow')}</a>`}
-  </div>
-</div></section>`;
-  return { file: `products/courses/builder/${b.slug}.html`, root, title: `${b.title} | Builder Pack | Consica Academy`, desc: b.blurb, css: COURSE_CSS, body, current: 'products' };
+  const root = '../../../', art = MODULE_ART['builder-pack'][i], prev = BUILDER[i - 1], next = BUILDER[i + 1];
+  const body = [
+    rail(BUILDER.map((x) => [`${x.slug}.html`, esc(x.title)]), i),
+    intro({ trail: [['Academy', `${root}products/academy.html`], ['Builder Pack', '../builder-pack.html'], [`Module ${i + 1}`]], title: esc(b.title), text: esc(b.blurb), art: art[0],
+      meta: count(b.units.length, 'unit') + count(b.outcomes.length, 'outcome') + count(b.projects.length, 'project') + count(b.tools.length, 'tool'),
+      acts: button(mail('Syllabus request: ' + b.title), 'Request syllabus') + (b.link ? button(root + b.link[0], b.link[1], true) : button('#units', 'Units', true)) }),
+    sec(pair('What you will learn', `<ul class="ticks">${b.outcomes.map((o) => `<li>${icon('check')}${esc(o)}</li>`).join('')}</ul>`)),
+    sec(headed('Units') + numbered(b.units.map(([t, d]) => [esc(t), esc(d)])), { id: 'units' }),
+    sec(pair('Projects', rows(b.projects.map(([t, d]) => [esc(t), esc(d)])))),
+    sec(pair('Tools', `<p class="tool-list">${b.tools.map(esc).join(', ')}</p>`)),
+    sec(pager(prev ? [`${prev.slug}.html`, prev.title, 'Previous module'] : ['../builder-pack.html', 'Builder Pack', 'All modules'], next ? [`${next.slug}.html`, next.title, 'Next module'] : ['../builder-pack.html', 'Builder Pack', 'All modules'])),
+  ].join('\n');
+  return { file: `products/courses/builder/${b.slug}.html`, root, title: `${b.title} | Builder Pack | Consica Academy`, desc: b.blurb, css: COURSE_CSS, body };
 }
 
 /* ---------------- chapter reader ---------------- */
-const DENY = /^(?:\.static-main|\.mobile-bottom-nav|\.scrollbar-hide|\.safe-top|\.card-3d|\.lesson-heading|\.analogy-card|\.comparison-grid|\.internet-vs-web|\.vocab|\.vocab-table|\.kb-check|\.kb-answer|\.misconception-card|\.glass-panel|#mobile-drawer)/;
+const DENY = /^(?:\.static-main|\.mobile-bottom-nav|\.scrollbar-hide|\.safe-top|\.card-3d|\.lesson-heading|\.analogy-card|\.comparison-grid|\.internet-vs-web|\.vocab|\.vocab-table|\.kb-check|\.kb-answer|\.misconception-card|\.glass-panel|#mobile-drawer|#introduction \.vocab|#how-it-works \.vocab)/;
 function rules(css) {
   const out = []; let depth = 0, start = 0;
   for (let i = 0; i < css.length; i++) {
@@ -169,39 +107,22 @@ export function chapterPage(m, c, src) {
   const secs = sections(main);
   const style = keepStyle((src.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1]);
   const prev = m.chapters[c.n - 2], next = m.chapters[c.n];
-  const nextMod = COURSE[m.n];
-  const t = tone(m.n);
-  const kc = secs.find((s) => s.id === 'knowledge-check');
-  const toc = secs.map((s, i) => `<li><a href="#${s.id}" data-spy="${s.id}"><span>${pad(i + 1)}</span>${esc(s.title)}</a></li>`).join('');
-  const others = m.chapters.map((x) => `<li><a href="${x.file}"${x.n === c.n ? ' aria-current="page"' : ''} data-ch="m${m.n}c${x.n}"><span>${pad(x.n)}</span>${esc(x.short || x.title)}<i class="tick">${icon('check')}</i></a></li>`).join('');
-  const body = secs.map((s, i) => `<section class="ch-sec" id="${s.id}" data-n="${pad(i + 1)}">${s.inner}</section>`).join('\n');
-  const pager = `<nav class="pager" aria-label="Chapter navigation">
-    ${prev ? `<a class="pg pg-prev" href="${prev.file}">${icon('back')}<span><i>Previous</i><b>${esc(prev.short || prev.title)}</b></span></a>` : `<a class="pg pg-prev" href="${m.file}">${icon('back')}<span><i>Module</i><b>${esc(m.title)}</b></span></a>`}
-    ${next ? `<a class="pg pg-next" href="${next.file}" data-complete="m${m.n}c${c.n}"><span><i>Next</i><b>${esc(next.short || next.title)}</b></span>${icon('arrow')}</a>`
-      : nextMod ? `<a class="pg pg-next" href="../${nextMod.dir}/${nextMod.file}" data-complete="m${m.n}c${c.n}"><span><i>Next module</i><b>${esc(nextMod.title)}</b></span>${icon('arrow')}</a>`
-        : `<a class="pg pg-next" href="${root}products/courses/builder-pack.html" data-complete="m${m.n}c${c.n}"><span><i>Next pack</i><b>Builder Pack</b></span>${icon('arrow')}</a>`}
-  </nav>`;
-  const html = `<header class="chero"><div class="wrap">
-  ${crumbs([['Academy', `${root}products/academy.html`], ['Explorer Pack', `${root}products/courses/explorer-pack.html`], [`Module ${pad(m.n)}`, m.file], [`Chapter ${pad(c.n)}`, '']])}
-  <div class="chero-card tn-${t}">
-    <div class="chero-text">
-      <span class="chip">Chapter ${c.n} of ${m.chapters.length}</span>
-      <h1 class="display">${esc(c.title)}</h1>
-      <p class="lede">${esc(c.sub)}</p>
-      <div class="btn-pair">${c.diagram ? `<a class="btn" href="${c.diagram}/index.html">Open diagram ${icon('arrow')}</a>` : ''}${kc ? `<a class="btn btn-tonal" href="#knowledge-check">Take the quiz</a>` : ''}</div>
-    </div>
-    <div class="stats stats-in">${stat(secs.length, 'Sections')}${stat(c.terms, 'Terms')}${stat(c.quiz, 'Questions')}</div>
-  </div>
-</div></header>
-<div class="wrap ch-grid">
-  <aside class="ch-aside" aria-label="Chapter tools">
-    <details class="ch-box" open><summary>On this page ${icon('chevron')}</summary><ol class="toc">${toc}</ol></details>
-    <details class="ch-box ch-box-mod"><summary>Module ${pad(m.n)} ${icon('chevron')}</summary><ol class="toc toc-ch">${others}</ol></details>
-    <button class="btn btn-tonal btn-sm ch-done" type="button" data-mark="m${m.n}c${c.n}">${icon('check')}<span>Mark complete</span></button>
+  const nextMod = COURSE[m.n], kc = secs.find((x) => x.id === 'knowledge-check'), art = MODULE_ART['explorer-pack'][m.n - 1];
+  const html = `<header class="wrap ch-top">
+  <div>${crumbs([['Explorer Pack', `${root}products/courses/explorer-pack.html`], [esc(m.title), m.file], [`Chapter ${c.n} of ${m.chapters.length}`]])}
+    <h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p>
+    <div class="acts">${c.diagram ? button(`${c.diagram}/index.html`, 'Open diagram') : ''}${kc ? button('#knowledge-check', 'Take the quiz', true) : ''}</div></div>
+  <div class="ch-art tone-${art[1]}">${plate(art[0])}</div>
+</header>
+<div class="wrap read ch-read">
+  <aside class="side" aria-label="Chapter tools">
+    <nav class="index" aria-label="On this page">${secs.map((x) => `<a href="#${x.id}">${esc(x.title)}</a>`).join('')}</nav>
+    <details class="ch-all"><summary>All chapters ${icon('chevron')}</summary><ol>${m.chapters.map((x) => `<li><a href="${x.file}"${x.n === c.n ? ' aria-current="page"' : ''} data-ch="m${m.n}c${x.n}"><span>${pad(x.n)}</span>${esc(x.short || x.title)}<i class="tick">${icon('check')}</i></a></li>`).join('')}</ol></details>
+    <button class="button quiet ch-done" type="button" data-mark="m${m.n}c${c.n}">${icon('check')}<span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m${m.n}c${c.n}">
-${body}
-${pager}
+${secs.map((x) => `<section class="ch-sec" id="${x.id}">${x.inner}</section>`).join('\n')}
+${pager(prev ? [prev.file, prev.short || prev.title, 'Previous'] : [m.file, m.title, 'Module'], next ? [next.file, next.short || next.title, 'Next'] : nextMod ? [`../${nextMod.dir}/${nextMod.file}`, nextMod.title, 'Next module'] : [`${root}products/courses/builder-pack.html`, 'Builder Pack', 'Next pack'], ` data-complete="m${m.n}c${c.n}"`)}
   </article>
 </div>`;
   return { html, style };

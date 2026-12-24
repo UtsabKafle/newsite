@@ -15,11 +15,10 @@
       var n = 0; for (var i = 1; i <= total; i++) if (done[id + 'c' + i]) n++;
       var pct = Math.round(n / total * 100);
       var out = $('[data-prog-n]', box); if (out) out.textContent = pct + '%';
-      var m = $('.meter', box); if (m) m.style.setProperty('--w', pct + '%');
     });
     $$('[data-start]').forEach(function (a) {
       var id = a.getAttribute('data-start');
-      var rows = $$('.chrow[data-ch^="' + id + 'c"] .chrow-main');
+      var rows = $$('.ch-row[data-ch^="' + id + 'c"] .ch-main');
       var next = rows.filter(function (r) { return !done[r.parentNode.getAttribute('data-ch')]; })[0];
       var n = rows.filter(function (r) { return done[r.parentNode.getAttribute('data-ch')]; }).length;
       if (n && next) { a.setAttribute('href', next.getAttribute('href')); a.firstChild.textContent = 'Continue with chapter ' + (rows.indexOf(next) + 1) + ' '; }
@@ -40,21 +39,6 @@
 
   var article = $('.ch-body');
   if (!article) return;
-
-  /* ---------- mark a chapter complete once its quiz has been answered ---------- */
-
-  /* ---------- table of contents: scroll spy, collapsed on phones ---------- */
-  var links = $$('[data-spy]');
-  if (window.innerWidth < 1000) $$('.ch-box').forEach(function (d) { d.removeAttribute('open'); });
-  if ('IntersectionObserver' in window && links.length) {
-    var seen = {};
-    var spy = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
-      var first = links.filter(function (l) { return seen[l.getAttribute('data-spy')]; })[0];
-      if (first) links.forEach(function (l) { l.classList.toggle('is-on', l === first); });
-    }, { rootMargin: '-90px 0px -55% 0px' });
-    links.forEach(function (l) { var s = document.getElementById(l.getAttribute('data-spy')); if (s) spy.observe(s); });
-  }
 
   /* ---------- vocabulary: click to jump, hover or focus for the definition ---------- */
   var defs = {};
@@ -102,12 +86,14 @@
     var panel = qs[0].parentNode;
     var bar = document.createElement('div');
     bar.className = 'qbar';
-    bar.innerHTML = '<span class="qbar-score"></span><span class="qbar-meter meter"><i></i></span><button class="btn btn-tonal" type="button"></button>';
+    bar.innerHTML = '<span class="qbar-score"></span><span class="qbar-meter"><i></i></span><button class="button quiet" type="button"></button>';
     panel.parentNode.insertBefore(bar, panel);
-    var score = $('.qbar-score', bar), meter = $('.meter', bar), toggle = $('button', bar);
+    var score = $('.qbar-score', bar), meter = $('.qbar-meter', bar), toggle = $('button', bar);
     var legacyBtn = $('#reveal-answers-btn');
     if (legacyBtn && legacyBtn.parentNode) legacyBtn.parentNode.removeChild(legacyBtn);
-    var norm = function (s) { return s.replace(/\s+/g, ' ').trim().toLowerCase(); };
+    /* Some answers say more than their option does: "False. They are different things." */
+    var norm = function (s) { return s.replace(/\s+/g, ' ').trim().toLowerCase().replace(/^[a-e][.)]\s*/, '').replace(/[.\s]+$/, ''); };
+    var fits = function (option, answer) { var o = norm(option); return !!o && (answer === o || (answer.indexOf(o) === 0 && /^[.,:;( -]/.test(answer.charAt(o.length)))); };
     var state = qs.map(function () { return null; });
     var revealed = false;
     var update = function () {
@@ -120,16 +106,16 @@
     };
     qs.forEach(function (q, i) {
       var ans = $('.kb-answer', q);
-      var correct = ans ? norm(ans.textContent.replace(/^\s*answer:?/i, '')) : '';
+      var correct = ans ? norm(ans.textContent.replace(/^\s*(?:correct\s+)?answer:?/i, '')) : '';
       $$('label', q).forEach(function (l) {
         var input = $('input', l);
         input.addEventListener('change', function () {
           if (q.classList.contains('is-locked')) return;
           q.classList.add('is-locked');
-          var ok = norm(l.textContent) === correct;
+          var ok = fits(l.textContent, correct);
           state[i] = ok;
           $$('label', q).forEach(function (o) {
-            var good = norm(o.textContent) === correct;
+            var good = fits(o.textContent, correct);
             o.classList.toggle('is-right', good);
             if (o === l && !ok) o.classList.add('is-wrong');
             $('input', o).disabled = true;

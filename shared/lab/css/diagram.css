@@ -1,24 +1,31 @@
-/* Consica Labs skin for the self-contained interactive diagrams. Loaded after each diagram's own styles.css:
-   remaps the shared custom properties to the lab tokens and removes shadows. */
-html[data-theme="dark"]{
-  --bg:#0b1017;--bg2:#080c12;--bg-secondary:#080c12;--surface:#151c26;--surface2:#202833;--surface3:#2a323e;--card:#151c26;--hover:#202833;
-  --text:#e1e7f1;--text-primary:#e1e7f1;--text2:#bcc5d6;--text-secondary:#bcc5d6;--text3:#8f99ab;--text-muted:#8f99ab;--text-faint:#8f99ab;--muted:#8f99ab;
-  --accent:#3b7be8;--accent-hover:#5b93f0;--accent2:#9dbfff;--brand:#3b7be8;--brand-light:#9dbfff;
-  --border:#3a4352;--border2:#3a4352;--border-hover:#8791a4;--glass:#151c26;--glass-border:#3a4352;--shadow:none;--glow:transparent;
-  --color-input:#6fa3ff;--color-process:#5ccbf5;--color-output:#4fd8cf;--color-storage:#8fa8f2;--warning:#5ccbf5;--success:#4fd8cf;--danger:#ffb4ab;--error:#ffb4ab;
-}
+/* The self-contained interactive diagrams. Loaded after each diagram's own styles.css: gives the names it uses the
+   colours of site.css, sets Poppins, and removes shadows. */
 html[data-theme="light"]{
-  --bg:#f5f8ff;--bg2:#edf2fc;--bg-secondary:#edf2fc;--surface:#ffffff;--surface2:#e6edf9;--surface3:#dfe7f6;--card:#ffffff;--hover:#e6edf9;
-  --text:#0b1626;--text-primary:#0b1626;--text2:#3f4a5e;--text-secondary:#3f4a5e;--text3:#5b667a;--text-muted:#5b667a;--text-faint:#5b667a;--muted:#5b667a;
-  --accent:#0959c8;--accent-hover:#0747a3;--accent2:#0959c8;--brand:#0959c8;--brand-light:#0747a3;
-  --border:#c4cee2;--border2:#c4cee2;--border-hover:#6c778c;--glass:#ffffff;--glass-border:#c4cee2;--shadow:none;--glow:transparent;
-  --color-input:#0959c8;--color-process:#00677a;--color-output:#00605a;--color-storage:#1a3a8c;--warning:#00677a;--success:#00605a;--danger:#ba1a1a;--error:#ba1a1a;
+  --bg:#ffffff;--bg2:#f6f6f8;--bg-primary:#ffffff;--bg-secondary:#f6f6f8;--bg-card:#f6f6f8;--bg-glass:#f6f6f8;--surface:#f6f6f8;--surface2:#ededf1;--surface3:#dedfe5;--card:#f6f6f8;--hover:#ededf1;--glass:#f6f6f8;--glass-border:#dedfe5;
+  --text:#16120e;--text-primary:#16120e;--text2:#484951;--text-secondary:#484951;--text3:#676873;--text-muted:#676873;--text-faint:#676873;--muted:#676873;
+  --accent:#2b479e;--accent-hover:#1c3276;--accent2:#c4391d;--accent-secondary:#c4391d;--accent-glow:transparent;--brand:#2b479e;--brand2:#c4391d;--brand-light:#1c3276;--brand-sub:#dde5f8;--brand-glow:transparent;
+  --border:#dedfe5;--border2:#dedfe5;--border-light:#dedfe5;--border-hover:#c3c5ce;--shadow:none;--shadow-sm:none;--glow:transparent;
+  --color-input:#2b479e;--color-process:#9a5e08;--color-output:#2c6741;--color-storage:#a3384e;--warning:#9a5e08;--warn:#9a5e08;--success:#2c6741;--danger:#b02c35;--error:#b02c35;
+  --pal-bg:#ffffff;--pal-surface:#f6f6f8;--pal-text:#16120e;--pal-muted:#676873;--pal-border:#dedfe5;--pal-node-bg:#f6f6f8;--pal-node-border:#c3c5ce;--node-bg:#f6f6f8;--node-stroke:#c3c5ce;--conn-stroke:#c3c5ce;
+  --ocean-start:#e8edfa;--ocean-mid:#dde5f8;--ocean-end:#c6d3f6;
 }
+html[data-theme="dark"]{
+  --bg:#0b0c10;--bg2:#17181e;--bg-primary:#0b0c10;--bg-secondary:#17181e;--bg-card:#17181e;--bg-glass:#17181e;--surface:#17181e;--surface2:#212229;--surface3:#30323b;--card:#17181e;--hover:#212229;--glass:#17181e;--glass-border:#32343e;
+  --text:#f4efe7;--text-primary:#f4efe7;--text2:#c6c7cd;--text-secondary:#c6c7cd;--text3:#a6a8b4;--text-muted:#a6a8b4;--text-faint:#a6a8b4;--muted:#a6a8b4;
+  --accent:#5b7be0;--accent-hover:#7592ee;--accent2:#f07454;--accent-secondary:#f07454;--accent-glow:transparent;--brand:#5b7be0;--brand2:#f07454;--brand-light:#b4cbff;--brand-sub:#1e2c4e;--brand-glow:transparent;
+  --border:#32343e;--border2:#32343e;--border-light:#32343e;--border-hover:#4a4c58;--shadow:none;--shadow-sm:none;--glow:transparent;
+  --color-input:#8faaff;--color-process:#f1c267;--color-output:#9ad2a8;--color-storage:#f3a8b8;--warning:#f1c267;--warn:#f1c267;--success:#9ad2a8;--danger:#f6a3a8;--error:#f6a3a8;
+  --pal-bg:#0b0c10;--pal-surface:#17181e;--pal-text:#f4efe7;--pal-muted:#a6a8b4;--pal-border:#32343e;--pal-node-bg:#17181e;--pal-node-border:#4a4c58;--node-bg:#17181e;--node-stroke:#4a4c58;--conn-stroke:#4a4c58;
+  --ocean-start:#141a2e;--ocean-mid:#111628;--ocean-end:#0e1220;
+}
+html:root{--font:Poppins,"Noto Sans Devanagari",system-ui,sans-serif;--radius:22px;--radius-sm:14px;--radius-xs:8px}
 *,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
-body,button,input,select,textarea{font-family:"Figtree",ui-sans-serif,system-ui,sans-serif}
-.lab-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 16px;background:var(--bg);border-bottom:1px solid var(--border);position:relative;z-index:5}
-.lab-bar a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--surface2);color:var(--text);font:700 15px/1 "Figtree",sans-serif;text-decoration:none;transition:border-radius .5s cubic-bezier(.3,1.5,.5,1),background-color .2s}
-.lab-bar a:hover{border-radius:14px;background:var(--surface3)}
-.lab-bar .lab-home{padding:0 14px 0 8px;background:none}
-.lab-bar .lab-home img{width:32px;height:32px;border-radius:10px}
-.lab-bar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body,button,input,select,textarea,h1,h2,h3,h4{font-family:Poppins,"Noto Sans Devanagari",system-ui,sans-serif}
+.lab-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:6px clamp(16px,2.5vw,36px);background:var(--bg);position:relative;z-index:5}
+.lab-bar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;color:var(--text);font:500 15px/1.25 Poppins,system-ui,sans-serif;text-decoration:none}
+.lab-bar a:not(.lab-home):hover{text-decoration:underline;text-underline-offset:.28em}
+.lab-home svg{width:auto!important;fill:currentColor!important;stroke:none!important}
+.lab-home .lab-m{height:26px!important}
+.lab-home .lab-w{height:19px!important}
+.lab-bar a:not(.lab-home) svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lab-bar a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:6px}

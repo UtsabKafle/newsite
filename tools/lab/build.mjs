@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, PRODUCTS } from './data.mjs';
+import { SITE, PRODUCTS, TOOLS } from './data.mjs';
 import { page } from './layout.mjs';
 import { homeBody } from './home.mjs';
 import { productsHubPage, servicesPage, aboutPage, teamPage, labPage, careersPage, contactPage, privacyPage, toolsHubPage } from './company.mjs';
@@ -35,9 +35,19 @@ const pages = [
 ];
 pages.forEach((p) => write(p.file, page(p)));
 
+// What the search icon looks through: every page, every chapter.
+const kind = (f) => (f.startsWith('products/courses/') ? 'Academy' : f.startsWith('tools/') ? 'Tools' : f.startsWith('products/') ? 'Products' : 'Consica Labs');
+const found = [
+  ...pages.filter((p) => p.file !== '404.html').map((p) => [p.file === 'index.html' ? 'Home' : p.title.split(' | ')[0], p.title.split(' | ').length > 2 ? p.title.split(' | ')[1] : kind(p.file), p.file]),
+  ...TOOLS.map(([n, k, , href]) => [n, k, href]),
+  ...COURSE.flatMap((m) => m.chapters.map((c) => [(c.short || c.title).replace(/\s+\u2014\s+/g, ', '), `${m.title}, chapter ${c.n}`, `products/courses/lessons/${m.dir}/${c.file}`])),
+  ['AI Lab', 'ai.consicalabs.com', 'https://ai.consicalabs.com/'],
+];
+write('shared/lab/js/search.js', `// Written by tools/lab/build.mjs.\nwindow.CONSICA_PAGES = ${JSON.stringify(found).replace(/\],\[/g, '],\n[')};\n`);
+
 write('manifest.webmanifest', JSON.stringify({
   name: SITE.name, short_name: 'Consica', start_url: './index.html', scope: './', display: 'standalone',
-  background_color: '#f5f8ff', theme_color: '#0959c8',
+  background_color: '#ffffff', theme_color: '#ffffff',
   icons: [
     { src: 'assets/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: 'assets/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
