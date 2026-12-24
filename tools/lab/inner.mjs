@@ -9,7 +9,7 @@ export function productPage(p) {
   const body = [
     intro({ trail: [['Products', 'index.html'], [p.name]], title: p.name, text: p.blurb, art: p.plate, acts: button(mail('Demo request: ' + p.name), 'Request a demo') + button('index.html', 'All products', true) }),
     p.features.length ? sec(cols(p.features)) : '',
-    p.slug === 'ai-systems' ? sec(headed('Released models', link('https://ai.consicalabs.com/', 'AI Lab')) + models()) : '',
+    p.slug === 'ai-systems' ? sec(headed('Our models', link('../lab.html', 'AI Lab')) + models()) : '',
     sec(headed('Related products') + cards(others.map(productCard), { half: true })),
   ].join('\n');
   return { file: `products/${p.file}`, root: '../', title: `${p.name} | Consica Labs`, desc: p.blurb, body };

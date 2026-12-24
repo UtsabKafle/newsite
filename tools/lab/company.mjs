@@ -1,6 +1,6 @@
 // Company pages: products hub, services, about, team, lab, careers, contact, privacy, tools hub.
-import { SITE, SERVICES, TOOLS } from './data.mjs';
-import { button, link, intro, sec, headed, cards, goRows, lines, models, pair, closing, people, stackGrid, contact, form } from './parts.mjs';
+import { SITE, SERVICES, TOOLS, AI, RELEASES, RESEARCH } from './data.mjs';
+import { button, link, intro, sec, headed, cards, goRows, lines, models, pair, closing, cols, people, stackGrid, contact, form } from './parts.mjs';
 import { productCards } from './home.mjs';
 import { reading } from './inner.mjs';
 
@@ -29,11 +29,24 @@ export const aboutPage = () => page('about.html', 'About | Consica Labs', 'Consi
     ['Products', 'Learning, school, subscription and business software.', 'products/index.html', 'Open'],
     ['Services', 'Web, mobile and AI work for clients.', 'services.html', 'Open'],
   ]))),
-  sec(pair('AI Lab', models())),
+  sec(headed('AI Lab', link('lab.html', 'More from the lab')) + models()),
+]);
+
+export const labPage = () => page('lab.html', 'AI Lab | Consica Labs', 'Small Nepali speech, reading and writing models from the Consica Labs AI Lab, and the research behind them.', [
+  intro({ title: 'AI Lab', text: 'Small models that help people write, speak and read Nepali, on the devices they already use.', art: 'telescope', acts: button(AI + 'playground/', 'Try them') + button(AI, 'Visit the lab', true) }),
+  sec(models(), { id: 'models' }),
+  sec(pair('Releases', `<div class="tb"><table><thead><tr><th scope="col">Model</th><th scope="col">Does</th><th scope="col">Parameters</th><th scope="col">File</th></tr></thead><tbody>${RELEASES.map(([n, k, p, f]) => `<tr><th scope="row">${n}</th><td>${k}</td><td>${p}</td><td>${f}</td></tr>`).join('')}</tbody></table></div>`), { id: 'releases' }),
+  sec(cols([
+    ['On your device', 'In the web demos, your voice, text and pictures stay on your device.'],
+    ['Runs widely', 'Browsers, phones, desktops, small devices and your own server.'],
+    ['Open code', 'The code is MIT. Voice, speech and OCR weights have their own licenses.'],
+  ])),
+  sec(pair('Research', goRows(RESEARCH.map(([t, m, href]) => [t, m, AI + href, 'Read']))), { id: 'research' }),
+  closing('Help test the models', button(AI + 'community/', 'Community') + button('contact.html', 'Work with us', true)),
 ]);
 
 // Pages that are gone keep their address and lead on, so old links still work.
-export const moved = [['team.html', 'about.html#team', 'Team'], ['lab.html', 'https://ai.consicalabs.com/', 'AI Lab'], ['careers.html', 'contact.html', 'Contact']];
+export const moved = [['team.html', 'about.html#team', 'Team'], ['careers.html', 'contact.html', 'Contact']];
 
 export const contactPage = () => page('contact.html', 'Contact | Consica Labs', 'Contact Consica Labs by email, WhatsApp or the form.', [
   `<section class="intro wrap"><div class="intro-words"><h1>Contact</h1><div style="margin-top:1.75rem">${contact()}</div></div>${intro({ title: '', art: 'postbox' }).match(/<figure[\s\S]*<\/figure>/)[0]}</section>`,

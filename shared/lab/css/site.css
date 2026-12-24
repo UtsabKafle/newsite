@@ -204,7 +204,7 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
 .mc.lead .mc-words { align-self:stretch; display:flex; flex-direction:column; padding:clamp(1.5rem,2.6vw,3rem); padding-right:0; }
 .mc.lead h3 { font-size:clamp(2rem,1.5rem + 1.5vw,3.25rem); font-weight:300; line-height:1.1; letter-spacing:-.045em; }
 .mc.lead .mc-sum { max-width:26em; margin-top:auto; padding-top:2rem; font-size:var(--t-lead); }
-.mc.lead .plate { margin:0; }
+.mc.lead .plate { margin:-2.4vw 0; }
 /* A half card has the width to put its words beside its picture. */
 @media (min-width:901px) {
   .mc.half { display:grid; grid-template-columns:minmax(0,1fr) 56%; align-items:center; min-height:clamp(14rem,19vw,20rem); }
@@ -229,6 +229,7 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
   .mc:not(.lead) { display:grid; grid-template-columns:minmax(0,1fr) 40%; align-items:center; min-height:11rem; }
   .mc:not(.lead) .mc-words { align-self:start; padding:1.125rem 0 1.125rem 1.25rem; }
   .mc:not(.lead) .plate { width:190%; margin:0 0 0 -45%; }
+  .mc-grid.four .mc:not(.lead) .plate { width:148%; margin-left:-22%; }
   .mc.lead { grid-template-columns:minmax(0,1fr); }
   .mc.lead .mc-words { padding:1.25rem 1.25rem 0; }
   .mc.lead .mc-sum { margin-top:.5rem; padding:0; font-size:var(--t-small); }
@@ -391,49 +392,50 @@ html:not(.js) :is(.find,.theme-toggle,.seg) { display:none; }
   .intro .plate { margin-block:-1vw -3vw; }
 }
 
-/* ---- Home. Six islands, one for each product. Scrolling brings them together and the bridges go down. */
-.ar { position:relative; }
-.ar-view { display:flex; flex-direction:column; overflow:hidden; overflow:clip; }
-.ar-words { display:grid; grid-template-columns:minmax(0,1fr) minmax(21rem,28rem); align-items:end; gap:1rem clamp(2rem,4vw,5rem); padding-top:clamp(1rem,2.6vh,2.25rem); }
-.ar h1 { max-width:12em; font-size:clamp(2.25rem,1.3rem + min(2.9vw,4.4vh),5rem); line-height:1.07; letter-spacing:-.05em; }
-.ar-words p { max-width:26em; font-size:var(--t-lead); color:var(--ink2); text-wrap:pretty; }
-.ar-words .acts { margin-top:1.125rem; }
-.ar-sea { --j:1; --b:1; position:relative; height:calc(3.1 * var(--T)); --T:58vw; }
-.ar-isle { position:absolute; left:50%; top:0; width:var(--T); height:var(--T); translate:calc((var(--x) - .5 + (1 - var(--j)) * var(--ax)) * var(--T)) calc((var(--y) + (1 - var(--j)) * var(--ay)) * var(--T)); scale:calc(.86 + .14 * var(--j)); pointer-events:none; }
-.ar-isle .plate, .ar-isle canvas { width:100%; height:100%; aspect-ratio:1; }
-.ar-isle b { position:absolute; left:50%; bottom:2%; translate:-50% 0; padding:.3125rem .8125rem; border-radius:99px; background:var(--bg); font-size:var(--t-small); font-weight:500; line-height:1.3; white-space:nowrap; transition:background-color .2s,color .2s; }
-.ar-isle::before { content:""; position:absolute; inset:18% 14% 0; pointer-events:auto; }
-.ar-isle:is(:hover,:focus-visible) b { background:var(--ink); color:var(--bg); }
-.ar-isle:focus-visible { outline:0; }
-.ar-isle .plate { transition:translate .6s var(--out); }
-.ar-isle:is(:hover,:focus-visible) .plate { translate:0 -8px; }
-.ar-span { position:absolute; left:50%; top:0; z-index:3; width:calc(.5 * var(--T)); height:calc(.5 * var(--T)); translate:calc((var(--x) - .25) * var(--T)) calc((var(--y) + .335) * var(--T)); clip-path:inset(-10% calc(100% - var(--b) * 110%) -10% -10%); pointer-events:none; }
-.ar-span.left { clip-path:inset(-10% -10% -10% calc(100% - var(--b) * 110%)); }
-.ar-span .plate, .ar-span canvas { width:100%; height:100%; aspect-ratio:1; }
-/* Phone: a string of islands down the page. */
-.i1 { --x:-.29; --y:0; --ax:-.12; --ay:-.02; } .i2 { --x:.29; --y:.4; --ax:.12; --ay:.02; z-index:1; } .i3 { --x:-.29; --y:.8; --ax:-.14; --ay:.03; z-index:2; }
-.i4 { --x:.29; --y:1.2; --ax:.12; --ay:.05; z-index:2; } .i5 { --x:-.29; --y:1.6; --ax:-.1; --ay:.06; z-index:2; } .i6 { --x:.29; --y:2; --ax:.14; --ay:.07; z-index:2; }
-.b1 { --x:0; --y:.2; } .b2 { --x:0; --y:.6; } .b3 { --x:0; --y:1; } .b4 { --x:0; --y:1.4; } .b5 { --x:0; --y:1.8; }
-.ar-sea { margin-block:-.5rem 0; }
-@media (max-width:820px) { .ar-words { grid-template-columns:minmax(0,1fr); gap:.75rem; } }
-@media (min-width:761px) {
-  .ar-sea { --T:calc((100vw - 2 * var(--gutter)) / 3.86); height:calc(1.36 * var(--T)); margin-block:-1.5vw 0; }
-  .i1 { --x:-1.5; --y:0; --ax:-.08; --ay:.12; z-index:1; } .i2 { --x:-.9; --y:.3; --ax:-.05; --ay:.03; z-index:2; } .i3 { --x:-.3; --y:0; --ax:-.02; --ay:-.03; z-index:1; }
-  .i4 { --x:.3; --y:.3; --ax:.03; --ay:.05; z-index:2; } .i5 { --x:.9; --y:0; --ax:.05; --ay:.1; z-index:1; } .i6 { --x:1.5; --y:.3; --ax:.07; --ay:-.06; z-index:2; }
-  .b1 { --x:-1.2; --y:.15; } .b2 { --x:-.6; --y:.15; } .b3 { --x:0; --y:.15; } .b4 { --x:.6; --y:.15; } .b5 { --x:1.2; --y:.15; }
+/* ---- Home. Six islands, one for each product, joined by bridges. --T is the side of one island's square. */
+.ar { --T:clamp(13rem,min(21.5vw,(100svh - var(--bar) - 9rem) / 1.54),31rem); display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(1rem,2vw,2rem); padding-top:clamp(.5rem,1.4vh,1.25rem); padding-bottom:var(--gap); overflow:clip; }
+.ar h1 span { white-space:nowrap; }
+.ar h1 { max-width:8.6em; font-size:clamp(2.375rem,1.1rem + 2.7vw,4.5rem); line-height:1.06; letter-spacing:-.05em; }
+.ar-words { position:relative; z-index:9; }
+.ar-words p { max-width:24em; margin-top:1.125rem; font-size:var(--t-lead); color:var(--ink2); text-wrap:pretty; }
+.ar-words .acts { margin-top:1.625rem; }
+.ar-sea { position:relative; width:calc(2.8 * var(--T)); height:calc(1.54 * var(--T)); margin-left:calc(-.3 * var(--T)); margin-right:calc(-.12 * var(--T)); }
+.ar-isle { position:absolute; left:calc((var(--x) + .6) * var(--T)); top:calc((var(--y) - .33) * var(--T)); width:var(--T); height:var(--T); pointer-events:none; }
+.ar-isle::before { content:""; position:absolute; inset:36% 20% 8%; z-index:1; pointer-events:auto; }
+.ar-isle .plate { transition:translate .5s var(--out); }
+.ar-isle.on .plate { translate:0 -3.5%; }
+.ar-span { position:absolute; left:calc((var(--x) + .85) * var(--T)); top:calc((var(--y) + .005) * var(--T)); width:calc(.5 * var(--T)); height:calc(.5 * var(--T)); clip-path:inset(-10%); pointer-events:none; }
+:is(.ar-isle,.ar-span) :is(.plate,canvas) { width:100%; height:100%; aspect-ratio:1; }
+.i-a { --x:0; --y:0; --ay:-.2; z-index:1; } .i-b { --x:.6; --y:.3; --ax:.1; --ay:-.12; z-index:3; } .i-c { --x:1.2; --y:.6; --ax:.22; z-index:5; }
+.i-d { --x:-.6; --y:.3; --ax:-.22; z-index:3; } .i-e { --x:0; --y:.6; --ax:-.1; --ay:.12; z-index:5; } .i-f { --x:.6; --y:.9; --ay:.2; z-index:7; }
+.s-ab { --x:.3; --y:.15; z-index:2; } .s-da { --x:-.3; --y:.15; z-index:2; } .s-eb { --x:.3; --y:.45; z-index:4; } .s-de { --x:-.3; --y:.45; z-index:4; } .s-bc { --x:.9; --y:.45; z-index:4; } .s-ef { --x:.3; --y:.75; z-index:6; } .s-fc { --x:.9; --y:.75; z-index:6; }
+/* They start apart, drift together, and then the bridges go down. */
+@media (prefers-reduced-motion:no-preference) {
+  .ar-isle { transition:translate 1.5s cubic-bezier(.3,.9,.25,1); }
+  .ar-span { transition:clip-path .7s var(--out) 1.05s; }
+  .ar-sea.far .ar-isle { translate:calc(var(--ax,0) * var(--T)) calc(var(--ay,0) * var(--T)); }
+  .ar-sea.far .ar-span { clip-path:inset(-10% 110% -10% -10%); }
+  .ar-sea.far .ar-span.left { clip-path:inset(-10% -10% -10% 110%); }
 }
-/* On a screen with room, the view stays while the islands meet. */
-@media (min-width:1000px) and (min-height:620px) and (prefers-reduced-motion:no-preference) {
-  .js .ar { height:calc(100vh - var(--bar) + 60vh); height:calc(100svh - var(--bar) + 60vh); }
-  .js .ar-view { position:sticky; top:var(--bar); height:calc(100vh - var(--bar)); height:calc(100svh - var(--bar)); }
-  .ar-sea { --T:min(calc((100vw - 2 * var(--gutter)) / 3.86),calc((100svh - var(--bar) - clamp(12rem,9rem + 8vw,19rem)) / 1.4)); flex:none; margin-block:auto; }
+.ar-tabs { grid-column:1/-1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; }
+.ar-tabs a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:.5rem; border-radius:8px; background:var(--s1); font-size:var(--t-small); font-weight:500; line-height:1.25; text-align:center; transition:border-radius .35s var(--out),background-color .2s,color .2s; }
+.ar-tabs a:first-child { border-radius:24px 8px 8px 24px; } .ar-tabs a:last-child { border-radius:8px 24px 24px 8px; }
+.ar-tabs a.on { border-radius:24px; background:var(--ink); color:var(--bg); }
+@media (max-width:900px) {
+  .ar { --T:min(39vw,20rem); grid-template-columns:minmax(0,1fr); justify-items:center; gap:1.25rem; }
+  .ar-words { justify-self:stretch; } .ar h1 { max-width:none; font-size:clamp(2rem,9.2vw,3.25rem); } .ar-words p { margin-top:.875rem; } .ar-words .acts { margin-top:1.25rem; }
+  .ar-sea { margin-inline:-30vw; }
+  .ar-tabs { display:none; }
 }
-.ar + .sec { padding-top:clamp(2rem,4vw,4rem); }
-.lab p { margin:.75rem 0 .25rem; max-width:24em; color:var(--ink2); }
-.lab .wy-row p { margin:0; }
-.lab .plate { margin-left:-6%; }
-.lab { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.62fr); gap:1rem clamp(2rem,4vw,4.5rem); align-items:start; }
-@media (max-width:900px) { .lab { grid-template-columns:minmax(0,1fr); } .lab .plate { width:min(100%,30rem); } }
+/* ---- Table */
+.tb { overflow-x:auto; }
+.tb table { width:100%; border-collapse:collapse; font-size:1rem; font-variant-numeric:tabular-nums; }
+.tb :is(th,td) { padding:.75rem 1rem .75rem 0; border-top:1px solid var(--line); font-weight:400; text-align:left; white-space:nowrap; }
+.tb :is(th,td):nth-child(n+3) { padding-right:0; text-align:right; }
+.tb thead th { border:0; padding-top:0; font-size:var(--t-small); color:var(--ink2); }
+.tb tbody th { font-weight:500; } .tb td { color:var(--ink2); }
+.tb tbody tr:last-child > * { border-bottom:1px solid var(--line); }
+@media (max-width:620px) { .tb :is(th,td):nth-child(2) { display:none; } }
 .away { min-height:min(70vh,44rem); align-content:center; }
 
 /* A card grows into the page it opens. */

@@ -24,7 +24,7 @@ export function nav({ root, file }) {
       <a class="nl${inAcademy ? ' is-on' : ''}" href="${u('products/academy.html')}"${cur('products/academy.html')}>Academy</a>
       <a class="nl" href="${u('services.html')}"${cur('services.html')}>Services</a>
       <a class="nl" href="${u('about.html')}"${cur('about.html')}>About</a>
-      <a class="nl" href="https://ai.consicalabs.com/">AI Lab</a>
+      <a class="nl" href="${u('lab.html')}"${cur('lab.html')}>AI Lab</a>
       <a class="nl" href="${u('contact.html')}"${cur('contact.html')}>Contact</a>
     </nav>
     <div class="bar-end">
@@ -36,7 +36,7 @@ export function nav({ root, file }) {
           ${link(['Academy', 'products/academy.html'])}
           ${link(['Services', 'services.html'])}
           ${link(['About', 'about.html'])}
-          ${link(['AI Lab', 'https://ai.consicalabs.com/'])}
+          ${link(['AI Lab', 'lab.html'])}
           ${link(['Contact', 'contact.html'])}
         </nav><div class="menu-end">Appearance ${modes()}</div></div>
       </details>

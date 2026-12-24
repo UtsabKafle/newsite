@@ -4,18 +4,21 @@ import { button, link, sec, headed, cards, lines, models, people, stackRun, cont
 
 export const productCards = (up = '') => cards(PRODUCTS.map((p) => ({ href: up + p.file, name: p.name, sum: p.blurb, art: p.plate, tone: p.tone })), { lead: true });
 
-// The six products on six islands. Scrolling brings them together: "software should not be a set of isolated islands".
-const hero = () => `<section class="ar" id="hero"><div class="ar-view">
-  <div class="ar-words wrap"><h1>Where tomorrow gets prototyped today</h1><div><p>Software, education and SaaS in one connected ecosystem.</p><div class="acts">${button('#products', 'See products')}${button('#contact', 'Build with us', true)}</div></div></div>
-  <div class="ar-sea">${PRODUCTS.map((p, i) => `<a class="ar-isle i${i + 1}" href="products/${p.file}">${plate('isle:' + p.plate)}<b>${p.name}</b></a>`).join('')}${[1, 2, 3, 4, 5].map((n) => `<div class="ar-span b${n}${n % 2 ? '' : ' left'}">${plate(n % 2 ? 'span:down' : 'span:up')}</div>`).join('')}</div>
-</div></section>`;
+// The six products on six islands, joined by bridges. The names under them light the islands up, and the other way round.
+const SEA = [['school-systems', 'a'], ['enterprise', 'b'], ['academy', 'd'], ['ai-systems', 'e'], ['saas-tools', 'c'], ['lms', 'f']];
+const SPAN = { ab: 'down', da: 'up', eb: 'up', de: 'down', bc: 'down', ef: 'down', fc: 'up' };
+const hero = () => `<section class="ar wrap" id="hero">
+  <div class="ar-words"><h1>Where <span>tomorrow gets</span> <span>prototyped today</span></h1><p>Software, school systems and AI, built in Nepal.</p><div class="acts">${button('#products', 'See products')}${button('#contact', 'Build with us', true)}</div></div>
+  <div class="ar-sea" aria-hidden="true">${SEA.map(([slug, at]) => { const p = PRODUCTS.find((x) => x.slug === slug); return `<a class="ar-isle i-${at}" href="products/${p.file}" data-isle="${slug}" tabindex="-1">${plate('isle:' + p.plate)}</a>`; }).join('')}${Object.entries(SPAN).map(([at, way]) => `<div class="ar-span s-${at}${way === 'up' ? ' left' : ''}">${plate('span:' + way)}</div>`).join('')}</div>
+  <nav class="ar-tabs" aria-label="Products">${PRODUCTS.map((p) => `<a href="products/${p.file}" data-isle="${p.slug}">${p.name.replace('Consica ', '').replace(' Software', '')}</a>`).join('')}</nav>
+</section>`;
 
 export const homeBody = () => [
   hero(),
   sec(headed('Products', link('products/index.html', 'All products')) + productCards('products/'), { id: 'products' }),
+  sec(headed('AI Lab', link('lab.html', 'More from the lab')) + models(), { id: 'lab' }),
   sec(headed('What we build', link('services.html', 'All services')) + lines(SERVICES), { id: 'services' }),
   `<section class="sec">${stackRun()}</section>`,
-  sec(`<div class="lab"><div><h2 class="h2">AI Lab</h2><p>Small models for Nepali that run on your own device.</p>${link('https://ai.consicalabs.com/', 'ai.consicalabs.com')}${plate('telescope')}</div>${models()}</div>`, { id: 'lab' }),
   sec(headed('Team', link('about.html', 'About us')) + people(), { id: 'team' }),
   sec(`<div class="ct"><div><div class="head"><h2 class="h2">Contact</h2></div>${contact()}</div>${form()}</div>`, { id: 'contact' }),
 ].join('\n');

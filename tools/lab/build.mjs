@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE, PRODUCTS, TOOLS } from './data.mjs';
 import { page } from './layout.mjs';
 import { homeBody } from './home.mjs';
-import { productsHubPage, servicesPage, aboutPage, moved, contactPage, privacyPage, toolsHubPage } from './company.mjs';
+import { productsHubPage, servicesPage, aboutPage, labPage, moved, contactPage, privacyPage, toolsHubPage } from './company.mjs';
 import { COURSE, modulePage, builderPage } from './course.mjs';
 import { BUILDER } from './builder-data.mjs';
 import { productPage, academyPage, packPage, termsPage, notFoundPage } from './inner.mjs';
@@ -28,7 +28,7 @@ const pages = [
   ...PRODUCTS.filter((p) => p.slug !== 'academy').map(productPage),
   packPage('explorer-pack'),
   packPage('builder-pack'),
-  productsHubPage(), servicesPage(), aboutPage(), contactPage(), privacyPage(), toolsHubPage(),
+  productsHubPage(), servicesPage(), aboutPage(), labPage(), contactPage(), privacyPage(), toolsHubPage(),
   termsPage(),
   ...COURSE.map(modulePage), ...BUILDER.map(builderPage),
   notFoundPage(),
@@ -42,7 +42,7 @@ const found = [
   ...pages.filter((p) => p.file !== '404.html').map((p) => [p.file === 'index.html' ? 'Home' : p.title.split(' | ')[0], p.title.split(' | ').length > 2 ? p.title.split(' | ')[1] : kind(p.file), p.file]),
   ...TOOLS.map(([n, k, , href]) => [n, k, href]),
   ...COURSE.flatMap((m) => m.chapters.map((c) => [(c.short || c.title).replace(/\s+\u2014\s+/g, ', '), `${m.title}, chapter ${c.n}`, `products/courses/lessons/${m.dir}/${c.file}`])),
-  ['Team', 'Consica Labs', 'about.html#team'], ['AI Lab', 'ai.consicalabs.com', 'https://ai.consicalabs.com/'],
+  ['Team', 'Consica Labs', 'about.html#team'], ['AI Lab site', 'ai.consicalabs.com', 'https://ai.consicalabs.com/'],
 ];
 write('shared/lab/js/search.js', `// Written by tools/lab/build.mjs.\nwindow.CONSICA_PAGES = ${JSON.stringify(found).replace(/\],\[/g, '],\n[')};\n`);
 

@@ -1,6 +1,6 @@
 // The parts pages are put together from. Each one is drawn by shared/lab/css/site.css.
 import fs from 'node:fs';
-import { SITE, TEAM, STACK, MODELS } from './data.mjs';
+import { SITE, TEAM, STACK, MODELS, AI } from './data.mjs';
 import { icon, plate } from './layout.mjs';
 
 export const mail = (subject) => `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}`;
@@ -29,7 +29,7 @@ export const cols = (list) => `<div class="cols">${list.map(([t, d, kind]) => `<
 export const numbered = (list) => `<ol class="cols two">${list.map(([t, d], i) => `<li><span class="n">${i + 1}</span><h3 class="h3">${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 export const rows = (list) => `<div>${list.map(([t, d]) => `<div class="wy-row duo"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`;
 export const goRows = (list) => `<div>${list.map(([t, d, href, label]) => `<div class="wy-row go"><h3>${t}</h3><p>${d}</p><a class="link" href="${href}">${label} ${icon('arrow', 'arr')}</a></div>`).join('')}</div>`;
-export const models = () => goRows(MODELS.map(([n, d, href]) => [n, d, href, 'Open']));
+export const models = () => cards(MODELS.map((m) => ({ href: AI + m.href, name: m.name, kind: m.kind, sum: m.sum, art: m.plate, tone: m.tone })), { four: true });
 export const lines = (list) => `<div class="pg-rows">${list.map(([t, d, art, tone]) => `<div class="pg-row tone-${tone}"><div class="pg-line"><h3>${t}</h3><p class="pg-sum"><span>${d}</span></p></div><div class="pg-pic">${plate(art, { rest: true })}</div></div>`).join('')}</div>`;
 export const pair = (title, inner) => `<div class="pair"><h2 class="h2">${title}</h2>${inner}</div>`;
 export const closing = (title, acts) => sec(`<div class="pair rule"><h2 class="h2">${title}</h2><div class="acts">${acts}</div></div>`);

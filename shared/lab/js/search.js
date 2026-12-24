@@ -11,6 +11,7 @@ window.CONSICA_PAGES = [["Home","Consica Labs","index.html"],
 ["Products","Products","products/index.html"],
 ["Services","Consica Labs","services.html"],
 ["About","Consica Labs","about.html"],
+["AI Lab","Consica Labs","lab.html"],
 ["Contact","Consica Labs","contact.html"],
 ["Privacy","Consica Labs","privacy.html"],
 ["Tools","Tools","tools/index.html"],
@@ -180,4 +181,4 @@ window.CONSICA_PAGES = [["Home","Consica Labs","index.html"],
 ["Technology Showcase","Mini Projects, chapter 13","products/courses/lessons/module10/chapter-13-technology-showcase.html"],
 ["Grand Capstone Project","Mini Projects, chapter 14","products/courses/lessons/module10/chapter-14-grand-capstone-project.html"],
 ["Team","Consica Labs","about.html#team"],
-["AI Lab","ai.consicalabs.com","https://ai.consicalabs.com/"]];
+["AI Lab site","ai.consicalabs.com","https://ai.consicalabs.com/"]];

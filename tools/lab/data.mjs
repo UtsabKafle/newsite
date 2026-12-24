@@ -69,12 +69,34 @@ export const SERVICES = [
   ['AI', 'Speech, text and document models that fit into your product.', 'mind', 'pink'],
 ];
 
-// What the AI Lab has released. Each has its own page on ai.consicalabs.com.
+// The AI Lab, as released on ai.consicalabs.com. A new model is one more entry here; every page follows.
+export const AI = 'https://ai.consicalabs.com/';
 export const MODELS = [
-  ['Sakhiya TTS', 'Turns Nepali text into speech.', 'https://ai.consicalabs.com/models/sakhiya'],
-  ['Shrota ASR', 'Turns spoken Nepali into text.', 'https://ai.consicalabs.com/models/shrota'],
-  ['Glyph OCR', 'Reads Nepali and English from photos and scans.', 'https://ai.consicalabs.com/models/glyph-ocr'],
-  ['Transliteration LM', 'Turns Romanized Nepali into Devanagari.', 'https://ai.consicalabs.com/models/transliteration'],
+  { name: 'Sakhiya TTS', kind: 'Text to speech', href: 'models/sakhiya', plate: 'songbird', tone: 'pink',
+    sum: 'Speaks Nepali aloud. Six sizes, the smallest a 58 KB file.' },
+  { name: 'Shrota ASR', kind: 'Speech to text', href: 'models/shrota', plate: 'horn', tone: 'amber',
+    sum: 'Turns spoken Nepali into captions as you talk, or from a recording.' },
+  { name: 'Glyph OCR', kind: 'Image to text', href: 'models/glyph-ocr', plate: 'lens', tone: 'blue',
+    sum: 'Reads Nepali and English from notebooks, scans and tables.' },
+  { name: 'Transliteration LM', kind: 'Text to text', href: 'models/transliteration', plate: 'typewriter', tone: 'green',
+    sum: 'Turns Romanized Nepali into Devanagari, and offers other spellings.' },
+];
+// [release, what it does, parameters, file]
+export const RELEASES = [
+  ['Sakhiya Studio Mini', 'Text to speech', '7.9M', '13.4 MB'],
+  ['Sakhiya 2', 'Text to speech', '9.7M', '10.5 MB'],
+  ['Sakhiya Laya', 'Text to speech', '4.5M', '5.1 MB'],
+  ['Sakhiya 2 Lite', 'Text to speech', '1M', '1.12 MB'],
+  ['Sakhiya 2 Nano', 'Text to speech', '152K', '322 KB'],
+  ['Sakhiya 2 Femto', 'Text to speech', '38K', '58 KB'],
+  ['Shrota Swara 1.1', 'Speech to text', '27.7M', '31.1 MB'],
+  ['Shrota Tiny v9', 'Speech to text', '27.7M', '31.1 MB'],
+  ['Glyph Core', 'Image to text', '6.1M', '8.93 MB'],
+];
+export const RESEARCH = [
+  ['Who decides how you write Nepali?', 'Transliteration LM', 'research/how-nepali-transliteration-works'],
+  ['What do we mean by a small voice model?', 'Sakhiya TTS', 'research/sakhiya-model-sizes'],
+  ['What did the model actually hear?', 'Shrota ASR', 'research/shrota-tiny-v9-benchmarks'],
 ];
 
 export const STACK = ['TypeScript', 'Python', 'Node.js', 'PostgreSQL', 'TensorFlow', 'OpenAI', 'AWS', 'Docker', 'Tailwind', 'Flutter', 'Dart', 'GraphQL', 'Kubernetes'];
@@ -174,7 +196,7 @@ export const NAV = {
     { label: 'Academy', href: 'products/academy.html' },
     { label: 'Services', href: 'services.html' },
   ],
-  company: [['About', 'about.html'], ['Team', 'about.html#team'], ['AI Lab', 'https://ai.consicalabs.com/'], ['Contact', 'contact.html']],
+  company: [['About', 'about.html'], ['Team', 'about.html#team'], ['AI Lab', 'lab.html'], ['Contact', 'contact.html']],
 };
 
 export const TOOLS = [

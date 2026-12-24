@@ -113,16 +113,21 @@
     card.addEventListener('focusin', () => to(1)); card.addEventListener('focusout', () => to(0));
   }
 
-  // ---- Home: scrolling brings the islands together, then lays the bridges.
+  // ---- Home: the islands drift together once they are drawn, then each product is lit once, in turn. Pointing at one lights it.
   const sea = $('.ar-sea');
-  if (sea && !calm.matches) {
-    const box = $('.ar'), pinned = matchMedia('(min-width: 1000px) and (min-height: 620px)'); let asked = 0, at = 0, goal = 0;
-    const ease = (v) => v * v * (3 - 2 * v), cut = (v) => Math.max(0, Math.min(1, v));
-    const set = (v) => { sea.style.setProperty('--j', ease(cut(v / .72)).toFixed(4)); sea.style.setProperty('--b', ease(cut((v - .6) / .4)).toFixed(4)); };
-    const read = () => { const r = pinned.matches ? box.getBoundingClientRect() : sea.getBoundingClientRect(), h = innerHeight; return pinned.matches ? cut((bar.offsetHeight - r.top) / (r.height - h + bar.offsetHeight) * 1.12) : cut((h * .92 - r.top) / Math.min(r.height, h * .9)); };
-    const step = () => { at += (goal - at) * .16; if (Math.abs(goal - at) < .001) at = goal; set(at); asked = at === goal ? 0 : requestAnimationFrame(step); };
-    const wakeUp = () => { goal = read(); asked ||= requestAnimationFrame(step); };
-    addEventListener('scroll', wakeUp, { passive: true }); addEventListener('resize', wakeUp); goal = at = read(); set(at);
+  if (sea) {
+    const all = $$('.ar [data-isle]'), names = $$('.ar-tabs a').map((a) => a.dataset.isle); let tour = 0;
+    const light = (name) => all.forEach((el) => el.classList.toggle('on', el.dataset.isle === name));
+    for (const el of all) {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch') return; clearTimeout(tour); light(el.dataset.isle); });
+      el.addEventListener('pointerleave', () => light()); el.addEventListener('focus', () => { clearTimeout(tour); light(el.dataset.isle); }); el.addEventListener('blur', () => light());
+    }
+    if (!calm.matches) {
+      const drawn = $$('.ar-isle canvas'), next = (i) => { light(names[i]); if (i < names.length) tour = setTimeout(next, 1100, i + 1); };
+      let gone = false; const go = () => { if (gone) return; gone = true; watch.disconnect(); requestAnimationFrame(() => sea.classList.remove('far')); tour = setTimeout(next, 2200, 0); };
+      const ready = () => { if (drawn.every((c) => c.hasAttribute('data-ready'))) go(); }, watch = new MutationObserver(ready);
+      sea.classList.add('far'); drawn.forEach((c) => watch.observe(c, { attributes: true, attributeFilter: ['data-ready'] })); setTimeout(go, 3000); ready();
+    }
   }
 
   // ---- Long pages: the index marks the part you are reading.
