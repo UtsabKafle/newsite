@@ -24,15 +24,24 @@ export function cards(list, { lead = false, half = false, four = false } = {}) {
   }).join('')}</div>`;
 }
 
-// Short facts side by side. `kind` sits above the name; `n` numbers a list that is a sequence.
-export const cols = (list) => `<div class="cols">${list.map(([t, d, kind]) => `<div>${kind ? `<span class="kind">${kind}</span>` : ''}<h3 class="h3">${t}</h3><p>${d}</p></div>`).join('')}</div>`;
-export const numbered = (list) => `<ol class="cols two">${list.map(([t, d], i) => `<li><span class="n">${i + 1}</span><h3 class="h3">${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
-export const rows = (list) => `<div>${list.map(([t, d]) => `<div class="wy-row duo"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`;
-export const goRows = (list) => `<div>${list.map(([t, d, href, label]) => `<div class="wy-row go"><h3>${t}</h3><p>${d}</p><a class="link" href="${href}">${label} ${icon('arrow', 'arr')}</a></div>`).join('')}</div>`;
+// Tiles that share one rounded outline and never leave a hole: each row divides the full width.
+const perRow = (n) => (n < 5 ? [n] : n === 5 ? [3, 2] : n === 6 ? [3, 3] : n % 4 === 1 ? [...Array((n - 9) / 4).fill(4), 3, 3, 3] : n % 4 === 2 ? [...Array((n - 6) / 4).fill(4), 3, 3] : [...Array((n - n % 4) / 4).fill(4), ...(n % 4 ? [3] : [])]);
+export const spans = (n) => perRow(n).flatMap((k) => Array(k).fill(12 / k));
+export const set = (list, { tag = 'div', item = 'div', cls = '' } = {}) => { const w = spans(list.length); return `<${tag} class="set${cls ? ' ' + cls : ''}">${list.map((x, i) => `<${item} class="t${w[i]}">${x}</${item}>`).join('')}</${tag}>`; };
+export const cols = (list) => set(list.map(([t, d]) => `<h3 class="h3">${t}</h3><p>${d}</p>`));
+export const numbered = (list) => set(list.map(([t, d], i) => `<span class="n">${i + 1}</span><h3 class="h3">${t}</h3><p>${d}</p>`), { tag: 'ol', item: 'li', cls: 'count' });
+export const tags = (list) => `<ul class="tags">${list.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 export const models = () => cards(MODELS.map((m) => ({ href: AI + m.href, name: m.name, kind: m.kind, sum: m.sum, art: m.plate, tone: m.tone })), { four: true });
 export const lines = (list) => `<div class="pg-rows">${list.map(([t, d, art, tone]) => `<div class="pg-row tone-${tone}"><div class="pg-line"><h3>${t}</h3><p class="pg-sum"><span>${d}</span></p></div><div class="pg-pic">${plate(art, { rest: true })}</div></div>`).join('')}</div>`;
-export const pair = (title, inner) => `<div class="pair"><h2 class="h2">${title}</h2>${inner}</div>`;
-export const closing = (title, acts) => sec(`<div class="pair rule"><h2 class="h2">${title}</h2><div class="acts">${acts}</div></div>`);
+export const closing = (title, acts) => sec(`<div class="end"><h2 class="h2">${title}</h2><div class="acts">${acts}</div></div>`);
+
+// Every release as a ball drawn to scale: its area is the size of its file.
+const TONE = { 'Text to speech': 'pink', 'Speech to text': 'amber', 'Image to text': 'blue', 'Text to text': 'green' };
+const kb = (f) => parseFloat(f) * (/MB/.test(f) ? 1024 : 1);
+export function balls(list) {
+  const top = Math.max(...list.map((r) => kb(r[3]))), kinds = [...new Set(list.map((r) => r[1]))];
+  return `<div class="bl">${kinds.map((k) => { const of = list.filter((r) => r[1] === k).sort((a, b) => kb(b[3]) - kb(a[3])); return `<section class="bl-set n${of.length} tone-${TONE[k]}"><h3>${k}</h3><ul>${of.map(([n, , p, f]) => `<li><div class="bl-air"><i class="ball" style="width:${(Math.sqrt(kb(f) / top) * 100).toFixed(1)}%"></i></div><b>${n}</b><span>${f}</span><span>${p} params</span></li>`).join('')}</ul></section>`; }).join('')}</div>`;
+}
 
 const shapes = JSON.parse(fs.readFileSync(new URL('./svg/shapes.json', import.meta.url), 'utf8'));
 const looks = [['m3-sunny', 'blue', '50% 0'], ['m3-clover8', 'pink', '50% 22%'], ['m3-squircle', 'green', '50% 40%'], ['m3-cookie6', 'amber', '50% 22%']];
@@ -42,7 +51,7 @@ export const people = () => `<svg width="0" height="0" style="position:absolute"
 const LOGO = { 'Node.js': 'nodejs' };
 const logo = (n) => { const f = LOGO[n] || n.toLowerCase(), one = (x, c) => `<img class="lg-i ${c}" src="assets/logos/${x}.svg" alt="" width="26" height="26" loading="lazy">`; return `<li>${one(f, 'l')}${one(f + '-dark', 'd')}${n}</li>`; };
 export const stackRun = () => `<div class="stack"><div class="stack-run"><ul aria-label="What we build with">${STACK.map(logo).join('')}</ul><ul aria-hidden="true">${STACK.map(logo).join('')}</ul></div></div>`;
-export const stackGrid = () => `<ul class="logos">${STACK.map(logo).join('')}</ul>`;
+export const stackGrid = () => `<ul class="tags logos">${STACK.map(logo).join('')}</ul>`;
 
 export const contact = () => `<div class="ct-list">
     <div><span>Location</span><b>${SITE.location}</b></div>

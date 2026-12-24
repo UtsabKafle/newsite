@@ -109,9 +109,9 @@ export const RELEASES = [
   ['Glyph Core', 'Image to text', '6.1M', '8.93 MB'],
 ];
 export const RESEARCH = [
-  ['Who decides how you write Nepali?', 'Transliteration LM', 'research/how-nepali-transliteration-works'],
-  ['What do we mean by a small voice model?', 'Sakhiya TTS', 'research/sakhiya-model-sizes'],
-  ['What did the model actually hear?', 'Shrota ASR', 'research/shrota-tiny-v9-benchmarks'],
+  ['Who decides how you write Nepali?', 'Transliteration LM', 'research/how-nepali-transliteration-works', 'signpost', 'green'],
+  ['What do we mean by a small voice model?', 'Sakhiya TTS', 'research/sakhiya-model-sizes', 'bells', 'pink'],
+  ['What did the model actually hear?', 'Shrota ASR', 'research/shrota-tiny-v9-benchmarks', 'headphones', 'amber'],
 ];
 
 export const STACK = ['TypeScript', 'Python', 'Node.js', 'PostgreSQL', 'TensorFlow', 'OpenAI', 'AWS', 'Docker', 'Tailwind', 'Flutter', 'Dart', 'GraphQL', 'Kubernetes'];

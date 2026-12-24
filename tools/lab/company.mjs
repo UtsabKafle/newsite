@@ -1,6 +1,6 @@
 // Company pages: products hub, services, about, team, lab, careers, contact, privacy, tools hub.
 import { SITE, SERVICES, TOOLS, AI, RELEASES, RESEARCH } from './data.mjs';
-import { button, link, intro, sec, headed, cards, goRows, lines, models, pair, closing, cols, people, stackGrid, contact, form } from './parts.mjs';
+import { button, link, intro, sec, headed, cards, lines, models, balls, closing, cols, people, stackGrid, contact, form } from './parts.mjs';
 import { productCards, systemCards } from './home.mjs';
 import { reading } from './inner.mjs';
 
@@ -11,39 +11,43 @@ export const productsHubPage = () => page('products/index.html', 'Products | Con
   intro({ title: 'Products', art: 'village' }).replace('class="plate"', 'class="plate low"'),
   sec(productCards('', '../')),
   sec(headed('Systems we build') + systemCards('')),
-  sec(pair('Learn with the Academy', goRows([['Explorer Pack', 'Class 5 to 7', 'courses/explorer-pack.html', 'Open'], ['Builder Pack', 'Class 8 to 10', 'courses/builder-pack.html', 'Open'], ['Tools and playgrounds', 'Open in the browser. No installs.', '../tools/index.html', 'Open']]))),
+  sec(headed('Learn with the Academy') + cards([
+    { href: 'courses/explorer-pack.html', name: 'Explorer Pack', sum: 'Class 5 to 7', art: 'backpack', tone: 'green' },
+    { href: 'courses/builder-pack.html', name: 'Builder Pack', sum: 'Class 8 to 10', art: 'toolbox', tone: 'amber' },
+    { href: '../tools/index.html', name: 'Tools and playgrounds', sum: 'Open in the browser. No installs.', art: 'breadboard', tone: 'blue' },
+  ])),
   closing('Not sure which fits?', button('../contact.html', 'Talk to us')),
 ], '../');
 
 export const servicesPage = () => page('services.html', 'Services | Consica Labs', 'Web applications, mobile apps, learning platforms and AI from Consica Labs.', [
   intro({ title: 'Services', text: 'We design, build and look after software for schools, businesses and startups.', art: 'toolkit', acts: button('contact.html', 'Start a project') }),
   sec(lines(SERVICES)),
-  sec(pair('Our stack', stackGrid()), { id: 'stack' }),
+  sec(headed('Our stack') + stackGrid(), { id: 'stack' }),
   closing('Have a project in mind?', talk),
 ]);
 
 export const aboutPage = () => page('about.html', 'About | Consica Labs', 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', [
   intro({ title: 'Software should not be a set of isolated islands.', text: 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', art: 'village', acts: talk }).replace('class="plate"', 'class="plate low"'),
   sec(headed('Team') + people(), { id: 'team' }),
-  sec(pair('What we do', goRows([
-    ['NEBians', 'Free study material and a forum for students in Nepal.', 'products/nebians.html', 'Open'],
-    ['Consica Academy', 'Coding, robotics and AI for school students.', 'products/academy.html', 'Open'],
-    ['Systems', 'Learning, school, subscription and business software.', 'products/index.html', 'Open'],
-    ['Services', 'Web, mobile and AI work for clients.', 'services.html', 'Open'],
-  ]))),
+  sec(headed('What we do') + cards([
+    { name: 'NEBians', sum: 'Free study material and a forum for students in Nepal.', href: 'products/nebians.html', art: 'nebians', tone: 'blue' },
+    { name: 'Consica Academy', sum: 'Coding, robotics and AI for school students.', href: 'products/academy.html', art: 'academy', tone: 'amber' },
+    { name: 'Systems', sum: 'Learning, school, subscription and business software.', href: 'products/index.html', art: 'school', tone: 'red' },
+    { name: 'Services', sum: 'Web, mobile and AI work for clients.', href: 'services.html', art: 'toolkit', tone: 'green' },
+  ], { half: true })),
   sec(headed('AI Lab', link('lab.html', 'More from the lab')) + models()),
 ]);
 
 export const labPage = () => page('lab.html', 'AI Lab | Consica Labs', 'Small Nepali speech, reading and writing models from the Consica Labs AI Lab, and the research behind them.', [
   intro({ title: 'AI Lab', text: 'Small models that help people write, speak and read Nepali, on the devices they already use.', art: 'telescope', acts: button(AI + 'playground/', 'Try them') + button(AI, 'Visit the lab', true) }),
   sec(models(), { id: 'models' }),
-  sec(pair('Releases', `<div class="tb"><table><thead><tr><th scope="col">Model</th><th scope="col">Does</th><th scope="col">Parameters</th><th scope="col">File</th></tr></thead><tbody>${RELEASES.map(([n, k, p, f]) => `<tr><th scope="row">${n}</th><td>${k}</td><td>${p}</td><td>${f}</td></tr>`).join('')}</tbody></table></div>`), { id: 'releases' }),
+  sec(headed('Releases') + balls(RELEASES), { id: 'releases' }),
   sec(cols([
     ['On your device', 'In the web demos, your voice, text and pictures stay on your device.'],
     ['Runs widely', 'Browsers, phones, desktops, small devices and your own server.'],
     ['Open code', 'The code is MIT. Voice, speech and OCR weights have their own licenses.'],
   ])),
-  sec(pair('Research', goRows(RESEARCH.map(([t, m, href]) => [t, m, AI + href, 'Read']))), { id: 'research' }),
+  sec(headed('Research') + cards(RESEARCH.map(([t, m, href, art, tone]) => ({ href: AI + href, name: t, kind: m, art, tone }))), { id: 'research' }),
   closing('Help test the models', button(AI + 'community/', 'Community') + button('contact.html', 'Work with us', true)),
 ]);
 
@@ -51,8 +55,8 @@ export const labPage = () => page('lab.html', 'AI Lab | Consica Labs', 'Small Ne
 export const moved = [['team.html', 'about.html#team', 'Team'], ['careers.html', 'contact.html', 'Contact']];
 
 export const contactPage = () => page('contact.html', 'Contact | Consica Labs', 'Contact Consica Labs by email, WhatsApp or the form.', [
-  `<section class="intro wrap"><div class="intro-words"><h1>Contact</h1><div style="margin-top:1.75rem">${contact()}</div></div>${intro({ title: '', art: 'postbox' }).match(/<figure[\s\S]*<\/figure>/)[0]}</section>`,
-  sec(pair('Send a message', form())),
+  intro({ title: 'Contact', art: 'postbox' }),
+  sec(`<div class="ct">${contact()}${form()}</div>`),
 ]);
 
 export function privacyPage() {

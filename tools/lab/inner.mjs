@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { PRODUCTS, ACADEMY, PACKS, MODULE_ART, TOOLS } from './data.mjs';
-import { mail, button, link, intro, sec, headed, cards, cols, numbered, models, pair, closing } from './parts.mjs';
+import { mail, button, link, intro, sec, headed, cards, cols, numbered, models, tags, closing } from './parts.mjs';
 
 const productCard = (p) => ({ href: p.file, name: p.name, sum: p.blurb, art: p.plate, tone: p.tone });
 
@@ -9,7 +9,7 @@ export function productPage(p) {
   const body = [
     intro({ trail: [['Products', 'index.html'], [p.name]], title: p.name, text: p.blurb, art: p.plate, acts: p.site ? button(p.site, 'Open ' + p.name) + button(p.app, 'Get the app', true) : button(mail('Demo request: ' + p.name), 'Request a demo') + button('index.html', 'All products', true) }),
     p.features.length ? sec(cols(p.features)) : '',
-    p.levels ? sec(pair('For every level', `<ul class="tags">${p.levels.map((l) => `<li>${l}</li>`).join('')}</ul>`)) : '',
+    p.levels ? sec(headed('For every level') + tags(p.levels)) : '',
     p.slug === 'ai-systems' ? sec(headed('Our models', link('../lab.html', 'AI Lab')) + models()) : '',
     sec(headed('Related products') + cards(others.map(productCard), { half: true })),
   ].join('\n');

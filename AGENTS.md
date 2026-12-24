@@ -141,6 +141,7 @@
 - Before pushing: `node tools/lab/check-links.mjs` must only report the known gaps (`photo.jpg` sample text, `diag-test.html`, module8 `diagram-10-lan-wan/script.js`).
 - Content: only what exists. No invented testimonials, open roles, research projects, percentages or slogans. `team.html` and `careers.html` only lead on to the pages that replaced them.
 - Products: `own: true` in `data.mjs` marks our own (NEBians, Consica Academy, with the AI models beside them); the rest show under Systems we build. NEBians facts come from its public site.
+- Layout: no hairline rows, no heading beside an empty column, no plain tables. A heading sits above what it holds. Use `cards` when there is a drawing, `set`/`cols`/`numbered` (joined tiles: 4px gaps, 8px inside corners, 26px outside), `tags` for short words, `balls` for release sizes, `closing` for the last panel.
 - AI Lab: models, releases and articles are lists in `data.mjs` (`MODELS`, `RELEASES`, `RESEARCH`). When ai.consicalabs.com ships a model, add it there and rebuild.
 - Home hero: words on the left, seven islands joined by bridges on the right, product names underneath. It stays one screen tall.
 - The top bar shows the mark alone, never the full name. Check pages at 1024 to 1200 pixels too: buttons stay side by side and no label wraps.

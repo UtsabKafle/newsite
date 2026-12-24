@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { MODULE_ART } from './data.mjs';
 import { BUILDER } from './builder-data.mjs';
 import { icon, plate } from './layout.mjs';
-import { mail, button, crumbs, intro, sec, headed, rows, numbered, pair, pad } from './parts.mjs';
+import { mail, button, crumbs, intro, sec, headed, cols, numbered, set, tags, pad } from './parts.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const COURSE = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/lab/course.json'), 'utf8'));
@@ -27,6 +27,8 @@ const pager = (prev, next, attrs = '') => `<nav class="pager" aria-label="Previo
   <a href="${prev[0]}">${icon('back', 'arr back')}<span><small>${prev[2]}</small>${esc(prev[1])}</span></a>
   <a href="${next[0]}"${attrs}><span><small>${next[2]}</small>${esc(next[1])}</span>${icon('arrow', 'arr')}</a></nav>`;
 
+const ticks = (list) => set(list.map((o) => icon('check') + `<span>${esc(o)}</span>`), { tag: 'ul', item: 'li', cls: 'ticks' });
+
 /* ---------------- module overview ---------------- */
 export function modulePage(m) {
   const root = '../../../../', i = m.n - 1, art = MODULE_ART['explorer-pack'][i];
@@ -42,7 +44,7 @@ export function modulePage(m) {
     intro({ trail: [['Academy', `${root}products/academy.html`], ['Explorer Pack', `${root}products/courses/explorer-pack.html`], [`Module ${m.n}`]], title: esc(m.title), text: esc(m.subtitle), art: art[0],
       meta: count(m.chapters.length, 'chapter') + count(diagrams, 'diagram') + count(terms, 'term') + count(questions, 'question') + `<span data-prog="m${m.n}" data-total="${m.chapters.length}"><b data-prog-n>0%</b> complete</span>`,
       acts: button(m.chapters[0].file, 'Start chapter 1', false, ` data-start="m${m.n}" data-first="${m.chapters[0].file}"`) + button('#chapters', 'All chapters', true) }),
-    sec(pair('What you will learn', `<div class="text">${m.paras.map((p) => `<p class="learn-p">${esc(p)}</p>`).join('')}<ul class="ticks">${m.outcomes.map((o) => `<li>${icon('check')}${esc(o)}</li>`).join('')}</ul></div>`)),
+    sec(headed('What you will learn') + `<div class="text learn">${m.paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` + ticks(m.outcomes)),
     sec(headed('Chapters') + `<ol class="ch-list">${list}</ol>`, { id: 'chapters' }),
     m.extras.length ? sec(headed('More diagrams') + `<ul class="dg-list">${m.extras.map((e) => `<li><a href="${e.dir}/index.html">${esc(clean(e.title))}${icon('arrow', 'arr')}</a></li>`).join('')}</ul>`) : '',
     sec(pager(prev ? [`../${prev.dir}/${prev.file}`, prev.title, 'Previous module'] : [`${root}products/courses/explorer-pack.html`, 'Explorer Pack', 'All modules'], next ? [`../${next.dir}/${next.file}`, next.title, 'Next module'] : [`${root}products/courses/builder-pack.html`, 'Builder Pack', 'Next pack'])),
@@ -58,10 +60,10 @@ export function builderPage(b, i) {
     intro({ trail: [['Academy', `${root}products/academy.html`], ['Builder Pack', '../builder-pack.html'], [`Module ${i + 1}`]], title: esc(b.title), text: esc(b.blurb), art: art[0],
       meta: count(b.units.length, 'unit') + count(b.outcomes.length, 'outcome') + count(b.projects.length, 'project') + count(b.tools.length, 'tool'),
       acts: button(mail('Syllabus request: ' + b.title), 'Request syllabus') + (b.link ? button(root + b.link[0], b.link[1], true) : button('#units', 'Units', true)) }),
-    sec(pair('What you will learn', `<ul class="ticks">${b.outcomes.map((o) => `<li>${icon('check')}${esc(o)}</li>`).join('')}</ul>`)),
+    sec(headed('What you will learn') + ticks(b.outcomes)),
     sec(headed('Units') + numbered(b.units.map(([t, d]) => [esc(t), esc(d)])), { id: 'units' }),
-    sec(pair('Projects', rows(b.projects.map(([t, d]) => [esc(t), esc(d)])))),
-    sec(pair('Tools', `<p class="tool-list">${b.tools.map(esc).join(', ')}</p>`)),
+    sec(headed('Projects') + cols(b.projects.map(([t, d]) => [esc(t), esc(d)]))),
+    sec(headed('Tools') + tags(b.tools.map(esc))),
     sec(pager(prev ? [`${prev.slug}.html`, prev.title, 'Previous module'] : ['../builder-pack.html', 'Builder Pack', 'All modules'], next ? [`${next.slug}.html`, next.title, 'Next module'] : ['../builder-pack.html', 'Builder Pack', 'All modules'])),
   ].join('\n');
   return { file: `products/courses/builder/${b.slug}.html`, root, title: `${b.title} | Builder Pack | Consica Academy`, desc: b.blurb, css: COURSE_CSS, body };

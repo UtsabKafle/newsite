@@ -32,7 +32,7 @@ ${extra}
 }
 
 // The pictures. `plate` names the scene; the page then loads the packs those scenes live in.
-const PACK = { company: ['toolkit', 'tea', 'telescope', 'chair', 'postbox', 'padlock', 'scales', 'boat', 'breadboard'], academy: ['backpack', 'toolbox', 'globe', 'computer', 'board', 'chip', 'phone', 'browser', 'arm', 'blocks', 'chain', 'snake'], glyph: ['lens'], sakhiya: ['songbird'], shrota: ['horn'], transliteration: ['typewriter'] };
+const PACK = { company: ['toolkit', 'tea', 'telescope', 'chair', 'postbox', 'padlock', 'scales', 'boat', 'breadboard'], academy: ['backpack', 'toolbox', 'globe', 'computer', 'board', 'chip', 'phone', 'browser', 'arm', 'blocks', 'chain', 'snake'], research: ['signpost', 'bells', 'headphones'], glyph: ['lens'], sakhiya: ['songbird'], shrota: ['horn'], transliteration: ['typewriter'] };
 export const plate = (name, { cls = '', rest = false, still = false } = {}) => `<figure class="plate${cls ? ' ' + cls : ''}" aria-hidden="true"><canvas data-plate="${name}"${rest ? ' data-rest' : ''}${still ? ' data-still' : ''}></canvas></figure>`;
 function plateScripts(root, body) {
   const names = [...body.matchAll(/data-plate="([^"]+)"/g)].map((m) => m[1]); if (!names.length) return '';
