@@ -171,3 +171,9 @@
 .reader .kb-answer { display:none; margin-top:.75rem; font-size:var(--t-small)!important; }
 .reader .kb-answer.revealed { display:block; }
 @media (max-width:480px) { .qbar { flex-wrap:wrap; border-radius:26px; } .qbar-meter { order:3; flex:1 0 calc(100% - 1.25rem); margin-bottom:8px; } }
+
+/* A line with an icon and linked words reads as one line of text, not as columns. */
+.reader :is(li,p).flex:has(> .vocab) { display:block; position:relative; }
+.reader :is(li,p).flex:has(> .vocab):has(> svg:first-child) { padding-left:1.625rem; }
+.reader :is(li,p).flex:has(> .vocab):has(> span:first-child:not(.vocab)) { padding-left:2.25rem; }
+.reader :is(li,p).flex:has(> .vocab) > :first-child:not(.vocab) { position:absolute; left:0; top:.15em; }

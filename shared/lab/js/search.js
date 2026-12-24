@@ -182,4 +182,12 @@ window.CONSICA_PAGES = [["Home","Consica Labs","index.html"],
 ["Technology Showcase","Mini Projects, chapter 13","products/courses/lessons/module10/chapter-13-technology-showcase.html"],
 ["Grand Capstone Project","Mini Projects, chapter 14","products/courses/lessons/module10/chapter-14-grand-capstone-project.html"],
 ["Team","Consica Labs","about.html#team"],
-["AI Lab site","ai.consicalabs.com","https://ai.consicalabs.com/"]];
+["AI Lab site","ai.consicalabs.com","https://ai.consicalabs.com/"],
+["Sakhiya TTS","Text to speech","https://ai.consicalabs.com/models/sakhiya"],
+["Shrota ASR","Speech to text","https://ai.consicalabs.com/models/shrota"],
+["Glyph OCR","Image to text","https://ai.consicalabs.com/models/glyph-ocr"],
+["Transliteration LM","Text to text","https://ai.consicalabs.com/models/transliteration"],
+["Who decides how you write Nepali?","Transliteration LM","https://ai.consicalabs.com/research/how-nepali-transliteration-works"],
+["What do we mean by a small voice model?","Sakhiya TTS","https://ai.consicalabs.com/research/sakhiya-model-sizes"],
+["What did the model actually hear?","Shrota ASR","https://ai.consicalabs.com/research/shrota-tiny-v9-benchmarks"],
+["Playground","Try the models","https://ai.consicalabs.com/playground/"]];

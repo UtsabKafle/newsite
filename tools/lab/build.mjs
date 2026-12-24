@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, PRODUCTS, TOOLS } from './data.mjs';
+import { SITE, PRODUCTS, TOOLS, AI, MODELS, RESEARCH } from './data.mjs';
 import { page } from './layout.mjs';
 import { homeBody } from './home.mjs';
 import { productsHubPage, servicesPage, aboutPage, labPage, moved, contactPage, privacyPage, toolsHubPage } from './company.mjs';
@@ -42,7 +42,8 @@ const found = [
   ...pages.filter((p) => p.file !== '404.html').map((p) => [p.file === 'index.html' ? 'Home' : p.title.split(' | ')[0], p.title.split(' | ').length > 2 ? p.title.split(' | ')[1] : kind(p.file), p.file]),
   ...TOOLS.map(([n, k, , href]) => [n, k, href]),
   ...COURSE.flatMap((m) => m.chapters.map((c) => [(c.short || c.title).replace(/\s+\u2014\s+/g, ', '), `${m.title}, chapter ${c.n}`, `products/courses/lessons/${m.dir}/${c.file}`])),
-  ['Team', 'Consica Labs', 'about.html#team'], ['AI Lab site', 'ai.consicalabs.com', 'https://ai.consicalabs.com/'],
+  ['Team', 'Consica Labs', 'about.html#team'], ['AI Lab site', 'ai.consicalabs.com', AI],
+  ...MODELS.map((m) => [m.name, m.kind, AI + m.href]), ...RESEARCH.map(([t, m, href]) => [t, m, AI + href]), ['Playground', 'Try the models', AI + 'playground/'],
 ];
 write('shared/lab/js/search.js', `// Written by tools/lab/build.mjs.\nwindow.CONSICA_PAGES = ${JSON.stringify(found).replace(/\],\[/g, '],\n[')};\n`);
 

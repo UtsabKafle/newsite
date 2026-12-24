@@ -31,7 +31,7 @@ export function nav({ root, file }) {
       <a class="nl" href="${u('contact.html')}"${cur('contact.html')}>Contact</a>
     </nav>
     <div class="bar-end">
-      <div class="find" role="search"><div class="find-box"><input type="search" autocomplete="off" aria-label="Search the site" placeholder="Search" tabindex="-1"><button class="ico" type="button" aria-label="Search" aria-expanded="false">${icon('search')}</button></div><div class="find-res" hidden></div></div>
+      <button class="ico find-open" type="button" aria-label="Search" aria-expanded="false" aria-controls="find">${icon('search')}</button>
       <button class="ico theme-toggle" type="button" aria-label="Switch theme"><span class="th th-sun">${icon('sun')}</span><span class="th th-moon">${icon('moon')}</span></button>
       <details class="menu"><summary class="ico" aria-label="Open menu">${icon('menu', 'm-open')}${icon('close', 'm-close')}</summary>
         <div class="menu-in"><nav aria-label="Menu">
@@ -46,6 +46,13 @@ export function nav({ root, file }) {
     </div>
   </div>
   <div class="drop" id="drop-products" hidden><div class="drop-grid">${ALL.map(link).join('')}</div><div class="drop-foot">${pack.map(link).join('')}</div></div>
+  <div class="find-veil" hidden></div>
+  <div class="find" id="find" role="search" hidden>
+    <div class="find-box">${icon('search')}<input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Search the site" aria-controls="find-res" placeholder="Search"><button class="ico find-shut" type="button" aria-label="Close search">${icon('close')}</button></div>
+    <div class="find-tabs" role="group" aria-label="Show">${['All', 'Products', 'AI', 'Academy', 'Tools', 'Company'].map((t, i) => `<button type="button" aria-pressed="${i === 0}" data-in="${t}">${t}</button>`).join('')}</div>
+    <div class="find-res" id="find-res"></div>
+    <p class="sr" role="status" aria-live="polite"></p>
+  </div>
 </header>`;
 }
 

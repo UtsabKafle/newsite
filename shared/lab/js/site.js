@@ -40,28 +40,51 @@
     if (open) { const r = b.getBoundingClientRect(), half = box.offsetWidth / 2; box.style.left = `${Math.min(innerWidth - half - 16, Math.max(half + 16, r.left + r.width / 2))}px`; }
   }));
 
-  // ---- Search: every page and chapter. The list is fetched the first time it is opened.
-  const input = $('input', find), results = $('.find-res', find), findButton = $('button', find);
-  let list = null;
-  const look = () => {
-    const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean); results.replaceChildren(); results.hidden = !words.length || !list; if (results.hidden) return;
-    const hits = list.map(([name, kind, href]) => { const n = name.toLowerCase(), all = `${n} ${kind.toLowerCase()}`; return words.every((w) => all.includes(w)) ? { name, kind, href, rank: n.startsWith(words[0]) ? 0 : n.includes(words[0]) ? 1 : 2 } : null; }).filter(Boolean).sort((a, b) => a.rank - b.rank).slice(0, 7);
-    for (const h of hits) { const a = document.createElement('a'), s = document.createElement('small'); a.href = /^https?:/.test(h.href) ? h.href : root + h.href; a.textContent = h.name; s.textContent = h.kind; a.append(s); results.append(a); }
-    if (!hits.length) { const p = document.createElement('p'); p.textContent = 'Nothing matches that.'; results.append(p); }
+  // ---- Search: every page, chapter, tool and model. The list is fetched the first time it is opened.
+  const input = $('input', find), results = $('.find-res', find), tabs = $$('.find-tabs button', find), veil = $('.find-veil'), findButton = $('.find-open'), said = $('[role=status]', find);
+  let list = null, tab = 'All', at = 0;
+  const TONE = { Products: 'blue', AI: 'pink', Academy: 'amber', Tools: 'green', Company: 'plain' };
+  const home = (h) => (/^https?:|^lab\./.test(h) ? 'AI' : /^products\/(courses|academy)/.test(h) ? 'Academy' : /^tools\//.test(h) ? 'Tools' : /^products\//.test(h) ? 'Products' : 'Company');
+  const light = (i) => { const a = $$('a', results); if (!a.length) return; at = (i + a.length) % a.length; a.forEach((x, n) => x.classList.toggle('on', n === at)); a[at].scrollIntoView?.({ block: 'nearest' }); };
+  // The letters that match are marked, as text, never as markup.
+  const marked = (name, words) => {
+    const box = document.createElement('span'), low = name.toLowerCase(), hit = new Uint8Array(name.length);
+    for (const w of words) for (let i = low.indexOf(w); i > -1; i = low.indexOf(w, i + w.length)) hit.fill(1, i, i + w.length);
+    for (let i = 0, j; i < name.length; i = j) { for (j = i + 1; j < name.length && hit[j] === hit[i];) j++; const t = name.slice(i, j); if (hit[i]) { const m = document.createElement('mark'); m.textContent = t; box.append(m); } else box.append(t); }
+    return box;
   };
-  function closeFind(back) { if (!find.hasAttribute('data-open')) return; find.removeAttribute('data-open'); results.hidden = true; input.tabIndex = -1; findButton.setAttribute('aria-expanded', 'false'); findButton.setAttribute('aria-label', 'Search'); if (back) findButton.focus(); }
-  findButton.addEventListener('click', () => {
-    if (find.hasAttribute('data-open')) { if (input.value) { input.value = ''; look(); input.focus(); } else closeFind(true); return; }
-    shut(); if (menu.open) menu.open = false;
-    find.setAttribute('data-open', ''); input.tabIndex = 0; findButton.setAttribute('aria-expanded', 'true'); findButton.setAttribute('aria-label', 'Close search'); input.focus(); look();
-    if (!list) { const s = document.createElement('script'); s.src = `${root}shared/lab/js/search.js`; s.onload = () => { list = window.CONSICA_PAGES || []; look(); }; document.head.append(s); }
-  });
-  input.addEventListener('input', look);
+  const look = () => {
+    results.replaceChildren(); if (!list) return; const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const from = list.filter((x) => (tab === 'All' ? words.length || x.in === 'Products' || x.href === 'products/academy.html' || x.href === 'lab.html' : x.in === tab));
+    const hits = from.map((x) => { const n = x.name.toLowerCase(), all = `${n} ${x.kind.toLowerCase()}`; return words.every((w) => all.includes(w)) ? { ...x, rank: !words.length ? 0 : n.startsWith(words[0]) ? 0 : n.includes(words[0]) ? 1 : 2 } : null; }).filter(Boolean).sort((a, b) => a.rank - b.rank).slice(0, words.length ? 24 : 10);
+    for (const h of hits) {
+      const a = document.createElement('a'), s = document.createElement('small'); a.href = /^https?:/.test(h.href) ? h.href : root + h.href; a.className = `tone-${TONE[h.in]}`; s.textContent = h.kind;
+      const t = marked(h.name, words); t.append(s); a.append(t); a.insertAdjacentHTML('beforeend', ARROW); a.addEventListener('pointermove', () => { const i = $$('a', results).indexOf(a); if (i !== at) light(i); }); a.addEventListener('focus', () => light($$('a', results).indexOf(a))); a.addEventListener('click', () => closeFind()); results.append(a);
+    }
+    if (hits.length) light(0); else { const p = document.createElement('p'); p.textContent = 'Nothing matches that.'; results.append(p); }
+    results.scrollTop = 0; said.textContent = words.length ? `${hits.length} found` : '';
+  };
+  const ARROW = '<svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const pick = (b) => { tab = b.dataset.in; tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); look(); };
+  function closeFind(back) { if (find.hidden) return; find.hidden = veil.hidden = true; findButton.setAttribute('aria-expanded', 'false'); if (back) findButton.focus(); }
+  const openFind = () => {
+    shut(); if (menu.open) menu.open = false; bar.removeAttribute('data-away');
+    find.hidden = veil.hidden = false; findButton.setAttribute('aria-expanded', 'true'); input.focus(); input.select(); look();
+    if (!list) { const s = document.createElement('script'); s.src = `${root}shared/lab/js/search.js`; s.onload = () => { list = (window.CONSICA_PAGES || []).map(([name, kind, href]) => ({ name, kind, href, in: home(href) })); look(); }; document.head.append(s); }
+  };
+  findButton.addEventListener('click', openFind); veil.addEventListener('click', () => closeFind());
+  $('.find-shut', find).addEventListener('click', () => closeFind(true));
+  tabs.forEach((b) => b.addEventListener('click', () => { pick(b); input.focus(); })); input.addEventListener('input', look);
   find.addEventListener('keydown', (e) => {
-    const links = $$('a', results), at = links.indexOf(document.activeElement);
-    if (e.key === 'Enter' && document.activeElement === input && links[0]) { e.preventDefault(); links[0].click(); }
-    if (!/^Arrow(Up|Down)$/.test(e.key) || !links.length) return; e.preventDefault();
-    const to = at + (e.key === 'ArrowDown' ? 1 : -1); (to < 0 ? input : links[Math.min(to, links.length - 1)]).focus();
+    if (e.key === 'Enter' && document.activeElement === input) { e.preventDefault(); $$('a', results)[at]?.click(); return; }
+    if (document.activeElement !== input && !results.contains(document.activeElement)) return;
+    const wide = getComputedStyle(results).gridTemplateColumns.split(' ').length > 1 ? 2 : 1, step = { ArrowDown: wide, ArrowUp: -wide }[e.key]; if (!step) return;
+    e.preventDefault(); const n = $$('a', results).length, to = at + step; light(to >= n ? (at === n - 1 ? 0 : n - 1) : to < 0 ? (at ? 0 : n - 1) : to); if (results.contains(document.activeElement)) $$('a', results)[at].focus();
+  });
+  document.addEventListener('focusin', (e) => { if (!find.hidden && !find.contains(e.target)) closeFind(); });
+  document.addEventListener('keydown', (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); openFind(); }
   });
 
   // ---- Phone menu: takes the screen, keeps the focus, gives both back.
@@ -71,10 +94,10 @@
   });
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
   matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) menu.open = false; });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.drop,[aria-controls^=drop-]')) shut(); if (!e.target.closest('.find')) closeFind(); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.drop,[aria-controls^=drop-]')) shut(); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return; const b = drops.find((x) => x.getAttribute('aria-expanded') === 'true'); shut(); b?.focus();
-    if (find.hasAttribute('data-open')) closeFind(true); else if (menu.open) { menu.open = false; $('summary', menu).focus(); }
+    if (!find.hidden) closeFind(true); else if (menu.open) { menu.open = false; $('summary', menu).focus(); }
   });
 
   // ---- Contact form: opens the visitor's own mail app with the message filled in.
