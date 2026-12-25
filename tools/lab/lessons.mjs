@@ -3,8 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { page, mark } from './layout.mjs';
-import { wordmark } from './icons.mjs';
+import { page } from './layout.mjs';
+import { lockup } from './icons.mjs';
 import { COURSE, READER_CSS, chapterPage } from './course.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -35,8 +35,8 @@ for (const m of COURSE) {
 const ownFonts = (s) => s.replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, '').replace(/@import url\(['"]?https:\/\/fonts\.googleapis[^)]*\);?\s*/g, '');
 const icons = (root) => `<link rel="icon" href="${root}assets/icons/favicon.svg" type="image/svg+xml">\n<link rel="icon" href="${root}assets/icons/favicon-32.png" type="image/png" sizes="32x32">\n<link rel="apple-touch-icon" href="${root}assets/icons/apple-touch-icon.png">\n<link rel="stylesheet" href="${root}shared/lab/css/fonts.css">`;
 const back = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-const logo = mark().replace('<svg', '<svg class="lab-m"') + wordmark.replace('<svg', '<svg class="lab-w"');
-for (const file of walk(LESSONS).filter((f) => f.endsWith('/index.html') && f.includes('/diagrams/'))) {
+const logo = lockup.replace('<svg', '<svg class="lab-w"');
+for (const file of walk(LESSONS).filter((f) => { const p = f.split(path.sep).join('/'); return p.endsWith('/index.html') && p.includes('/diagrams/'); })) {
   let s = fs.readFileSync(file, 'utf8');
   const root = rootOf(file);
   s = s.replace(/<!--lab:head-->[\s\S]*?<!--\/lab:head-->\n?/, '').replace(/<!--lab:bar-->[\s\S]*?<!--\/lab:bar-->\n?/, '');

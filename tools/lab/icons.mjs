@@ -16,3 +16,4 @@ export const icon = (n, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" vie
 const svg = (f) => fs.readFileSync(new URL(`./svg/${f}`, import.meta.url), 'utf8').trim();
 export const mark = () => `<svg viewBox="0 0 1779.5 1820" aria-hidden="true"><path fill="currentColor" d="${svg('mark.txt')}"/></svg>`;
 export const wordmark = svg('wordmark.svg').replace(/<svg[^>]*>/, '<svg viewBox="0 -38 666 138" aria-hidden="true">');
+export const lockup = svg('lockup.svg').replace(/<svg[^>]*>/, '<svg viewBox="0 0 1220 220" aria-hidden="true">');

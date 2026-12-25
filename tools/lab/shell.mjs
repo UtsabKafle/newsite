@@ -1,12 +1,12 @@
 // Site shell: header with its products menu, search and theme, the phone menu, and the footer. Used by every generated page.
 import fs from 'node:fs';
 import { SITE, NAV, PRODUCTS } from './data.mjs';
-import { icon, mark, wordmark } from './icons.mjs';
+import { icon, lockup } from './icons.mjs';
 
 const lettering = fs.readFileSync(new URL('./svg/footer-lettering.svg', import.meta.url), 'utf8').trim();
 const modes = (id) => `<div class="seg" role="radiogroup" aria-label="Theme"${id ? ` id="${id}"` : ''}><button type="button" role="radio" aria-checked="true" data-mode="light">Light</button><button type="button" role="radio" aria-checked="false" data-mode="dark">Dark</button></div>`;
-const logo = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${mark()}</a>`;
-const brand = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${mark()}<span class="brand-word">${wordmark}<span>labs</span></span></a>`;
+const logo = (href) => `<a class="brand" href="${href}" aria-label="Consica Labs home">${lockup}</a>`;
+const brand = logo;
 
 // Our own products first, the AI models among them, then the systems.
 const ALL = PRODUCTS.map((p) => [p.name, 'products/' + p.file]); ALL.splice(1, 0, ['Consica Labs AI', 'lab.html']);
