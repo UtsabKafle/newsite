@@ -80,8 +80,8 @@ window.ConsicaDOM = {
   logoHTML(className = 'h-8 w-auto') {
     const base = this.base();
     return `
-      <img src="${base}assets/images/logow.png" alt="Consica Labs" class="theme-show-dark ${className}">
-      <img src="${base}assets/images/logob.png" alt="Consica Labs" class="theme-show-light ${className}">
+      <img src="${base}assets/brand/tile-dark.svg" alt="Consica Labs" class="theme-show-dark ${className}">
+      <img src="${base}assets/brand/tile-light.svg" alt="Consica Labs" class="theme-show-light ${className}">
     `;
   },
 

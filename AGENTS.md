@@ -128,3 +128,31 @@
 - `C:\Users\badhi\AppData\Local\Temp\opencode\fix_module3.js` (15 KB) — Node.js script for module 3 diagram-14 conversion (handles unquoted JS object keys).
 - All 10 module lesson directories (`module1/` through `module10/`) — each with `chapters/` and `diagrams/` subdirectories.
 - `C:\Users\badhi\AppData\Local\Temp\opencode\gen_module2.js` (30 KB) — Node.js generator script for module 2 enhancement: extracts NODES/CONNS/CHALLENGES from old template, adds icons/colors/labels, generates premium self-contained files with particles/tooltips/bezier/sidebar/completion-cards.
+
+## Consica Labs web design system (read before touching any page)
+
+- The site shares one design system with ai.consicalabs.com: Poppins only, white or near-black ground, ink text, soft tinted cards, hairlines, black pill buttons with a gold edge, and dotted ink drawings made in code. Tokens and every component live in `shared/lab/css/site.css`. Type is in rem with a little screen width mixed in, so it follows the reader's own text size and zoom.
+- Generated pages (home, products hub, seven products, academy, packs, module pages, services, about (with the team), AI Lab, contact, privacy, tools hub, terms, 404): edit `tools/lab/data.mjs` (content), `parts.mjs` (shared components), `home.mjs`, `inner.mjs`, `company.mjs`, `course.mjs`, `shell.mjs` (header, menus, footer), then run `node tools/lab/build.mjs`. Never hand-edit those HTML files. The build also writes `sitemap.xml`, the manifest and `shared/lab/js/search.js`, the list behind the search icon.
+- Chapters, diagrams and tools are re-rendered in place by `node tools/lab/lessons.mjs` (idempotent). Run it after changing the header, the footer or the reader.
+- `shared/lab/js/site.js` holds all shared behaviour: theme (`consica-theme`, follows the device until someone chooses), header, menus, search, contact form, and the motion on cards, lines, quotes and the home page islands.
+- Drawings: `shared/lab/art/plates/`. `press.js` and `parts.js` are the engine shared with the AI site, `products.js` has the products and their islands, `company.js` the company pages, `academy.js` the packs and modules. A page shows one with `plate('name')` from `layout.mjs`, which also loads the right files. Workers do the slow half; without them the page draws by itself.
+- Fonts are served from `shared/lab/fonts`. Nothing on the generated pages or chapters loads from another company; keep it so, or update the Privacy page.
+- Icons and the share picture: `NODE_PATH=<dir with @napi-rs/canvas> node tools/lab/brand-assets.cjs`.
+- Before pushing: `node tools/lab/check-links.mjs` must only report the known gaps (`photo.jpg` sample text, `diag-test.html`, module8 `diagram-10-lan-wan/script.js`).
+- Content: only what exists. No invented testimonials, open roles, research projects, percentages or slogans. `team.html` and `careers.html` only lead on to the pages that replaced them.
+- Products: `own: true` in `data.mjs` marks our own (NEBians, Consica Academy, with the AI models beside them); the rest show under Systems we build. NEBians facts come from its public site.
+- Layout: no hairline rows, no heading beside an empty column, no plain tables. A heading sits above what it holds. Use `cards` when there is a drawing, `set`/`cols`/`numbered` (joined tiles: 4px gaps, 8px inside corners, 26px outside), `tags` for short words, `balls` for release sizes, `closing` for the last panel.
+- Search: one icon (also `/` and Ctrl K) opens a panel with tabs and tiles; its list is `shared/lab/js/search.js`, written by the build.
+- AI Lab: models, releases and articles are lists in `data.mjs` (`MODELS`, `RELEASES`, `RESEARCH`). When ai.consicalabs.com ships a model, add it there and rebuild.
+- Home hero: words on the left, seven islands joined by bridges on the right, product names underneath. It stays one screen tall.
+- The top bar shows the mark alone, never the full name. Check pages at 1024 to 1200 pixels too: buttons stay side by side and no label wraps.
+- Bans: no box shadows, no gradients, no emojis, no live badges, no taglines or helper text, no dashes as punctuation in copy.
+
+## Academy pages
+
+- Module overviews (10 Explorer modules) come from `tools/lab/course.json`, the 7 Builder Pack modules from `tools/lab/builder-data.mjs`. Edit those, never the HTML.
+- Chapters keep their original `<section>` bodies; `chapterPage` in `course.mjs` wraps them in the reader, and `keepStyle` filters their extra CSS. `shared/lab/css/course.css` gives the old class names the site's colours.
+- Tailwind is compiled, not loaded from a CDN: `shared/lab/css/utilities.css`. Rebuild with `npx @tailwindcss/cli -i tools/lab/tw.css -o shared/lab/css/utilities.css --minify` (install the CLI elsewhere if the repo's node_modules fails, and point `@source` at `products/courses/lessons`).
+- `shared/lab/js/course.js`: progress in localStorage (`consica-progress`), vocabulary cards, interactive quiz with score.
+- Diagrams get `shared/lab/css/diagram.css` and a bar back to their module; tools get `shared/lab/css/tool.css` and a Tools pill.
+- Preview: https://nikithamal.github.io/consica-labs-preview/ (repo NikitHamal/consica-labs-preview, Pages from main). UtsabKafle/newsite Pages is locked to master and the github-pages environment rejects the NikitHamal branch, so `pages.yml` is manual only. Refresh the preview by copying the tracked site files (no old/, node_modules/, Django files) into that repo and pushing.

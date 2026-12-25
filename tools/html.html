@@ -10,10 +10,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/hint/show-hint.min.css" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
   <style>
     /* ─── Palette ───────────────────────────────────────────────── */
     :root {
@@ -512,13 +508,21 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #3a3a38; border-radius: 3px; }
   </style>
+<!--lab:icons-->
+<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../shared/lab/css/fonts.css">
+<meta name="theme-color" content="#0b0c10">
+<link rel="stylesheet" href="../shared/lab/css/tool.css">
+<!--/lab:icons-->
 </head>
 <body>
 
 <!-- ════════════════════ HEADER ════════════════════ -->
 <header id="header">
   <div class="brand">
-    <img src="https://www.consicalabs.com/assets/images/logob.png" alt="Consica Labs" class="brand-logo" />
+    <img src="../assets/brand/tile-dark.svg" alt="Consica Labs" class="brand-logo" />
   </div>
 
   <div class="header-divider"></div>
@@ -765,6 +769,7 @@ const STARTER = `<!DOCTYPE html>
     <button onclick="alert('You clicked me!')">Click Me!</button>
   </div>
 
+<!--lab:home--><a class="tool-home" href="../tools/index.html" aria-label="All tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tools</a><!--/lab:home-->
 </body>
 </html>`;
 

@@ -5,11 +5,11 @@ import subprocess
 import json
 
 # Deployment configuration
-SSH_HOST = "192.250.235.158"
-SSH_PORT = 22
-SSH_USER = "consicac"
-SSH_KEY = r"C:\Users\Acer\.ssh\id_rsa_nebians"
-REMOTE_DIR = "/home/consicac/consicalabs"
+SSH_HOST = os.environ.get("DEPLOY_HOST", "202.63.243.186")
+SSH_PORT = int(os.environ.get("DEPLOY_PORT", "22"))
+SSH_USER = os.environ.get("DEPLOY_USER", "consicac")
+SSH_KEY = os.environ.get("DEPLOY_KEY", r"C:\Users\Acer\.ssh\id_rsa_nebians")
+REMOTE_DIR = os.environ.get("DEPLOY_REMOTE_DIR", "/home/consicac/consicalabs")
 ZIP_NAME = "consicalabs.zip"
 
 def create_zip():
