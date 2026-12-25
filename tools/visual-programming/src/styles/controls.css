@@ -1,0 +1,608 @@
+/* ── Buttons: one system for every screen, popup, and dialog ──────
+   All colors come from theme tokens, so dark and light modes follow
+   automatically. Every interactive element gets a visible keyboard focus
+   ring, a press state, and a disabled state. */
+
+.nx-btn,
+.nx-icon-btn,
+.nx-tab,
+.nx-chip,
+.nx-file-tab,
+.nx-segment,
+.nx-block-card {
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast),
+    box-shadow var(--dur-fast),
+    border-color var(--dur-fast),
+    background var(--dur-fast),
+    color var(--dur-fast);
+}
+
+.nx-btn:focus-visible,
+.nx-icon-btn:focus-visible,
+.nx-dock-btn:focus-visible,
+.nx-tab:focus-visible,
+.nx-chip:focus-visible,
+.nx-file-tab:focus-visible,
+.nx-segment:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+/* ── Text buttons ─────────────────────────────────────────────── */
+
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 38px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+  box-shadow: var(--elev-1);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.nx-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--bg-elevated-2);
+  border-color: var(--border-strong);
+  box-shadow: var(--elev-1-hover);
+}
+
+.nx-btn:active:not(:disabled) {
+  transform: translateY(0);
+  background: var(--surface-3);
+  box-shadow: var(--elev-2-pressed);
+  transition-duration: 90ms;
+}
+
+.nx-btn:disabled,
+.nx-icon-btn:disabled,
+.nx-tab:disabled,
+.nx-segment:disabled,
+.nx-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+  transform: none;
+}
+
+.nx-btn--primary {
+  background: linear-gradient(180deg, var(--n-0), var(--n-100));
+  color: var(--n-950);
+  border-color: var(--n-200);
+}
+
+.nx-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--n-0), var(--n-200));
+  border-color: var(--n-300);
+}
+
+[data-theme="light"] .nx-btn--primary {
+  background: linear-gradient(180deg, var(--n-850), var(--n-900));
+  color: var(--n-0);
+  border-color: var(--n-750);
+}
+
+[data-theme="light"] .nx-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--n-750), var(--n-850));
+}
+
+.nx-btn--accent {
+  background: var(--btn-sheen), var(--accent);
+  color: var(--accent-on);
+  border-color: var(--accent-border);
+}
+
+.nx-btn--accent:hover:not(:disabled) {
+  background: var(--btn-sheen-hover), var(--accent-strong);
+  border-color: var(--accent-border);
+}
+
+.nx-btn--success {
+  background: var(--btn-sheen), var(--success);
+  color: var(--n-1000);
+  border-color: var(--success-border);
+}
+
+.nx-btn--success:hover:not(:disabled) {
+  background: var(--btn-sheen-hover), var(--success-text);
+  border-color: var(--success-border);
+}
+
+[data-theme="light"] .nx-btn--success {
+  color: var(--n-0);
+}
+
+.nx-btn--danger {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.nx-btn--danger:hover:not(:disabled) {
+  background: var(--danger-border);
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.nx-btn--ghost {
+  background: transparent;
+  color: var(--text-2);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.nx-btn--ghost:hover:not(:disabled) {
+  transform: none;
+  background: var(--hover-fill);
+  border-color: transparent;
+  color: var(--text-1);
+  box-shadow: none;
+}
+
+.nx-btn--ghost:active:not(:disabled) {
+  background: var(--hover-fill-strong);
+  box-shadow: none;
+}
+
+.nx-btn--sm {
+  min-height: 32px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.nx-btn--block {
+  width: 100%;
+}
+
+/* ── Icon buttons: calm by default, no layout-shifting lift ────── */
+
+.nx-icon-btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-2);
+  box-shadow: none;
+}
+
+.nx-icon-btn:hover:not(:disabled) {
+  transform: none;
+  background: var(--hover-fill);
+  border-color: var(--border-subtle);
+  color: var(--text-1);
+  box-shadow: none;
+}
+
+.nx-icon-btn:active:not(:disabled) {
+  transform: none;
+  background: var(--hover-fill-strong);
+  border-color: var(--border-strong);
+  box-shadow: none;
+  transition-duration: 90ms;
+}
+
+.nx-icon-btn--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+}
+
+.nx-icon-btn--flat {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.nx-icon-btn--flat:hover:not(:disabled) {
+  transform: none;
+  background: var(--hover-fill);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.nx-icon-btn--ai {
+  background: var(--ai-soft);
+  border-color: var(--ai-border);
+  color: var(--ai-text);
+}
+
+.nx-icon-btn--ai:hover:not(:disabled) {
+  background: var(--ai-border);
+  border-color: var(--ai-border);
+  color: var(--ai-text);
+}
+
+.nx-control-icon {
+  width: 1.05em;
+  height: 1.05em;
+  stroke-width: 1.8;
+  flex: 0 0 auto;
+}
+
+.nx-brand-icon {
+  border-radius: 3px;
+}
+
+.nx-input,
+.nx-select,
+.nx-textarea,
+.nx-search {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  color: var(--text-1);
+  box-shadow: var(--inset-well);
+  transition: border-color var(--dur-fast), background var(--dur), box-shadow var(--dur-fast);
+}
+
+.nx-input,
+.nx-select,
+.nx-textarea {
+  padding: 0.72rem 0.8rem;
+  font-size: 0.86rem;
+}
+
+.nx-input:focus,
+.nx-select:focus,
+.nx-textarea:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+  box-shadow: var(--focus-ring);
+}
+
+.nx-textarea {
+  min-height: 90px;
+  resize: vertical;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.nx-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.nx-search:focus-within {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+  box-shadow: var(--focus-ring-strong);
+}
+
+.nx-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 0.84rem;
+}
+
+.nx-search input::placeholder,
+.nx-input::placeholder,
+.nx-textarea::placeholder {
+  color: var(--text-3);
+}
+
+.nx-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+
+.nx-checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+
+.nx-checkbox-row strong {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.nx-checkbox-row .nx-muted {
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.nx-checkbox-row:has(input:disabled) {
+  opacity: 0.55;
+}
+
+.nx-checkbox-row:has(input:disabled) strong {
+  font-weight: 550;
+}
+
+.nx-checkbox {
+  appearance: none;
+  width: 32px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  cursor: pointer;
+  position: relative;
+  flex: 0 0 auto;
+  transition: background var(--dur-fast), border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+
+.nx-checkbox:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.nx-checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.nx-checkbox::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: var(--text-2);
+  box-shadow: var(--elev-2);
+  transition: transform var(--dur-fast) var(--ease-spring), background var(--dur-fast);
+}
+
+.nx-checkbox:checked {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.nx-checkbox:checked::after {
+  transform: translateX(12px);
+  background: var(--accent);
+}
+
+.nx-settings-section {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.1rem 0.55rem 0;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nx-settings-section::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.nx-settings-section:first-child {
+  padding-top: 0;
+}
+
+[data-settings-form] {
+  gap: 0.5rem;
+}
+
+.nx-settings-spacer {
+  flex: 1 1 auto;
+}
+
+.nx-tabs,
+.nx-segments {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+/* Tabs read as tabs everywhere (bottom panels, dialogs): text with an
+   accent underline for the selected one — never a filled button. */
+
+.nx-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 38px;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nx-tab:hover:not(:disabled) {
+  background: transparent;
+  color: var(--text-1);
+}
+
+.nx-tab::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -1px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  transition: background var(--dur-fast);
+}
+
+.nx-tab:hover:not(:disabled)::after {
+  background: var(--border-strong);
+}
+
+.nx-tab.is-active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-1);
+}
+
+.nx-tab.is-active::after {
+  background: var(--accent);
+}
+
+.nx-tab:active:not(:disabled) {
+  transform: none;
+  color: var(--text-1);
+}
+
+/* Segments and chips stay pills: they choose among equals rather than
+   marking a selected document tab. */
+
+.nx-segment,
+.nx-file-tab,
+.nx-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 32px;
+  padding: 0.42rem 0.72rem;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nx-segment:hover:not(:disabled),
+.nx-file-tab:hover:not(:disabled),
+.nx-chip:hover:not(:disabled) {
+  background: var(--hover-fill);
+  color: var(--text-1);
+}
+
+.nx-segment:active:not(:disabled),
+.nx-file-tab:active:not(:disabled),
+.nx-chip:active:not(:disabled) {
+  transform: none;
+  background: var(--hover-fill-strong);
+}
+
+.nx-chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.nx-tab.is-active {
+  background: transparent;
+  border-color: transparent;
+}
+
+.nx-segment.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+  box-shadow: none;
+}
+
+.nx-file-tab {
+  position: relative;
+  border-radius: var(--radius-sm);
+}
+
+.nx-file-tab.is-active {
+  background: var(--surface-2);
+  color: var(--text-1);
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.nx-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 24px;
+  padding: 0.25rem 0.58rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nx-badge--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.nx-badge--success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.nx-badge--warning {
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+
+.nx-badge--danger {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.nx-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7em;
+  height: 1.7em;
+  padding: 0 0.36em;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface-inset);
+  color: var(--text-3);
+  box-shadow: var(--hi-top), var(--elev-1);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}

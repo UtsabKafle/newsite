@@ -1,0 +1,598 @@
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── App shell: full-bleed, no gaps ───────────────────────── */
+
+.nx-app {
+  --library-w-live: var(--library-w);
+  --inspector-w-live: 304px;
+  --bottom-h-live: var(--bottom-h);
+  display: grid;
+  grid-template-rows: var(--toolbar-h) minmax(0, 1fr) var(--status-h);
+  width: 100%;
+  height: 100%;
+  background: var(--bg-recessed);
+  color: var(--text-1);
+  animation: nx-shell-enter var(--shell-enter) var(--ease-out) both;
+}
+
+@keyframes nx-shell-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Docked Toolbar (compact, spans full width) ───────────── */
+
+.nx-dock {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  height: var(--toolbar-h);
+  padding: 0 0.5rem;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+
+.nx-dock__left,
+.nx-dock__center,
+.nx-dock__right {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.nx-dock__left {
+  flex: 0 0 var(--library-w-live);
+  width: var(--library-w-live);
+  box-sizing: border-box;
+  gap: 0.5rem;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--border);
+  margin-right: 0.5rem;
+}
+
+/* When the library is closed there is no panel edge to align to, so the
+   project block falls back to a fixed width instead of floating wide. */
+.nx-app.is-library-closed .nx-dock__left {
+  flex-basis: 236px;
+  width: 236px;
+}
+
+.nx-dock__center {
+  flex: 1 1 0;
+  align-items: stretch;
+  gap: 0.1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nx-dock__center::-webkit-scrollbar {
+  display: none;
+}
+
+.nx-dock__right {
+  flex: 0 0 auto;
+  gap: 0.15rem;
+  padding-left: 0.5rem;
+  margin-left: auto;
+}
+
+/* Brand button */
+
+.nx-dock-btn--brand {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-brand);
+  color: var(--n-0);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter var(--dur-fast), transform var(--dur-fast);
+}
+
+.nx-dock-btn--brand:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.nx-dock-btn--brand:active:not(:disabled) {
+  transform: translateY(0.5px);
+  filter: brightness(1.05);
+}
+
+/* Project info */
+
+.nx-dock-project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.nx-dock-project__name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.nx-dock-project__meta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.03em;
+}
+
+/* File tabs — tab-strip look, not buttons: no filled background, an accent
+   underline marks the selected tab. */
+
+.nx-dock-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.35rem;
+  min-height: 0;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color var(--dur-fast);
+}
+
+.nx-dock-tab:hover {
+  background: transparent;
+  color: var(--text-1);
+}
+
+.nx-dock-tab::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  transition: background var(--dur-fast);
+}
+
+.nx-dock-tab:hover::after {
+  background: var(--border-strong);
+}
+
+.nx-dock-tab.is-active {
+  background: transparent;
+  color: var(--text-1);
+  box-shadow: none;
+}
+
+.nx-dock-tab.is-active::after {
+  background: var(--accent);
+}
+
+.nx-dock-tab:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.nx-dock-tab--project {
+  font-weight: 650;
+}
+
+.nx-dock-tab-divider {
+  width: 1px;
+  height: 18px;
+  margin: 0 0.25rem;
+  background: var(--border);
+  flex: 0 0 auto;
+}
+
+/* Dock buttons: quiet squares that light up on hover, with a visible
+   keyboard focus ring like every other button. */
+
+.nx-dock-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+}
+
+.nx-dock-btn:hover:not(:disabled) {
+  background: var(--hover-fill);
+  border-color: var(--border-subtle);
+  color: var(--text-1);
+}
+
+.nx-dock-btn:active:not(:disabled) {
+  background: var(--hover-fill-strong);
+  border-color: var(--border-strong);
+  transform: translateY(0.5px);
+}
+
+.nx-dock-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nx-dock-btn--run {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  padding: 0 0.7rem;
+  gap: 0.35rem;
+  background: var(--btn-sheen-strong), var(--success);
+  border-color: var(--success-border);
+  color: var(--n-1000);
+  border-radius: var(--radius-full);
+  box-shadow: var(--elev-1);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nx-dock-btn--run:hover:not(:disabled) {
+  background: var(--btn-sheen-strong-hover), var(--success-text);
+  border-color: var(--success-border);
+  color: var(--n-1000);
+  box-shadow: var(--elev-1-hover);
+}
+
+.nx-dock-btn--run:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow: var(--elev-2-pressed);
+}
+
+[data-theme="light"] .nx-dock-btn--run {
+  color: var(--n-0);
+}
+
+[data-theme="light"] .nx-dock-btn--run:hover:not(:disabled) {
+  color: var(--n-0);
+}
+
+/* Button groups & separators */
+
+.nx-dock-group {
+  display: flex;
+  align-items: center;
+  gap: 0.05rem;
+}
+
+.nx-dock-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 0.35rem;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ── IDE: 3-column, zero gap ─────────────────────────────── */
+
+.nx-ide {
+  display: grid;
+  grid-template-columns: minmax(200px, var(--library-w-live)) minmax(0, 1fr) minmax(220px, var(--inspector-w-live));
+  min-height: 0;
+  min-width: 0;
+}
+
+.nx-ide.is-library-closed {
+  grid-template-columns: 0 minmax(0, 1fr) minmax(220px, var(--inspector-w-live));
+}
+
+
+.nx-ide.is-inspector-closed {
+  grid-template-columns: minmax(200px, var(--library-w-live)) minmax(0, 1fr) 0;
+}
+
+.nx-ide.is-library-closed.is-inspector-closed {
+  grid-template-columns: 0 minmax(0, 1fr) 0;
+}
+
+/* ── Panels: seamless, shared borders ─────────────────────── */
+
+.nx-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.nx-library-panel {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+}
+
+.nx-library-panel[hidden],
+.nx-ide.is-library-closed .nx-library-panel {
+  display: none;
+}
+
+.nx-inspector-panel {
+  grid-column: 3;
+  grid-row: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+}
+
+/* ── Center column: workspace + bottom ────────────────────── */
+
+.nx-center-col {
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: minmax(200px, 1fr) 5px minmax(100px, var(--bottom-h-live));
+  min-height: 0;
+  min-width: 0;
+}
+
+.nx-workspace-region {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg-recessed);
+  border-bottom: 1px solid var(--border);
+}
+
+.nx-bottom-panel {
+  display: grid;
+  min-height: 0;
+}
+
+.nx-center-col.is-bottom-closed {
+  grid-template-rows: minmax(0, 1fr) 0 0;
+}
+
+.nx-center-col.is-bottom-closed .nx-workspace-region {
+  border-bottom: 0;
+}
+
+/* ── Resize Handle ────────────────────────────────────────── */
+
+.nx-resize-handle {
+  position: relative;
+  z-index: 20;
+  background: transparent;
+  touch-action: none;
+}
+
+.nx-resize-handle--bottom {
+  cursor: row-resize;
+}
+
+.nx-resize-handle--bottom::after {
+  content: "";
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: var(--radius-full);
+  background: var(--border);
+  transition: background var(--dur-fast), height var(--dur-fast);
+}
+
+.nx-resize-handle--bottom:hover::after,
+.nx-resize-handle--bottom.is-resizing::after {
+  background: var(--accent);
+  height: 3px;
+}
+
+/* ── Splitters ────────────────────────────────────────────── */
+
+.nx-splitter {
+  position: relative;
+  z-index: 20;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+.nx-splitter::after {
+  content: "";
+  position: absolute;
+  border-radius: var(--radius-full);
+  background: transparent;
+  transition: background var(--dur-fast);
+}
+
+.nx-splitter:hover::after,
+.nx-splitter.is-resizing::after,
+.nx-splitter:focus-visible::after {
+  background: var(--accent-border);
+}
+
+.nx-splitter:focus-visible {
+  outline: 0;
+}
+
+.nx-splitter:focus-visible::before {
+  content: "";
+  position: absolute;
+  inset: 8% -3px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--focus-ring);
+}
+
+.nx-splitter--library {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  right: -6px;
+  width: 12px;
+  cursor: col-resize;
+}
+
+.nx-splitter--library::after {
+  inset: 18% 2px;
+}
+
+.nx-splitter--inspector {
+  position: absolute;
+  z-index: 30;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 7px;
+  cursor: col-resize;
+}
+
+.nx-splitter--inspector::after {
+  inset: 18% 2px;
+}
+
+/* ── Panel internals ──────────────────────────────────────── */
+
+.nx-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.nx-panel-head__title {
+  min-width: 0;
+}
+
+.nx-panel-title {
+  margin: 0;
+  color: var(--text-1);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nx-panel-subtitle {
+  margin: 0.12rem 0 0;
+  color: var(--text-3);
+  font-size: 0.66rem;
+}
+
+.nx-panel-body {
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ── Statusbar ────────────────────────────────────────────── */
+
+.nx-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  height: var(--status-h);
+  padding: 0 0.7rem;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.02em;
+}
+
+.nx-statusbar__group {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.nx-status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.nx-status-item--clickable {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nx-status-item--clickable:hover,
+.nx-status-item--clickable:focus-visible {
+  color: var(--text-1);
+}
+
+.nx-status-item--clickable:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-xs);
+}
+
+.nx-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.nx-dot--success { color: var(--success); }
+.nx-dot--warning { color: var(--warning); }
+.nx-dot--danger  { color: var(--danger); }
+
+.nx-mobile-only {
+  display: none;
+}
+
+.nx-dock-btn.is-active,
+.nx-dock-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.nx-inspector-panel[hidden],
+.nx-bottom-panel[hidden] {
+  display: none;
+}

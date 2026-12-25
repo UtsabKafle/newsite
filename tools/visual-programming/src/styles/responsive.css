@@ -1,0 +1,166 @@
+@media (max-width: 1180px) {
+  .nx-dock__center { display: none; }
+}
+
+@media (max-width: 900px) {
+  .nx-app { --toolbar-h: 48px; }
+  .nx-dock { padding: 0 0.35rem; }
+  .nx-dock__left { padding-right: 0.5rem; margin-right: 0.35rem; }
+  .nx-dock-project { max-width: 120px; }
+  .nx-dock__center { display: none; }
+
+  /* Tablet keeps the Canvas central while panels stack only when opened. */
+  .nx-ide {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .nx-library-panel {
+    grid-column: 1;
+    grid-row: 1;
+    max-height: 30vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nx-center-col { grid-column: 1; grid-row: 2; }
+  .nx-inspector-panel {
+    grid-column: 1;
+    grid-row: 3;
+    max-height: 240px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .nx-splitter--library,
+  .nx-splitter--inspector { display: none; }
+  .nx-statusbar__group:last-child .nx-status-item:not(:last-child) { display: none; }
+  .nx-template-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 680px) {
+  .nx-app { --status-h: 26px; }
+  .nx-dock { height: 42px; padding: 0 0.25rem; }
+  .nx-dock__left { flex: 0 0 auto; width: auto; border-right: 0; padding-right: 0.35rem; margin-right: 0.25rem; }
+  .nx-dock-project,
+  .nx-dock__center { display: none; }
+  .nx-dock-btn { width: 30px; height: 30px; }
+  .nx-dock-btn--run { width: 34px; padding: 0; }
+  .nx-dock-btn--run span { display: none; }
+  .nx-dock-sep { height: 14px; margin: 0 0.12rem; }
+  .nx-dock__right { gap: 0; padding-left: 0.15rem; }
+  .nx-dock__right > .nx-dock-group:not(.nx-dock-group--panels):nth-of-type(2),
+  .nx-dock__right > .nx-dock-sep:nth-of-type(2) { display: none; }
+
+  .nx-ide {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: 1fr !important;
+  }
+  .nx-center-col,
+  .nx-center-col.is-bottom-closed {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-rows: minmax(0, 1fr) !important;
+  }
+  .nx-workspace-region { border-bottom: 0; }
+  .nx-resize-handle,
+  .nx-splitter { display: none !important; }
+
+  /* Mobile uses one bottom-sheet surface at a time. Shell state controls `hidden`. */
+  .nx-library-panel,
+  .nx-inspector-panel,
+  .nx-bottom-panel {
+    position: fixed;
+    z-index: 110;
+    left: 0;
+    right: 0;
+    bottom: var(--status-h);
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+    height: min(64vh, 560px);
+    max-height: calc(100dvh - 70px);
+    border: 1px solid var(--border-strong);
+    border-right: 0;
+    border-left: 0;
+    border-bottom: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--bg-elevated);
+    box-shadow: var(--hi-top), var(--elev-3);
+  }
+  .nx-library-panel { display: flex; }
+  .nx-inspector-panel { display: flex; overflow: hidden; }
+  .nx-bottom-panel { display: grid; }
+  /* Bottom-sheet grabber affordance (visual only — close via X). */
+  .nx-library-panel::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: var(--border-strong);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .nx-library-panel .nx-panel-head {
+    padding-top: 0.85rem;
+  }
+  .nx-desktop-only { display: none !important; }
+  .nx-mobile-only { display: inline-flex !important; }
+  /* Prevent iOS focus zoom on the library search. */
+  .nx-library-search-row input[type="search"] {
+    font-size: 16px;
+  }
+  .nx-library-panel[hidden],
+  .nx-inspector-panel[hidden],
+  .nx-bottom-panel[hidden] { display: none !important; }
+
+  .nx-workspace-controls { top: 0.5rem; left: 0.5rem; right: 0.5rem; }
+  .nx-workspace-controls__group:first-child .nx-icon-btn:nth-child(n + 4) { display: none; }
+  .nx-minimap { display: none; }
+  .nx-root-stack { min-width: 226px; }
+  .nx-root-order { left: -24px; }
+  .nx-block { width: 252px; }
+  .nx-block-slot .nx-block { width: 226px; }
+  .nx-block-input { grid-template-columns: 72px minmax(0, 1fr); }
+  .nx-block__actions { opacity: 1; }
+  .nx-block__actions .nx-icon-btn:nth-child(2) { display: none; }
+  .nx-quick-add {
+    position: fixed;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: calc(var(--status-h) + 0.5rem);
+    top: auto;
+    width: auto;
+    max-height: 55vh;
+    transform: none;
+  }
+
+  .nx-template-grid { grid-template-columns: 1fr; }
+  .nx-project-manager-grid { grid-template-columns: 1fr; }
+  .nx-project-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nx-project-manager-label { grid-column: 1 / -1; }
+  .nx-project-card-action { width: 28px; justify-content: center; padding: 0; }
+  .nx-project-card-action > span { display: none; }
+  .nx-modal-layer { align-items: end; padding: 0; }
+  .nx-modal-card,
+  .nx-modal-card--sm,
+  .nx-modal-card--wide {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .nx-toast-region { right: 0.65rem; bottom: 0.65rem; width: calc(100% - 1.3rem); }
+  .nx-statusbar { padding: 0 0.55rem; }
+  .nx-statusbar__group { gap: 0.55rem; }
+}
+
+@media (hover: none) {
+  .nx-block-card:hover,
+  .nx-template-card:hover,
+  .nx-saved-project:hover,
+  .nx-block:hover,
+  .nx-btn:hover,
+  .nx-icon-btn:hover { transform: none; }
+  .nx-block__actions,
+  .nx-block-card__actions { opacity: 1; }
+}

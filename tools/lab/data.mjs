@@ -130,7 +130,7 @@ export const ACADEMY = {
   ],
   tools: [
     ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'Play'],
-    ['HTML Playground', 'Playground', 'Write HTML, CSS and JavaScript and see it come alive instantly.', 'tools/html.html', 'Start coding'],
+    ['Visual Programming', 'Playground', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'Start building'],
     ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'Start coding'],
     ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'Start building'],
   ],
@@ -216,7 +216,7 @@ export const NAV = {
 
 export const TOOLS = [
   ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'academy', 'amber'],
-  ['HTML Playground', 'Playground', 'Write HTML, CSS and JavaScript and see it come alive instantly.', 'tools/html.html', 'browser', 'blue'],
+  ['Visual Programming', 'Playground', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'browser', 'blue'],
   ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'snake', 'green'],
   ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'blocks', 'pink'],
   ['ESP32 Circuit Simulator', 'Simulator', 'Wire photorealistic components to an ESP32 and watch the circuit run.', 'tools/psim.html', 'breadboard', 'plain'],

@@ -32,7 +32,7 @@ export const BUILDER = [
       ['Launch', 'Deploy a personal site to the web.'],
     ],
     projects: [['Personal Portfolio', 'A responsive site published on GitHub Pages.'], ['Weather Dashboard', 'Live data from a public API.']],
-    tools: ['HTML Playground', 'GitHub'], link: ['tools/html.html', 'Open HTML Playground'],
+    tools: ['Visual Programming', 'GitHub'], link: ['tools/visual-programming/index.html', 'Open Visual Programming'],
   },
   {
     slug: 'robotics-with-nodemcu', title: 'Robotics with Nodemcu', tone: 'aqua', icon: 'chip',

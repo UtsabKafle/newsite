@@ -1,0 +1,183 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-1);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border: 3px solid transparent;
+  border-radius: var(--radius-full);
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.nx-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nx-mono {
+  font-family: var(--font-mono);
+}
+
+.nx-muted {
+  color: var(--text-2);
+}
+
+.nx-micro {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nx-divider {
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+html.nx-reduced-motion *,
+html.nx-reduced-motion *::before,
+html.nx-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .nx-btn:hover,
+  .nx-icon-btn:hover,
+  .nx-block-card:hover,
+  .nx-block:hover {
+    transform: none !important;
+  }
+}
+
+/* ── Global block tooltip (fixed position, escapes overflow chains) ── */
+
+.nx-block-tooltip {
+  position: fixed;
+  z-index: 9999;
+  width: max-content;
+  max-width: 260px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-2);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  box-shadow: var(--hi-top), var(--elev-2);
+  pointer-events: none;
+  animation: nx-tooltip-in 0.15s var(--ease-out) both;
+}
+
+.nx-block-tooltip[hidden] {
+  display: none;
+}
+
+@keyframes nx-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+
+.nx-startup-error {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem;
+  color: var(--text-1);
+}
+
+.nx-startup-error p {
+  color: var(--text-2);
+}
