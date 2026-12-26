@@ -1,0 +1,46 @@
+/* ============================================================
+   NEXORA · App Theme / Typography
+   App-level type roles. Families, scales and base elements
+   stay inherited from css/base/typography.css.
+   ============================================================ */
+
+/* Page-level heading inside the dashboard */
+.h-page {
+  font-size: var(--h-page-size);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+
+/* Secondary line under a page heading */
+.screen-desc {
+  font-size: 0.95rem;
+  line-height: var(--leading-relaxed);
+  color: var(--text-2);
+  max-width: 52ch;
+}
+
+/* Greeting date line above the page title on Home */
+.greet-line {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Compact card titles */
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+}
+
+/* Numeric emphasis (xp, counts) */
+.num-strong {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}

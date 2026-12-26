@@ -1,0 +1,272 @@
+/* ============================================================
+   NEXORA · IDE / Editor Chrome CSS
+   All visual styling for the code editor component:
+     · Editor layout (gutter + scroll area)
+     · Syntax token colors (dark + light)
+     · Active-line highlight overlay
+     · Bracket-match highlight
+     · Word-wrap mode (Alt+Z)
+     · Find / Replace bar
+     · Error gutter marks
+   ============================================================ */
+
+/* ── Editor shell ──────────────────────────────────────────── */
+
+.nx-editor {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--n-1000) 34%, transparent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+[data-theme="light"] .nx-editor {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Gutter ────────────────────────────────────────────────── */
+
+.nx-gutter {
+  padding: 12px 10px 12px 14px;
+  text-align: right;
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.018);
+  user-select: none;
+  overflow: hidden;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+  min-width: 42px;
+}
+
+[data-theme="light"] .nx-gutter {
+  background: rgba(0, 0, 0, 0.018);
+}
+
+.nx-gutter b {
+  display: block;
+  font-weight: 400;
+  opacity: 0.45;
+  transition: color var(--dur-fast), opacity var(--dur-fast);
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.nx-gutter b.active {
+  color: var(--text-2);
+  opacity: 0.9;
+}
+
+.nx-gutter b.err {
+  color: var(--danger);
+  opacity: 1;
+}
+
+/* ── Scroll surface ────────────────────────────────────────── */
+
+.nx-scroll {
+  position: relative;
+  overflow: auto;
+  min-width: 0;
+}
+
+/* ── Active-line overlay ───────────────────────────────────── */
+
+.nx-active-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.025);
+  z-index: var(--z-base);
+  transition: top 0.06s linear;
+}
+
+[data-theme="light"] .nx-active-line {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* ── Code & textarea ───────────────────────────────────────── */
+
+.nx-code,
+.nx-input {
+  margin: 0;
+  padding: 12px 16px;
+  font: inherit;
+  line-height: inherit;
+  tab-size: inherit;
+  white-space: pre;
+  word-wrap: normal;
+  overflow-wrap: normal;
+  border: 0;
+  min-height: 100%;
+  min-width: 100%;
+  width: max-content;
+}
+
+.nx-code {
+  pointer-events: none;
+  color: var(--text-2);
+  z-index: var(--z-raised);
+  position: relative;
+}
+
+.nx-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--text-1);
+  outline: none;
+  overflow: hidden;
+  z-index: var(--z-content);
+}
+
+.nx-input::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: transparent;
+}
+
+[data-theme="light"] .nx-input::selection {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* ── Bracket-match highlight ───────────────────────────────────
+   Applied by the editor's TreeWalker (not by the tokenizer), so the class
+   lives in the `nx-` namespace to stay clear of the `tk-` token namespace. */
+
+.nx-match {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 2px;
+}
+
+[data-theme="light"] .nx-match {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* ── Word wrap (Alt+Z) ─────────────────────────────────────────
+   `.nx-code` is normally `width: max-content` and `white-space: pre`, which
+   is what makes long lines scroll sideways; both have to be relaxed before
+   the textarea's `wrap="soft"` has any effect at all.
+   The gutter prints one number per *logical* line, and the active-line
+   overlay is positioned from a line index — neither can follow the extra
+   visual rows a wrapped line creates, so both are hidden in wrap mode
+   instead of drifting out of step with the code. */
+
+.nx-editor.is-wrap { grid-template-columns: 1fr; }
+
+.nx-editor.is-wrap .nx-gutter,
+.nx-editor.is-wrap .nx-active-line { display: none; }
+
+.nx-editor.is-wrap .nx-code,
+.nx-editor.is-wrap .nx-input {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+.nx-editor.is-wrap .nx-input {
+  inset: 0 auto auto 0;   /* grow downward with the content, not pinned */
+  min-height: 100%;
+}
+
+/* ── Syntax token colors — Dark ────────────────────────────── */
+
+.tk-key  { color: var(--code-key); }               /* keywords */
+.tk-str  { color: var(--code-str); }               /* strings */
+.tk-num  { color: var(--code-num); }               /* numbers */
+.tk-com  { color: var(--text-3); font-style: italic; } /* comments */
+.tk-fn   { color: var(--code-fn); }               /* functions */
+.tk-tag  { color: var(--code-tag); }               /* HTML tags */
+.tk-att  { color: var(--code-att); }               /* HTML attributes / dunders */
+.tk-sel  { color: var(--code-sel); }               /* CSS selectors */
+.tk-prop { color: var(--code-prop); }              /* CSS properties */
+.tk-pre  { color: var(--code-pre); }               /* preprocessor / decorators */
+
+/* ── Find / Replace bar ────────────────────────────────────── */
+
+.nx-find {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  z-index: var(--z-fixed);
+  display: none;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong, rgba(20, 20, 30, 0.92));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--depth-lg, 0 8px 32px rgba(0,0,0,.4)), 0 0 0 1px rgba(255,255,255,.08);
+  max-width: calc(100% - 28px);
+  flex-wrap: wrap;
+}
+
+[data-theme="light"] .nx-find {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.07);
+}
+
+.nx-find.is-open {
+  display: flex;
+}
+
+.nx-find input {
+  width: 140px;
+  padding: 0.36rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--radius-xs);
+  outline: none;
+  transition: border-color var(--dur-fast);
+}
+
+[data-theme="light"] .nx-find input {
+  background: var(--n-50);
+  border-color: var(--n-300);
+  color: var(--n-950);
+}
+
+.nx-find input:focus {
+  border-color: var(--accent-border);
+}
+
+.nx-find button {
+  padding: 0.36rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-2);
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast), background var(--dur-fast);
+  white-space: nowrap;
+}
+
+.nx-find button:hover {
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.nx-find-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  min-width: 40px;
+  text-align: center;
+}

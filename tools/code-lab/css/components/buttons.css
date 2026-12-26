@@ -1,0 +1,212 @@
+/* ============================================================
+   NEXORA · Components / Buttons — Apple Minimal + Tactile Depth
+   Elevation 2 rest → E2-hover (lift) → E2-pressed (settle).
+   Monochrome surfaces; accent only for AI/emphasis actions.
+   ============================================================ */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: var(--button-padding);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-snug);
+  line-height: var(--leading-none);
+  border-radius: var(--radius-button);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: var(--elev-2);
+  backdrop-filter: none;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    background var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.btn .icon { transition: transform var(--dur) var(--ease-spring); }
+.btn:hover .icon-arrow { transform: translateX(3px); }
+.btn:active .icon-arrow { transform: none; }
+
+/* Tactile states — hover lifts, press settles */
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--hi-top), var(--elev-2-hover);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow: var(--elev-2-pressed);
+  transition-duration: 90ms;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Primary — monochrome solid with a one-step tonal gradient:
+   the strongest control in the UI without any color. */
+.btn-primary {
+  background: linear-gradient(180deg, var(--n-850), var(--n-900));
+  color: var(--n-0);
+  border-color: var(--n-750);
+  box-shadow: var(--hi-top), var(--elev-2);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(180deg, var(--n-0), var(--n-100));
+  color: var(--n-950);
+  border-color: var(--n-200);
+  box-shadow: var(--elev-2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--n-800), var(--n-850));
+  border-color: var(--n-700);
+}
+
+[data-theme="dark"] .btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--n-0), var(--n-50));
+}
+
+/* Secondary — surface pill with a refined border */
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text-1);
+  border-color: var(--border-strong);
+  box-shadow: var(--hi-top), var(--elev-2);
+  backdrop-filter: none;
+}
+
+[data-theme="dark"] .btn-secondary { background: var(--surface); color: var(--n-100); }
+[data-theme="light"] .btn-secondary { background: var(--surface-2); color: var(--n-900); }
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--n-200);
+  border-color: var(--text-3);
+}
+
+[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--n-600);
+}
+
+/* Ghost — quiet text button: no surface, hover fill only */
+.btn-ghost {
+  color: var(--text-2);
+  padding-inline: 0.9rem;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text-1);
+  background: var(--hover-fill);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-ghost:active:not(:disabled) {
+  background: var(--hover-fill-strong);
+  transform: none;
+}
+
+/* Sizes */
+.btn-lg { padding: 1.05rem 2rem; font-size: 1.02rem; border-radius: var(--radius-button); }
+.btn-sm { padding: 0.55rem 1rem; font-size: 0.85rem; border-radius: var(--radius-button); }
+.btn-block { width: 100%; }
+
+/* Icon button — shared square control (consistent hit area) */
+.btn-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  min-width: 2.4rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-color: var(--border-subtle);
+  box-shadow: var(--hi-top), var(--elev-2);
+}
+
+[data-theme="dark"] .btn-icon { background: var(--surface); }
+
+.btn-icon .icon,
+.btn-icon svg { width: 1.1rem; height: 1.1rem; }
+
+.btn-icon:hover:not(:disabled) {
+  color: var(--text-1);
+  background: var(--hover-fill-strong);
+}
+
+.btn-icon.sm {
+  width: 2rem;
+  height: 2rem;
+  min-width: 2rem;
+  border-radius: var(--radius-xs);
+}
+
+.btn-icon.sm .icon,
+.btn-icon.sm svg { width: 1rem; height: 1rem; }
+
+/* Link with animated arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: var(--font-weight-medium);
+  font-size: 0.95rem;
+  color: var(--text-1);
+  transition: gap var(--dur) var(--ease-spring), opacity var(--dur) var(--ease-out);
+}
+
+.link-arrow:hover {   gap: 0.8rem; color: var(--text-1); opacity: var(--opacity-dim); }
+
+/* Accent — Level 2 (NEXORA Indigo/Violet). Use sparingly:
+   key CTAs for AI/intelligent actions, primary onboarding. */
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-on);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: var(--hi-top), var(--elev-2);
+  overflow: hidden;
+}
+
+.btn-accent::after,
+.btn-accent::before { content: none; display: none; }
+
+.btn-accent:hover:not(:disabled) {
+  background: var(--accent-strong);
+  box-shadow: var(--hi-top), var(--elev-2-hover), 0 8px 20px -12px var(--accent-glow);
+}
+
+/* Danger — Level 3 (error family). Destructive actions only. */
+.btn-danger {
+  background: var(--danger);
+  color: var(--n-0);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  box-shadow: var(--hi-top), var(--elev-2);
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.92;
+}

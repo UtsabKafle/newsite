@@ -1,0 +1,135 @@
+/* ============================================================
+   NEXORA · Robotic Lab / Physical component rendering
+   ------------------------------------------------------------
+   Visual-only finishing rules for the high-detail SVG hardware.
+   Circuit layout and all other workspace chrome stay in
+   robotic-lab.css.
+   ============================================================ */
+
+/* Crisp vector edges and legible technical labels at any zoom */
+.rl-visual,
+.rl-pins {
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+.rl-visual {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.16));
+}
+
+.rl-comp.selected .rl-visual {
+  filter:
+    drop-shadow(0 2px 1px rgba(0, 0, 0, 0.18))
+    drop-shadow(0 0 7px color-mix(in srgb, var(--sky-hi) 22%, transparent));
+}
+
+/* Physical marks should not intercept the transparent hit target */
+.pv-traces,
+.pv-mounts,
+.pv-fastener,
+.pv-smd,
+.pv-silkscreen,
+.pv-header-socket,
+.pv-bb-hole,
+.pv-bb-railhole,
+.pv-bb-rails,
+.pv-bb-letter,
+.pv-bb-num,
+.pv-bb-sym,
+.pv-sonar {
+  pointer-events: none;
+}
+
+/* A breadboard socket is wireable through its .rl-pin-hit circle, which is
+   the only part of the pin group that should take a pointer. Its group is
+   therefore transparent, and the hit circle carries the target. Sockets are
+   excluded from the pin's hover ring: 400 glowing rings on one board would
+   be noise, and the highlight belongs on the socket you are actually over. */
+.rl-socket {
+  pointer-events: none;
+}
+.rl-socket .rl-pin-hit {
+  pointer-events: all;
+}
+.rl-socket .rl-pin-hit:hover {
+  fill: color-mix(in srgb, var(--sky-hi) 16%, transparent);
+}
+
+/* Fine labels become especially crisp while zoomed in. */
+.pv-pin-label,
+.pv-bb-letter,
+.pv-bb-num,
+.pv-bb-sym,
+.pcb-mini,
+.pcb-chip,
+.cmp-mini,
+.cmp-val,
+.cmp-lbl,
+.bb-mini {
+  paint-order: stroke fill;
+  stroke: rgba(0, 0, 0, 0.12);
+  stroke-width: 0.18px;
+}
+
+/* Preserve real material colors in light mode rather than tinting SVGs. */
+[data-theme="light"] .rl-visual {
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--n-1000) 14%, transparent));
+}
+
+/* Pin rings are UI overlays; they remain visible over realistic hardware. */
+.rl-pingroup .rl-pin-hit {
+  transition: fill 0.14s ease;
+}
+
+.rl-pingroup:hover .rl-pin-hit {
+  fill: color-mix(in srgb, var(--sky-hi) 10%, transparent);
+}
+
+.rl-pingroup:hover .rl-pin {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--sky-hi) 85%, transparent));
+}
+
+.rl-pin.connected {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--emerald-hi) 70%, transparent));
+}
+
+/* Component name plates float below the physical package. */
+.rl-comp-label {
+  paint-order: stroke fill;
+  stroke: var(--bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  fill: var(--text-2);
+}
+
+/* Dense library thumbnails keep the silhouette readable. */
+.rl-part-thumb {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.07), transparent 70%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.rl-part-thumb svg,
+.rl-insp-thumb svg {
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+
+/* A selected component's educational detail card gets more room. */
+.rl-insp-thumb {
+  width: 66px;
+  height: 52px;
+  padding: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-motor-shaft animateTransform {
+    display: none;
+  }
+}
+
+/* Breadboard reference printing: printed ink on the ABS, never a wire. */
+.pv-bb-letter { font-family: var(--font-mono); font-size: 7px; fill: #8a8578; }
+.pv-bb-num { font-family: var(--font-mono); font-size: 6.5px; fill: #8a8578; }
+.pv-bb-sym { font-family: var(--font-mono); font-size: 9px; font-weight: 700; }

@@ -1,0 +1,72 @@
+/* ============================================================
+   NEXORA · Components / Hover glow — Apple Minimal (neutralized)
+   All colored outer glows removed. Subtle lift only.
+   ============================================================ */
+
+:root {
+  /* Legacy "global color" names, now ALIASES of the semantic role tokens
+     (full color values — consumable as color/border/fill, not just rgba()).
+     Do not use these in new code: use --accent*/--success*/--warning*/
+     --danger*/--info*/--achievement* from variables.css directly. */
+  --gc-violet: var(--accent);         /* nx family · AI / brand */
+  --gc-purple: var(--accent-strong);  /* nx family · AI emphasis */
+  --gc-cyan:   var(--info);           /* info (sky) */
+  --gc-green:  var(--success);        /* success (emerald) */
+  --gc-gold:   var(--achievement);    /* achievement (gold) */
+  --gc-coral:  var(--danger);         /* error family */
+}
+
+/* Top-edge bars removed */
+.card-edge::before, .pos-module::before, .id-card::before, .room-card::before,
+.move-card::before, .modal-card::before { content: none; display: none; }
+
+/* Cards — minimal lift only, no aura.
+   Same recipe as cards.css: tonal lift (bg-elevated-2) + border +
+   E1-hover shadow; translate stays ≤1px per the motion spec. */
+.card-hover, .card-edge, .aud-card, .opp-card, .room-mini, .ai-cap {
+  transition: transform var(--dur) var(--ease-out), background var(--dur) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.card-hover:hover, .card-edge:hover, .aud-card:hover, .opp-card:hover,
+.room-mini:hover, .ai-cap:hover {
+  transform: translateY(-1px);
+  background: var(--bg-elevated-2);
+  border-color: var(--border-strong);
+  box-shadow: var(--hi-top), var(--elev-1-hover);
+}
+
+/* Feature panels — keep their E3 elevation on hover (dropping a
+   shadow on hover reads as sinking); lift 1px only. */
+.pos-module, .id-card, .room-card, .move-card, .discovery-shell { transition: transform var(--dur) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.pos-module:hover, .id-card:hover, .room-card:hover, .move-card:hover, .discovery-shell:hover {
+  box-shadow: var(--hi-top), var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+/* FAQ rows — flat */
+.faq-item { transition: background var(--dur) var(--ease-out); }
+.faq-item:hover, .faq-item.is-open { background: var(--bg-elevated); box-shadow: none; }
+
+/* Small controls — no glows */
+.d-item, .disc-chip, .opp-filter, .pos-tab, .need-chip, .cap-list li,
+.to-top, .theme-toggle, .nav-burger, .footer-social a {
+  transition: transform var(--dur) var(--ease-out), background var(--dur) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.d-item:hover, .disc-chip:hover, .opp-filter:hover, .pos-tab:hover,
+.need-chip:hover, .cap-list li:hover, .to-top:hover, .theme-toggle:hover,
+.nav-burger:hover, .footer-social a:hover { box-shadow: none; }
+
+/* Buttons — no glow */
+.btn-primary:hover { box-shadow: none; }
+.btn-secondary:hover { box-shadow: none; }
+[data-theme="light"] .btn-secondary:hover { box-shadow: none; }
+
+/* Focused fields — accent ring (Level 2 interaction feedback) */
+.input:focus { box-shadow: var(--focus-ring); }
+[data-theme="dark"] .input:focus { box-shadow: var(--focus-ring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hover:hover, .card-edge:hover, .aud-card:hover, .opp-card:hover, .room-mini:hover, .ai-cap:hover { transform: none; }
+}

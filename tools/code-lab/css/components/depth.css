@@ -1,0 +1,108 @@
+/* ============================================================
+   NEXORA · Components / Depth — Apple Minimal + Tactile Scale
+   Subtle depth, not decoration:
+     E1 = static surfaces (cards, panels)
+     E2 = interactive controls (chips, tabs, icon buttons)
+     E3 = floating UI (drawers, popovers)
+   Dark mode separates via tone + border + top highlight,
+   so shadows stay small in both themes.
+   ============================================================ */
+
+:root {
+  --depth: none;
+  --depth-lg: none;
+  --shadow-glow: none;
+}
+
+[data-theme="light"] {
+  --depth: none;
+  --depth-lg: none;
+  --shadow-glow: none;
+}
+
+/* ---------- E1 — static content surfaces ------------------
+   Hairline border + micro shadow. Border carries most of the
+   separation in dark mode; shadow carries it in light mode. */
+.card, .frag-card, .claim-card, .compare-card, .faq-item, .nexora-bar,
+.orbit-stage, .ai-note, .upgrade-visual, .move-why, .next-teaser,
+.room-progress, .flow-node, .loop-node, .move-card {
+  border: 1px solid var(--border);
+  box-shadow: var(--hi-top), var(--elev-1);
+}
+
+.faq-item.is-open { box-shadow: var(--hi-top), var(--elev-1-hover); }
+
+/* ---------- E1 — large landing panels (borderless, tonal) -- */
+.pos-module, .id-card, .room-card, .discovery-shell {
+  border: none;
+  box-shadow: var(--hi-top), var(--elev-1);
+}
+
+/* ---------- E3 — floating panels --------------------------- */
+.mobile-menu-panel {
+  border-left: 1px solid var(--border);
+  box-shadow: var(--elev-3);
+}
+
+/* ---------- Quiet inline elements — stay flat -------------- */
+.badge, .eyebrow, .skill-tag, .id-col li, .id-stats .kpi, .loop-num,
+.vs-chip, .footer-tag {
+  box-shadow: none;
+}
+
+/* ---------- E2 — interactive controls ----------------------
+   Rest: fine border + lit edge + micro shadow.
+   Hover: stronger border + lift shadow (tiny translate where
+   the element is a button, handled per-component). */
+.disc-chip, .opp-filter, .pos-tab, .need-chip, .d-item,
+.theme-toggle, .nav-burger, .to-top, .loop-back, .footer-social a {
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--hi-top), var(--elev-2);
+}
+
+.disc-chip:hover, .opp-filter:hover, .pos-tab:hover, .need-chip:hover,
+.d-item:hover, .theme-toggle:hover, .nav-burger:hover,
+.footer-social a:hover, .to-top:hover,
+.loop-back:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--hi-top), var(--elev-2-hover);
+}
+
+/* Active/open states settle into the surface with a firm border */
+.pos-tab.is-active, .need-chip.open {
+  border-color: var(--border-strong);
+  box-shadow: var(--hi-top), var(--elev-2);
+}
+
+/* ---------- Inputs — refined border + inset well ----------- */
+.input {
+  border: 1px solid var(--border);
+  box-shadow: var(--inset-well);
+}
+
+.input:focus {
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+
+.discover-search {
+  border: 1px solid var(--border);
+  box-shadow: var(--hi-top), var(--elev-1);
+}
+
+.discover-search:focus-within {
+  border-color: var(--focus);
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Traveling pulse — no glow ----------------------- */
+@keyframes node-travel {
+  0%, 12% { box-shadow: none; color: var(--text-1); }
+  26%, 100% { box-shadow: none; color: var(--text-2); }
+}
+
+/* ---------- Hero exceptions — keep the hero calm ------------ */
+.hero .badge { border: none; box-shadow: none; }
+.hero .badge-accent { border-color: transparent; }
+.hero .icon-tile { border: none; box-shadow: var(--hi-top); }
+.hero .float-proof .icon-tile { border-color: transparent; }

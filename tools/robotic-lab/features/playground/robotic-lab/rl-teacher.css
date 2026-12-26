@@ -1,0 +1,323 @@
+/* Teacher UI and disposable SVG overlays are isolated from lab styles. */
+.rlteacher-panel {
+  position: absolute; top: 100px; right: 12px; width: 320px;
+  max-width: calc(100% - 24px); max-height: calc(100% - 150px);
+  display: flex; flex-direction: column; overflow-y: auto; z-index: 60;
+  color: var(--text-1); background: var(--bg-elevated);
+  border: 1px solid var(--border); border-radius: 14px;
+  box-shadow: var(--shadow-lg); font-size: .8rem;
+}
+.rlteacher-panel[hidden] { display: none; }
+.rlteacher-panel p { margin: .5rem 0; line-height: 1.55; color: var(--text-2); }
+.rlteacher-panel small { display: block; line-height: 1.5; color: var(--text-3); }
+.rlteacher-head { display: flex; align-items: center; gap: 10px; padding: 15px; border-bottom: 1px solid var(--border); }
+.rlteacher-head > div { min-width: 0; flex: 1; }
+.rlteacher-head h2 { font-size: 1.18rem; font-weight: 700; letter-spacing: -0.01em; margin: 2px 0 0; overflow-wrap: anywhere; }
+.rlteacher-head small { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; color: var(--accent-text); }
+.rlteacher-head > button {
+  border: 0; background: var(--surface-2); color: var(--text-2);
+  width: 32px; height: 32px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.rlteacher-head > button:hover { color: var(--text-1); }
+.rlteacher-mark { display: grid; place-items: center; color: var(--accent-text); font-size: 1.5rem; }
+.rlteacher-mark .icon { width: 26px; height: 26px; }
+.rlteacher-content { position: relative; padding: 15px; display: flex; flex-direction: column; gap: 0.75rem; }
+.rlteacher-button { border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text-1); font: inherit; padding: 9px 12px; cursor: pointer; }
+.rlteacher-button:hover:enabled { border-color: var(--accent, #6a63ff); }
+.rlteacher-button:focus-visible, .rlteacher-panel select:focus-visible { outline: 2px solid var(--accent, #6a63ff); outline-offset: 2px; }
+.rlteacher-button.primary { background: var(--accent, #6a63ff); color: var(--accent-on); border-color: transparent; }
+.rlteacher-button:disabled { opacity: .45; cursor: default; }
+.rlteacher-panel select { display: block; width: 100%; margin-top: 5px; padding: 7px; color: var(--text-1); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; font: inherit; }
+.rlteacher-panel select option { background: var(--bg-elevated); color: var(--text-1); }
+.rlteacher-label { margin-top: 12px; }
+.rlteacher-label select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 0.85em;
+  cursor: pointer;
+}
+/* Custom lesson dropdown: a real button + listbox rendered inside the
+   panel, so it works in fullscreen where native <select> popups break.
+   Options reuse the example cards. */
+.rlteacher-select {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 2rem 9px 12px;
+  color: var(--text-1);
+  background-color: var(--surface-2);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 0.85em;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rlteacher-select:hover:enabled { border-color: var(--accent, #6a63ff); }
+.rlteacher-select:disabled { opacity: 0.55; cursor: default; }
+.rlteacher-select > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rlteacher-select:focus-visible { outline: 2px solid var(--accent, #6a63ff); outline-offset: 2px; }
+/* The option list is a floating popup anchored under the button: it
+   overlays the content below instead of pushing the panel taller,
+   like a native select popup — but rendered in-page so fullscreen
+   cannot break it. */
+.rlteacher-dropdown { position: relative; }
+.rlteacher-options {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20;
+  display: grid; margin-top: 0; max-height: 280px; overflow-y: auto;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+}
+/* Compact text rows like the old select list: name left, level right,
+   dividers between rows, hover highlight. */
+.rlteacher-option {
+  display: flex; align-items: baseline; gap: 0.5rem; width: 100%;
+  padding: 8px 10px; background: none; border: 0; border-bottom: 1px solid var(--border);
+  color: var(--text-1); font: inherit; font-size: 0.8rem; text-align: left; cursor: pointer;
+}
+.rlteacher-option:last-child { border-bottom: 0; }
+.rlteacher-option:hover { background: var(--accent-soft); }
+.rlteacher-option > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rlteacher-option > small { flex: none; font-size: 0.72rem; color: var(--text-3); white-space: nowrap; }
+.rlteacher-option:focus-visible { outline: 2px solid var(--accent, #6a63ff); outline-offset: -2px; }
+.rlteacher-tip { font-size: .72rem; padding: 10px; color: var(--text-2); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 8px; }
+.rlteacher-badge { font-size: .62rem; letter-spacing: .12em; color: var(--accent-text); }
+.rlteacher-parts { padding-left: 20px; line-height: 1.8; margin: 2px 0; }
+.rlteacher-progress { height: 4px; background: var(--surface-3); flex: none; }
+.rlteacher-progress i { display: block; height: 100%; background: var(--accent, #6a63ff); transition: width .3s ease; }
+.rlteacher-current { padding: 15px; }
+.rlteacher-current > small { font-size: .62rem; letter-spacing: .04em; }
+.rlteacher-current h3 { font-size: .93rem; line-height: 1.4; margin: 7px 0; }
+.rlteacher-result { margin-top: 12px; padding: 9px 10px; border-radius: 8px; color: var(--success-text); background: var(--success-soft); border: 1px solid var(--success-border); font-size: .73rem; }
+.rlteacher-error { margin: 8px 15px; padding: 10px; border-radius: 8px; color: var(--danger-text) !important; background: var(--danger-soft); border: 1px solid var(--danger-border); }
+.rlteacher-current .rlteacher-error { margin: 10px 0; }
+.rlteacher-notes { padding-left: 18px; font-size: .72rem; line-height: 1.5; color: var(--warning-text); }
+.rlteacher-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 15px 15px; }
+.rlteacher-settings { padding: 12px 15px; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; font-size: .7rem; }
+.rlteacher-camera { grid-column: 1 / -1; display: flex; align-items: center; gap: 7px; }
+.rlteacher-camera input { accent-color: var(--accent, #6a63ff); }
+.rlteacher-timeline { padding: 12px 15px; border-top: 1px solid var(--border); font-size: .72rem; }
+.rlteacher-timeline summary { cursor: pointer; }
+.rlteacher-timeline ol { padding-left: 22px; margin-top: 10px; }
+.rlteacher-timeline li { padding: 4px 0; line-height: 1.4; color: var(--text-3); }
+.rlteacher-timeline .done { color: var(--success-text); }
+.rlteacher-timeline .current { color: var(--text-1); font-weight: 600; }
+.rlteacher-bottom { padding: 12px 15px; display: flex; gap: 8px; border-top: 1px solid var(--border); }
+.rlteacher-bottom button { flex: 1; font-size: .7rem; }
+
+/* ---------- Compact lesson chooser ---------- */
+.rlteacher-content.rlteacher-landing { gap: 10px; padding: 12px; font-size: .8rem; }
+.rlteacher-landing .rlteacher-intro { margin: 0 0 2px; font-size: .76rem; line-height: 1.5; }
+.rlteacher-cta {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px;
+  padding: 10px 12px; border: 1px solid var(--accent-border); border-radius: 10px;
+  background: var(--accent); color: var(--accent-on); font: inherit; text-align: left;
+  cursor: pointer; transition: filter .16s ease-out;
+}
+.rlteacher-cta:hover { filter: brightness(1.06); }
+.rlteacher-cta:focus-visible, .rlteacher-resume:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.rlteacher-cta-play {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px;
+  border: 1px solid currentColor; border-radius: 9px;
+}
+.rlteacher-cta-play .icon { width: 15px; height: 15px; }
+.rlteacher-cta-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.rlteacher-cta-text b { font-size: .83rem; font-weight: 600; line-height: 1.4; }
+.rlteacher-panel .rlteacher-cta-text small { margin: 0; font-size: .7rem; font-weight: 400; line-height: 1.4; color: inherit; opacity: .85; }
+.rlteacher-cta-go { flex: none; display: grid; place-items: center; }
+.rlteacher-cta-go .icon { width: 16px; height: 16px; }
+.rlteacher-landing .rlteacher-note {
+  display: flex; align-items: flex-start; gap: 7px; margin: 0;
+  font-size: .7rem; line-height: 1.5; color: var(--text-2);
+}
+.rlteacher-note > .icon { flex: none; width: 14px; height: 14px; margin-top: 2px; color: var(--text-3); }
+.rlteacher-section {
+  display: flex; align-items: center; gap: 6px; padding-top: 12px; margin-top: 2px;
+  border-top: 1px solid var(--border);
+}
+.rlteacher-section > .icon { width: 15px; height: 15px; color: var(--accent-text); }
+.rlteacher-section b { font-size: .8rem; font-weight: 600; line-height: 1.5; color: var(--text-1); }
+.rlteacher-filters { display: grid; gap: 10px; min-width: 0; }
+.rlteacher-landing .rlteacher-label { display: block; min-width: 0; margin: 0; font-size: .72rem; font-weight: 500; color: var(--text-2); }
+.rlteacher-panel .rlteacher-landing input[type="search"], .rlteacher-panel .rlteacher-landing select {
+  width: 100%; min-width: 0; max-width: 100%; min-height: 36px; margin: 5px 0 0;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background-color: var(--bg-elevated); color: var(--text-1); font: 400 .76rem/1.4 var(--font-body);
+}
+.rlteacher-panel .rlteacher-landing select { padding-right: 2rem; text-overflow: ellipsis; }
+.rlteacher-preview { display: flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; }
+.rlteacher-preview .icon { width: 16px; height: 16px; }
+.rlteacher-resume {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elevated); color: var(--text-1); font: inherit; text-align: left;
+  cursor: pointer; transition: background .16s ease-out, border-color .16s ease-out;
+}
+.rlteacher-resume:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+.rlteacher-resume-art {
+  flex: none; display: grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 8px; background: var(--accent-soft); color: var(--accent-text);
+}
+.rlteacher-resume-art .icon { width: 16px; height: 16px; }
+.rlteacher-resume-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.rlteacher-resume b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .77rem; font-weight: 600; line-height: 1.4; }
+.rlteacher-panel .rlteacher-resume small { font-size: .68rem; line-height: 1.4; color: var(--text-2); }
+.rlteacher-resume-progress { display: block; width: 100%; max-width: 160px; height: 3px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.rlteacher-resume-progress i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.rlteacher-resume-go { flex: none; display: grid; place-items: center; color: var(--text-3); }
+.rlteacher-resume-go .icon { width: 15px; height: 15px; }
+/* Saved lessons: scrollable list, one row per lesson with a ⋮ menu.
+   The row reuses the resume card; the menu is a floating popup that
+   never stretches the panel. */
+.rlteacher-saved-list { display: grid; gap: 8px; max-height: 248px; overflow-y: auto; padding-right: 2px; }
+.rlteacher-saved-row { position: relative; }
+.rlteacher-saved-row .rlteacher-resume { width: 100%; padding-right: 42px; }
+.rlteacher-dots {
+  position: absolute; top: 50%; right: 5px; transform: translateY(-50%);
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 8px; border: 1px solid transparent;
+  background: none; color: var(--text-3); cursor: pointer;
+}
+.rlteacher-dots:hover { background: var(--surface-2); color: var(--text-1); }
+.rlteacher-dots .icon { width: 16px; height: 16px; }
+.rlteacher-dots:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rlteacher-menu {
+  position: absolute; top: calc(100% + 4px); right: 0; z-index: 20;
+  display: grid; gap: 2px; min-width: 132px; padding: 4px;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: var(--shadow-lg);
+}
+.rlteacher-menu button {
+  display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 7px;
+  background: none; color: var(--text-1); font: inherit; font-size: .78rem;
+  text-align: left; cursor: pointer;
+}
+.rlteacher-menu button:hover { background: var(--surface-2); }
+.rlteacher-menu button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.rlteacher-rename { display: grid; gap: 8px; flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--accent-border); border-radius: 10px; background: var(--accent-soft); }
+.rlteacher-rename label { display: grid; gap: 5px; font-size: .72rem; font-weight: 600; color: var(--text-1); }
+.rlteacher-rename input {
+  width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface-2); color: var(--text-1); font: inherit; font-size: .8rem;
+}
+.rlteacher-rename-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* Pinned bottom card: sticky to the panel bottom in every Mentor view so
+   it never scrolls away, with a solid surface and lift so content slides
+   under it like a floating card. */
+.rlteacher-help {
+  position: sticky; bottom: 0; z-index: 5;
+  margin: 4px 0 0; padding: 10px 12px;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: 12px; box-shadow: var(--shadow-lg);
+  font-size: .74rem;
+}
+.rlteacher-help summary { cursor: pointer; color: var(--accent-text); font-weight: 600; }
+.rlteacher-help summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rlteacher-help p { margin: 8px 0 2px; font-size: .74rem; line-height: 1.55; }
+.rlteacher-help b { color: var(--text-1); font-weight: 500; }
+
+/* In-tab mode: the teacher lives inside the side-pane instead of floating.
+   The panel drops its floating card chrome and fills the pane; the pane
+   owns the scroll. All inner content keeps its existing styling. */
+.rl-side-tabs { flex-wrap: wrap; }
+.rl-teacher-host { display: flex; flex-direction: column; min-height: 0; padding: 0; overflow: hidden; }
+.rl-teacher-host[hidden] { display: none; }
+.rl-teacher-host .rlteacher-panel {
+  position: static; width: auto; max-width: none; max-height: none;
+  flex: 1; min-height: 0; overflow-y: auto;
+  border: 0; border-radius: 0; box-shadow: none;
+}
+
+/* ---------- In-tab compaction ----------
+   The side pane is narrow, so the teacher runs denser here. Scoped
+   to the host — the floating fallback for stale markup keeps its
+   roomier sizing. */
+.rl-teacher-host .rlteacher-head { padding: 12px; }
+.rl-teacher-host .rlteacher-head h2 { font-size: 1.02rem; }
+.rl-teacher-host .rlteacher-mark .icon { width: 22px; height: 22px; }
+.rl-teacher-host .rlteacher-head > button { width: 28px; height: 28px; font-size: 1rem; }
+.rl-teacher-host .rlteacher-content { padding: 12px; gap: 0.6rem; }
+.rl-teacher-host .rlteacher-button { padding: 7px 10px; font-size: 0.76rem; }
+.rl-teacher-host .rlteacher-current { padding: 12px; }
+.rl-teacher-host .rlteacher-current h3 { font-size: 0.87rem; }
+.rl-teacher-host .rlteacher-controls { padding: 0 12px 12px; }
+.rl-teacher-host .rlteacher-settings { padding: 10px 12px; }
+.rl-teacher-host .rlteacher-timeline { padding: 10px 12px; }
+.rl-teacher-host .rlteacher-bottom { padding: 10px 12px; }
+/* Light theme: role tokens already remap, but the floating card needs the
+   light elevation + a solid track so it never renders as a dark box. */
+[data-theme="light"] .rlteacher-panel {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  box-shadow: var(--shadow-lg);
+}
+[data-theme="light"] .rlteacher-head > button:hover { color: var(--text-1); }
+.rlteacher-ghost { fill: rgba(106,99,255,.08); stroke: #9b91ff; stroke-width: 2; stroke-dasharray: 8 5; }
+.rlteacher-pin { fill: rgba(255,201,77,.16); stroke: #ffc94d; stroke-width: 3; }
+.rlteacher-pin-label { font: 600 14px system-ui; fill: #ffc94d; paint-order: stroke; stroke: #141824; stroke-width: 4; stroke-linejoin: round; }
+.rlteacher-demo { filter: drop-shadow(0 0 7px rgba(155,145,255,.65)); }
+.rlteacher-wire { filter: drop-shadow(0 0 4px rgba(155,145,255,.7)); }
+@media (max-width: 700px) {
+  .rlteacher-panel { top: auto; bottom: 38px; left: 10px; right: 10px; width: auto; max-height: 48%; max-width: none; }
+  .rlteacher-head { padding: 10px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .rlteacher-progress i { transition: none; } }
+
+/* Learning flow: readable cards, one primary action, secondary tools folded. */
+.rlteacher-panel { font-size: .875rem; scroll-padding-bottom: 80px; }
+.rlteacher-panel h3 { margin: .4rem 0; font-size: 1rem; }
+.rlteacher-panel small { font-size: .76rem; }
+.rlteacher-panel input[type="search"] { width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text-1); font: inherit; }
+.rlteacher-panel input:focus-visible, .rlteacher-panel summary:focus-visible, .rlteacher-example:focus-visible, .rlteacher-mode:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.rlteacher-examples { display: grid; gap: 9px; }
+.rlteacher-example { display: grid; gap: 5px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text-1); text-align: left; font: inherit; cursor: pointer; }
+.rlteacher-example:hover { border-color: var(--accent); }
+.rlteacher-example > span { color: var(--text-2); font-size: .8rem; line-height: 1.5; }
+.rlteacher-example > .rlteacher-example-go { color: var(--accent-text); font-weight: 600; margin-top: 5px; }
+.rlteacher-modes { display: grid; gap: 7px; padding: 4px 0; }
+.rlteacher-mode { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; align-items: center; text-align: left; padding: 12px; min-height: 48px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text-1); font: inherit; cursor: pointer; }
+.rlteacher-mode.selected { border-color: var(--accent); background: var(--accent-soft); }
+.rlteacher-mode.selected b { color: var(--accent-text); }
+.rlteacher-mode:disabled { opacity: .6; cursor: default; }
+.rlteacher-observe { padding: 12px; margin: 12px 0; border-left: 3px solid var(--accent); border-radius: 0 9px 9px 0; background: var(--accent-soft); }
+.rlteacher-observe p { margin-bottom: 0; }
+.rlteacher-prediction { display: grid; gap: 8px; margin: 16px 0; padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.rlteacher-prediction legend { padding: 0 5px; color: var(--text-1); font-weight: 600; }
+.rlteacher-prediction p { margin-top: 0; }
+.rlteacher-prediction button { text-align: left; white-space: normal; }
+.rlteacher-feedback { padding: 12px; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--text-1) !important; border-radius: 9px; line-height: 1.6; }
+.rlteacher-controls { position: sticky; bottom: 0; z-index: 3; padding: 12px 15px; border-top: 1px solid var(--border); background: var(--bg-elevated); }
+.rlteacher-options { padding: 12px 15px; border-top: 1px solid var(--border); }
+.rlteacher-options summary, .rlteacher-code summary, .rlteacher-timeline summary { min-height: 32px; padding: 6px 0; cursor: pointer; color: var(--text-1); }
+.rlteacher-controls-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+.rlteacher-options .rlteacher-settings { padding: 8px 0; border-top: 0; grid-template-columns: 1fr; }
+.rlteacher-code { margin: 14px 0; }
+.rlteacher-code pre { overflow-x: auto; max-height: 300px; margin-top: 10px; padding: 12px; border-radius: 9px; background: var(--surface-2); color: var(--text-1); font-size: .78rem; line-height: 1.65; }
+.rl-teacher-host .rlteacher-button, .rlteacher-button { min-height: 44px; font-size: .85rem; }
+.rl-teacher-host .rlteacher-head > button { width: 44px; height: 44px; }
+.rl-teacher-host .rlteacher-current h3 { font-size: 1rem; }
+.rl-teacher-host .rlteacher-controls { padding: 12px; }
+.rl-teacher-host .rlteacher-current > small { font-size: .75rem; line-height: 1.5; }
+.rlteacher-panel [role="status"] { overflow-wrap: anywhere; }
+.rlteacher-head { position: sticky; top: 0; z-index: 4; background: var(--bg-elevated); }
+.rlteacher-preview-actions { position: sticky; bottom: 0; z-index: 3; display: grid; gap: 8px; padding: 12px; border-top: 1px solid var(--border); background: var(--bg-elevated); }
+
+/* Chooser adapts to the pane, with larger targets on touch screens. */
+.rl-teacher-host { container: mentor-panel / inline-size; }
+@container mentor-panel (min-width: 440px) {
+  .rlteacher-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (pointer: coarse) {
+  .rlteacher-panel .rlteacher-landing input[type="search"], .rlteacher-panel .rlteacher-landing select { min-height: 44px; }
+  .rlteacher-help summary { min-height: 44px; }
+}

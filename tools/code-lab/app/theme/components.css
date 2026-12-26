@@ -1,0 +1,224 @@
+/* ============================================================
+   NEXORA · App Theme / Shared components — Apple Minimal
+   Flat monochrome, no glass, no glows.
+   ============================================================ */
+
+/* ---------- Filter chips (flat) --------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: color var(--dur-fast) var(--ease-out), background var(--dur) var(--ease-out);
+}
+
+[data-theme="dark"] .chip { background: var(--surface); }
+
+.chip:hover {
+  color: var(--text-1);
+  transform: none;
+  box-shadow: none;
+  background: var(--n-200);
+}
+
+[data-theme="dark"] .chip:hover { background: var(--surface-2); }
+
+.chip.is-active {
+  color: var(--n-0);
+  background: var(--text-1);
+  box-shadow: none;
+}
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* ---------- Row item — inset list container -----------------
+   Rows live INSIDE cards: they read as recessed wells at rest
+   (surface-inset + hairline + inset shadow) and shift tone on
+   hover. Never the same background as the parent card — that is
+   what makes a layout feel flat. */
+.row-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--inset-well);
+  transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.row-item:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.row-item .icon-tile { width: 38px; height: 38px; border-radius: var(--radius-sm); }
+.row-item .row-body { flex: 1; min-width: 0; }
+
+.row-item b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.92rem; font-weight: var(--font-weight-semibold);
+  color: var(--text-1);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.row-item span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  margin-top: 0.15rem;
+}
+
+.row-item .row-end { flex: none; }
+.row-stack { display: grid; gap: 0.7rem; align-content: start; }
+
+/* ---------- Panel head ----------------------------------- */
+
+.panel-head {
+  display: flex;
+  align-items: center; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.05rem;
+}
+
+.panel-head h3 { font-size: 1.05rem; }
+.panel-head .sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-top: 0.25rem;
+}
+
+/* ---------- Skill row ------------------------------------- */
+
+.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.9rem; align-items: center; }
+.skill-row .name { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.88rem; color: var(--text-2); }
+.skill-row .name .icon { color: var(--text-2); width: 0.9em; height: 0.9em; flex: none; }
+.skill-row .pct { font-family: var(--font-mono); font-size: 0.8rem; font-weight: var(--font-weight-semibold); color: var(--text-1); }
+.skill-row .bar { grid-column: 1 / -1; }
+
+/* ---------- Score ring ------------------------------------ */
+
+.score-ring { position: relative; width: 92px; height: 92px; flex: none; }
+.score-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 7; }
+[data-theme="dark"] .ring-bg { stroke: var(--surface); }
+.ring-fg { fill: none; stroke: var(--text-1); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 1.4s var(--ease-out); }
+.score-ring .ring-text { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.score-ring .ring-text b { font-family: var(--font-display); font-size: 1.25rem; font-weight: var(--font-weight-bold); color: var(--text-1); line-height: 1; }
+.score-ring .ring-text i { font-family: var(--font-mono); font-style: normal; font-size: 0.52rem; letter-spacing: 0.14em; color: var(--text-3); text-transform: uppercase; margin-top: 3px; }
+
+/* ---------- Opportunity tile ------------------------------- */
+
+.opp-tile { display: grid; gap: 0.8rem; align-content: start; }
+.opp-tile .opp-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.opp-tile .opp-match {
+  font-family: var(--font-mono);
+  font-size: 0.72rem; font-weight: var(--font-weight-semibold);
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--text-2);
+}
+.opp-tile h4 { font-size: 1.05rem; line-height: 1.3; }
+.opp-tile .opp-org { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-3); }
+.opp-tile .opp-org .icon { width: 0.9em; height: 0.9em; }
+.opp-tile .opp-skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.opp-tile.is-filtered { display: none; }
+.opp-tile.deal-in { animation: refresh-item 0.5s var(--ease-out) both; }
+
+/* ---------- Skeleton loading (global) -----------------------
+   Single shimmer contract for every app screen: base well, light
+   sheen sweep, dark variant, keyframes, reduced-motion off.
+   Screens keep only sizing (border-radius / min-height) and their
+   own .feed-skeleton layout grids. */
+.skeleton { position: relative; overflow: hidden; background: var(--surface-2); }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  transform: translateX(-100%); animation: nx-shimmer 1.15s infinite;
+}
+[data-theme="dark"] .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+}
+@keyframes nx-shimmer { 100% { transform: translateX(100%); } }
+html.nx-reduced-motion .skeleton::after { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after { animation: none; }
+}
+
+/* ---------- Offline / fallback note ------------------------ */
+
+.screen-note { max-width: 34rem; margin: 4rem auto 0; text-align: center; padding: 2.5rem 2rem; }
+.screen-note h3 { margin-bottom: 0.6rem; }
+.screen-note code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--text-2);
+  background: var(--surface-2);
+  padding: 0.15em 0.45em;
+  border-radius: var(--radius-xs);
+}
+[data-theme="dark"] .screen-note code { background: var(--surface); }
+
+/* ---------- Centered dialog positioning (global) ------------
+   Every bottom-sheet popup (Build New Project, Opportunities and
+   Settings sheets, Community menu/report sheet) opens centered on
+   screen instead of bottom-docked. One rule owns the geometry for
+   all of them: to reposition a future sheet, add its class to the
+   selector lists below — never per-screen overrides. The `html`
+   prefix outranks the per-screen base, :not([hidden]) and
+   responsive rules at every breakpoint without !important.
+   Deliberately untouched: side drawers (edge-anchored detail
+   panels), toasts, and JS-anchored popovers. */
+html .build-sheet,
+html .opps-sheet,
+html .settings-sheet {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  width: min(560px, calc(100vw - 32px));
+  /* Resting (hidden) pose: smaller + sunk. Opening springs up to full
+     size; closing reverses automatically (visibility keeps the node
+     alive through the fade). */
+  transform: translate(-50%, -50%) translateY(14px) scale(.92);
+}
+html .build-sheet:not([hidden]),
+html .opps-sheet:not([hidden]),
+html .settings-sheet:not([hidden]) {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) translateY(0) scale(1);
+  transition: transform .38s cubic-bezier(.22, 1.15, .36, 1),
+    opacity .24s ease-out, visibility .38s;
+}
+html .community-sheet {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  width: min(420px, calc(100vw - 32px));
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  transform: translate(-50%, -50%);
+  animation: nx-dialog-in .34s cubic-bezier(.22, 1.15, .36, 1) both;
+}
+@keyframes nx-dialog-in {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(.92); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+html.nx-reduced-motion .community-sheet { animation: none; }

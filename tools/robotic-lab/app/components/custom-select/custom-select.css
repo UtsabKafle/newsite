@@ -1,0 +1,136 @@
+/* ============================================================
+   NEXORA · Custom select popup — system-wide themed dropdown
+   Progressive enhancement over native <select>: the control
+   itself stays native (so every screen keeps its own styling,
+   focus ring, form semantics and change events) and only the
+   OS popup list is replaced with a themed listbox that follows
+   the global design tokens in both dark and light.
+   Opt out per control with data-native-select on the <select>
+   (or on any ancestor).
+   ============================================================ */
+
+.nx-cs-menu {
+  position: fixed;
+  z-index: var(--z-popup);
+  min-width: 9rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.3rem;
+  background: var(--bg-elevated);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg), 0 18px 40px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.985);
+  transform-origin: top center;
+  transition: opacity 0.12s var(--ease-out), transform 0.12s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Opening upwards: grow from the bottom edge instead. */
+.nx-cs-menu.is-up {
+  transform: translateY(4px) scale(0.985);
+  transform-origin: bottom center;
+}
+
+.nx-cs-menu.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+/* Optgroup heading -------------------------------------------
+   A grouped select (the Robotic Lab library filter: View | Categories)
+   keeps its headings in the themed popup, so the grouping the markup
+   declares is visible where the choice is actually made. */
+
+.nx-cs-group {
+  padding: 0.45rem 0.65rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.nx-cs-group:first-child { padding-top: 0.25rem; }
+
+/* Options ---------------------------------------------------- */
+
+.nx-cs-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nx-cs-opt:hover {
+  background: var(--hover-fill);
+  color: var(--text-1);
+}
+
+/* Keyboard-active row (focus stays on the native select). */
+.nx-cs-opt.is-active {
+  background: var(--hover-fill-strong);
+  color: var(--text-1);
+}
+
+/* Currently selected value. */
+.nx-cs-opt.is-selected {
+  background: var(--accent-soft);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.nx-cs-opt.is-selected::after {
+  content: "✓";
+  margin-left: auto;
+  padding-left: 0.75rem;
+  color: var(--accent-text);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.nx-cs-opt.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nx-cs-opt.is-disabled:hover {
+  background: none;
+  color: var(--text-2);
+}
+
+/* Thin theme-aware scrollbar. */
+.nx-cs-menu::-webkit-scrollbar { width: 8px; }
+.nx-cs-menu::-webkit-scrollbar-track { background: transparent; }
+.nx-cs-menu::-webkit-scrollbar-thumb {
+  background: var(--hover-fill-strong);
+  border-radius: 999px;
+}
+.nx-cs-menu { scrollbar-width: thin; scrollbar-color: var(--hover-fill-strong) transparent; }
+
+/* Motion ----------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-cs-menu {
+    transition: none;
+    transform: none;
+  }
+}
+
+html.nx-reduced-motion .nx-cs-menu {
+  transition: none;
+  transform: none;
+}

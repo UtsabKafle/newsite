@@ -1,0 +1,60 @@
+/* ============================================================
+   NEXORA · Theme / Explore Mode
+   Applies ONLY when the app shell is booted in public Explore
+   Mode (app/index.html?explore=1 from /explore/<lab>). The shell
+   hosts the existing labs alone: the authenticated navigation
+   (sidebar rail, top dock, AI dock) is never mounted, and the
+   content area reflows to a full-width lab stage.
+   Authenticated boot never gets this class — zero effect.
+   ============================================================ */
+
+body.explore-mode #app-sidebar,
+body.explore-mode #app-topdock,
+body.explore-mode #ai-dock-root {
+  display: none !important;
+}
+
+body.explore-mode .app-content {
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+}
+
+body.explore-mode .app-content.is-loading::before {
+  top: 0;
+}
+
+body.explore-mode .ws {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Card-preview embeds (?explore=1&preview=1): the miniature has no room
+   for shell geometry, so the reset is absolute (!important beats any
+   later same-specificity rule). Scoped to .preview-mode so full-page
+   Explore and the authenticated app never see it. Applied at boot,
+   before the labs mount and measure. */
+body.explore-mode.preview-mode #app-sidebar,
+body.explore-mode.preview-mode #app-topdock,
+body.explore-mode.preview-mode #ai-dock-root {
+  display: none !important;
+}
+
+body.explore-mode.preview-mode .app-content {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+
+body.explore-mode .code-lab,
+body.explore-mode .robotic-lab {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

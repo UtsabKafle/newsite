@@ -1,0 +1,23 @@
+/* ============================================================
+   NEXORA · Desktop Shared (1024px+)
+   Full sidebar (250px), 3-column, hover, dock, max-width 1600.
+   Loaded only on desktop via device.js / media min-width:1024
+   ============================================================ */
+
+@media (min-width: 1024px) {
+  :root {
+    --content-gutter: 1.4rem;
+  }
+
+  /* Hover lifts only on desktop (no hover on touch) */
+  @media (hover: hover) {
+    .card-hover:hover { transform: translateY(-2px); }
+    .side-link:hover { transform: translateX(2px); }
+  }
+
+  /* Wider gutters for large screens */
+  .container { --container-pad: clamp(1.5rem, 2vw, 2.5rem); }
+
+  /* AI dock as true side panel */
+  .ai-dock { width: 380px !important; }
+}

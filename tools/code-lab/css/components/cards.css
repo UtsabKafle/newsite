@@ -1,0 +1,320 @@
+/* ============================================================
+   NEXORA · Components / Cards, Badges, Chips — Apple Minimal
+   No borders, no shadows, no glows. Pure white / black.
+   ============================================================ */
+
+/* ---------- Card ------------------------------------------ */
+
+.card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-lg);
+  box-shadow: var(--hi-top), var(--elev-1);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background var(--dur) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.card-glass {
+  background: var(--bg-elevated);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--border);
+  box-shadow: var(--hi-top), var(--elev-1);
+}
+
+.card-hover:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: var(--hi-top), var(--elev-1-hover);
+  /* Tonal lift: n-900 → n-800 in dark; identical white in light
+     (border + shadow carry the lift there). */
+  background: var(--bg-elevated-2);
+}
+
+.card-hover:active {
+  transform: translateY(0);
+  box-shadow: var(--elev-1);
+}
+
+/* Gradient top-edge accent removed */
+.card-edge::before { content: none; display: none; }
+.card-edge:hover::before { opacity: 0; }
+
+/* Icon tile — flat, perfectly centered */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  place-content: center;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: none;
+  color: var(--text-2);
+  flex: none;
+  box-shadow: var(--hi-top);
+  line-height: 0;
+  padding: 0;
+  aspect-ratio: 1;
+}
+
+[data-theme="light"] .icon-tile { background: var(--surface-2); }
+[data-theme="dark"] .icon-tile { background: var(--surface); }
+
+.icon-tile .icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  flex: none;
+}
+
+.icon-tile svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- Badges / chips / tags -------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-2);
+  background: var(--bg-elevated);
+  border: none;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+/* Semantic badge variants — soft tint + semantic text + hairline.
+   Color is always paired with the label text (never color-only). */
+.badge-accent {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  box-shadow: none;
+}
+
+.badge-success {
+  color: var(--success-text);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  box-shadow: none;
+}
+
+.badge-warn {
+  color: var(--warning-text);
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-border);
+  box-shadow: none;
+}
+
+.badge-error {
+  color: var(--danger-text);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  box-shadow: none;
+}
+
+.badge-info {
+  color: var(--info-text);
+  background: var(--info-soft);
+  border: 1px solid var(--info-border);
+  box-shadow: none;
+}
+
+.badge-achievement {
+  color: var(--achievement-text);
+  background: var(--achievement-soft);
+  border: 1px solid var(--achievement-border);
+  box-shadow: none;
+}
+
+.badge .dot { background: currentColor; }
+
+[data-theme="light"] .badge { background: var(--surface-2); }
+[data-theme="dark"] .badge { background: var(--surface); }
+
+.badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.badge .dot-pulse { animation: none; }
+
+/* Skill tag — minimal pill */
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-2);
+  background: var(--bg-elevated);
+  border: none;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  box-shadow: none;
+  transition: color var(--dur) var(--ease-out);
+}
+
+[data-theme="light"] .skill-tag { background: var(--surface-2); }
+[data-theme="dark"] .skill-tag { background: var(--surface); }
+
+/* ---------- Avatars ---------------------------------------- */
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--n-0);
+  background: var(--n-900);
+  border: 2px solid var(--bg-elevated);
+  flex: none;
+  letter-spacing: 0.02em;
+}
+
+.avatar-lg { width: 54px; height: 54px; font-size: 1rem; }
+.avatar-sm { width: 30px; height: 30px; font-size: 0.66rem; }
+
+.avatar-stack { display: flex; align-items: center; }
+.avatar-stack .avatar { margin-left: -0.6rem; }
+.avatar-stack .avatar:first-child { margin-left: 0; }
+
+/* When a real photo fills the badge, drop the near-black initials backing
+   and ring: the dark background peeks out at the anti-aliased circle edge
+   and reads as a thin black circle around the picture. */
+.avatar:has(> img:not([hidden])) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.avatar-more {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  margin-left: -0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 2px solid var(--bg-elevated);
+}
+
+/* Avatar color variants — monochrome minimal */
+.av-1, .av-2, .av-3, .av-4, .av-5, .av-6 { --av-a: var(--n-900); --av-b: var(--n-600); }
+
+/* ---------- Progress bars ---------------------------------- */
+
+.bar {
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+[data-theme="light"] .bar { background: var(--surface-2); }
+/* Dark track must stay visible on n-900 cards — surface-3 is the
+   documented "bar track" step (the old --surface value vanished). */
+[data-theme="dark"] .bar { background: var(--surface-3); }
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  box-shadow: none;
+  transition: width 1.2s var(--ease-out);
+}
+
+/* Skill ramp: accent leads (c1), neutrals follow (c2–c5) */
+.bar-fill.c1 { background: var(--c1); }
+.bar-fill.c2 { background: var(--c2); }
+.bar-fill.c3 { background: var(--c3); }
+.bar-fill.c4 { background: var(--c4); }
+.bar-fill.c5 { background: var(--c5); }
+
+/* Completed / mastered progress — success family (never a rainbow) */
+.bar-fill.complete,
+.bar-fill.is-complete {
+  background: var(--success);
+}
+
+/* Legacy subject classes — harmonized to the ramp */
+.bar-fill.web, .bar-fill.python, .bar-fill.design, .bar-fill.ai, .bar-fill.robotics {
+  background: var(--accent);
+}
+
+/* ---------- KPI / stat blocks ------------------------------- */
+
+.kpi { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  line-height: var(--leading-none);
+}
+
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* ---------- Status dot -------------------------------------- */
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: none;
+}
+
+/* ---------- Check list -------------------------------------- */
+
+.check-list { display: grid; gap: 0.8rem; list-style: none; padding: 0; }
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-2);
+  font-size: 0.98rem;
+  line-height: var(--leading-normal);
+}
+
+.check-list .icon { color: var(--text-1); margin-top: 0.2rem; }

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Code Lab — Consica Labs</title>
+  <meta name="description" content="Write and run Python and web code in a browser IDE with live preview and terminal." />
+  <script>window.NEXORA_API_BASE_URL = ""; try { var t = localStorage.getItem("consica-theme") || localStorage.getItem("nexora-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="stylesheet" href="./css/base/reset.css" />
+  <link rel="stylesheet" href="./css/base/variables.css" />
+  <link rel="stylesheet" href="./css/base/typography.css" />
+  <link rel="stylesheet" href="./css/base/global.css" />
+  <link rel="stylesheet" href="./css/components/buttons.css" />
+  <link rel="stylesheet" href="./css/components/cards.css" />
+  <link rel="stylesheet" href="./css/components/forms.css" />
+  <link rel="stylesheet" href="./css/components/form-controls.css" />
+  <link rel="stylesheet" href="./css/components/depth.css" />
+  <link rel="stylesheet" href="./css/components/glass.css" />
+  <link rel="stylesheet" href="./css/components/spacing-fixes.css" />
+  <link rel="stylesheet" href="./css/components/hover-glow.css" />
+  <link rel="stylesheet" href="./css/components/apple-minimal.css" />
+  <link rel="stylesheet" href="./mobile/shared/mobile.css" media="(max-width: 767px)" />
+  <link rel="stylesheet" href="./tablet/shared/tablet.css" media="(min-width: 768px) and (max-width: 1023px)" />
+  <link rel="stylesheet" href="./desktop/shared/desktop.css" media="(min-width: 1024px)" />
+  <link rel="stylesheet" href="./app/theme/variables.css" />
+  <link rel="stylesheet" href="./app/theme/typography.css" />
+  <link rel="stylesheet" href="./app/theme/components.css" />
+  <link rel="stylesheet" href="./app/theme/utilities.css" />
+  <link rel="stylesheet" href="./app/theme/global.css" />
+  <link rel="stylesheet" href="./app/theme/explore.css" />
+  <link rel="stylesheet" href="./app/components/workspace-toolbar/workspace.css" />
+  <link rel="stylesheet" href="./app/components/code-editor/code-editor.css" />
+  <link rel="stylesheet" href="./features/ide/ide-editor.css" />
+  <link rel="stylesheet" href="./app/components/terminal/terminal.css" />
+  <link rel="stylesheet" href="./app/components/custom-select/custom-select.css" />
+  <link rel="stylesheet" href="./app/components/component-viewer/component-viewer.css" />
+  <link rel="stylesheet" href="./features/playground/playground.css" />
+  <link rel="stylesheet" href="./features/playground/code-lab/code-lab.css" />
+  <link rel="stylesheet" href="./features/playground/robotic-lab/robotic-lab.css" />
+<!--lab:icons-->
+<link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../shared/lab/css/fonts.css">
+<meta name="theme-color" content="#0b0c10">
+<link rel="stylesheet" href="../../shared/lab/css/tool.css">
+<!--/lab:icons-->
+</head>
+<body class="lab-page explore-mode workspace-mode">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#5a45e8" />
+        <stop offset="1" stop-color="#8583f2" />
+      </linearGradient>
+    </defs>
+
+    <symbol id="i-logo" viewBox="0 0 115.6 79">
+      <polygon fill="currentColor" points="97.4 0.5 66.9 78.6 83.9 78.6 114.3 0.5"/>
+      <polygon fill="currentColor" points="1.5 78.6 11.8 78.6 37 21.5 26.6 21.5"/>
+      <polygon fill="currentColor" points="72.8 10.8 62.7 36.9 71.7 52.6 88.3 10.8"/>
+      <polygon fill="currentColor" points="46.2 13.7 17.7 78.6 33.8 78.6 46.9 48.2 62.3 76.1 62.6 76.1 70.1 56.9"/>
+    </symbol>
+
+    <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></g></symbol>
+    <symbol id="i-beaker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 14h9"/></g></symbol>
+    <symbol id="i-smartphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></g></symbol>
+    <symbol id="i-gamepad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15.5 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59c-.05.52-.2 1.03-.4 1.53-.3.77-.84 1.35-1.05 2.15-.35 1.36.03 2.9 1.13 3.86 1.13 1 2.8 1.06 4.02.26.55-.36 1-.85 1.44-1.34.51-.58 1.06-1.05 1.86-1.05h4.6c.8 0 1.35.47 1.86 1.05.44.49.89.98 1.44 1.34 1.22.8 2.89.74 4.02-.26 1.1-.96 1.48-2.5 1.13-3.86-.21-.8-.75-1.38-1.05-2.15-.2-.5-.35-1.01-.4-1.53A4 4 0 0 0 17.32 5z"/></g></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/><circle cx="12" cy="12" r="1.6"/></g></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3M13 15h5"/></g></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12z" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></g></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 10.5h18M3 15h18M3 19.5h18"/></g></symbol>
+    <symbol id="i-motion" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4l2-6 3 12 2-6h5"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></g></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></g></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></g></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></g></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></g></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g></symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></g></symbol>
+    <symbol id="i-star-filled" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-thumbs-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></g></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></g></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+    <symbol id="i-monitor-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m8 21 4-4 4 4"/><path d="m10 8-2 2 2 2"/><path d="m14 8 2 2-2 2"/></g></symbol>
+    <symbol id="i-help-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g></symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></g></symbol>
+    <symbol id="i-play-filled" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86a1 1 0 0 0-1.5.86Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></g></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 8Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></g></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></g></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 19.5a2 2 0 0 0 1.8 2.9h11a2 2 0 0 0 1.8-2.9l-5.1-9.1a2 2 0 0 1-.2-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></g></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></g></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H12"/></g></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></g></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></g></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/><path d="m14.4 13.8.9 1 2.2-2.4"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></g></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></g></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+    <symbol id="i-badge-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/></g></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M9 2v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g></symbol>
+    <symbol id="i-dollar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></g></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/></g></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></g></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 1 1 0 10h-2"/><path d="M8 12h8"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 14 9-14 9V3z"/></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></g></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></g></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></g></symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></g></symbol>
+    <symbol id="i-minimize" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6m10-10h-6V4m0 6 7-7M9 15l-7 7"/></g></symbol>
+    <symbol id="i-panel-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></g></symbol>
+    <!-- Community additions — same stroke family -->
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.51 4.04 3 5.5l7 7Z"/></g></symbol>
+    <symbol id="i-heart-filled" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.51 4.04 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></g></symbol>
+    <symbol id="i-bookmark-filled" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></g></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></g></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></g></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.7 3A6 6 0 0 1 18 8c0 7 3 9 3 9H13"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="m2 2 20 20"/></g></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></g></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 14-4-4 4-4"/><path d="M20 18v-2a4 4 0 0 0-4-4H5"/></g></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></g></symbol>
+    <!-- Account screen additions — same stroke family -->
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-bar-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-3M12 16V8M17 16v-6"/></g></symbol>
+    <symbol id="i-graduation-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></g></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g></symbol>
+    <!-- Plugins additions -->
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c0-1.57.875-2.85 2.561-2.85V3a1 1 0 0 0-1-1h-4.85c0 1.686-1.28 2.561-2.85 2.561-1.571 0-2.85-.875-2.85-2.561H5.59a1 1 0 0 0-1 1v4.85c1.686 0 2.561 1.28 2.561 2.85 0 1.571-.875 2.85-2.561 2.85v4.85a1 1 0 0 0 1 1h4.85c0-1.686 1.279-2.561 2.85-2.561 1.57 0 2.85.875 2.85 2.561h4.85a1 1 0 0 0 1-1v-4.85c-1.686 0-2.561-1.279-2.561-2.85z"/></g></symbol>
+    <symbol id="i-puzzle-filled" viewBox="0 0 24 24"><path fill="currentColor" d="M19.439 7.85c0-1.57.875-2.85 2.561-2.85V3a1 1 0 0 0-1-1h-4.85c0 1.686-1.28 2.561-2.85 2.561-1.571 0-2.85-.875-2.85-2.561H5.59a1 1 0 0 0-1 1v4.85c1.686 0 2.561 1.28 2.561 2.85 0 1.571-.875 2.85-2.561 2.85v4.85a1 1 0 0 0 1 1h4.85c0-1.686 1.279-2.561 2.85-2.561 1.57 0 2.85.875 2.85 2.561h4.85a1 1 0 0 0 1-1v-4.85c-1.686 0-2.561-1.279-2.561-2.85z"/></symbol>
+    <!-- Plugins screen additions — same stroke family as manage/index.html -->
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></g></symbol>
+    <symbol id="i-more-horizontal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 2.5 2.5L16 9"/></g></symbol>
+    <symbol id="i-circle-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 11 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 13 18Z"/><path d="M12 5v14"/></g></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></g></symbol>
+    <symbol id="i-rotate-cw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></g></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></g></symbol>
+  </svg>
+<main id="app-content" class="app-content">
+<!-- NEXORA · Screen / Playground → Code Lab -->
+<div class="ws code-lab" id="cl" data-view="editor">
+
+  <!-- ============================================================
+       Application chrome — the same window the Robotic Lab wears.
+
+       A compact title bar, the menu bar beneath it, then the
+       workspace. The toolbar used to be ~12 loose buttons with no
+       title above them, which read as a page of controls rather
+       than as a desktop application. The menus are a FRONT END over
+       the controls that already exist: every item dispatches a click
+       on the real element, which lives in `.rl-legacy-controls`
+       below. Nothing was reimplemented and the keyboard shortcuts
+       still work because they click those same elements.
+       ============================================================ -->
+  <div class="rl-appbar">
+    <div class="rl-titlebar">
+      <span class="icon-tile rl-titlebar-icon">
+        <svg viewBox="0 0 150 150" width="16" height="16" fill="currentColor" style="color:var(--text-1)" aria-hidden="true"><path d="m83.4 148.9c-5.8 0.4-9.3 0.1-9.4 0.1-39.8-1.1-71.2-33-71.2-73.5 0-39.7 33-74.6 74.2-74.3 2 0 3.9 0.1 5.9 0.3l0.5 0.1v31.8c-2.1-0.3-4.3-0.5-6.8-0.5-21.6 0-42.4 16.9-42.4 42.6 0 21.2 16.7 42.2 42.2 42.2h71v31.3h-64v-0.1z"/><path d="m90 1.6v59.9c0 19.6 15.2 43.1 43.7 43.1h13.6v-29.4h-13.2c-8.2 0-14-6-14-13.3v-60.3h-30.1z"/><path d="m83.4 54.5c-1.8-0.6-3.7-1.1-6.8-1.1-10.7 0-21.3 8.6-21.3 21.8 0 9.2 7.1 21 21.3 21 8.1 0 12.6-3.5 15.9-6.6-4.8-6.7-9.1-15.5-9.1-27.2v-7.9z"/></svg>
+      </span>
+      <h1 class="rl-titlebar-name">Code Lab</h1>
+      <span class="rl-titlebar-scope">Programming</span>
+
+      <span class="ws-spacer"></span>
+
+      <!-- Active file, centred — plain text, the way a window shows the
+           document it has open, not a control. -->
+      <span class="rl-titlebar-circuit" id="cl-titlebar-file" title="Active file">index.html</span>
+
+      <span class="ws-spacer"></span>
+
+      <span class="cl-autosave-wrap">
+        <button class="ws-chip cl-autosave" id="cl-autosave" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="cl-save-menu" title="Save options">
+          <span class="status-dot" id="cl-saved-dot" style="background:var(--success)"></span> <span id="cl-saved">Saved</span>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </button>
+        <span class="rl-menu-panel cl-save-menu" id="cl-save-menu" role="menu" hidden>
+          <button class="rl-menu-item" type="button" role="menuitem" data-save-target="#cl-save">Save now</button>
+          <button class="rl-menu-item" type="button" role="menuitem" data-save-target="#cl-snapshot">Create restore snapshot</button>
+          <button class="rl-menu-item" type="button" role="menuitem" data-save-target="#cl-restore-snapshot">Restore snapshot…</button>
+        </span>
+      </span>
+    </div>
+
+    <div class="ws-toolbar rl-topbar">
+      <nav class="rl-menubar" id="cl-menubar" aria-label="Code Lab menus"></nav>
+      <span class="ws-spacer"></span>
+
+      <button class="ws-btn" id="cl-ask" data-ai-trigger data-ai-inline type="button" title="Ask NEXORA AI">
+        <img class="asset-icon" src="./assets/spark.svg" alt="" style="width:14px;height:14px" /> Ask AI
+      </button>
+
+      <div class="rl-run-cluster">
+        <button class="ws-btn primary" id="cl-run" type="button" title="Run (Ctrl/Cmd + Enter)">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Run
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile region switch -->
+  <div class="ws-mobile-switch" role="tablist" aria-label="Workspace view">
+    <button type="button" data-view-btn="side">Files</button>
+    <button type="button" data-view-btn="editor" class="is-active">Editor</button>
+    <button type="button" data-view-btn="panel">Output</button>
+    <button type="button" data-view-btn="right">Preview / Chat</button>
+  </div>
+
+  <div class="ws-body">
+    <!-- Controls kept for their handlers and the menu bar. Visually
+         removed, functionally intact — the menus click these. -->
+    <div class="rl-legacy-controls" hidden aria-hidden="true">
+      <button class="ws-btn" id="cl-save" type="button" title="Save (Ctrl/Cmd + S)">
+        <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Save
+      </button>
+      <button class="ws-btn" id="cl-newfile" type="button" title="New file">
+        <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> New file
+      </button>
+      <button class="ws-btn" id="cl-newfolder" type="button" title="New folder">
+        <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg> Folder
+      </button>
+        <button class="ws-btn" id="cl-find" type="button" title="Find &amp; replace (Ctrl/Cmd + F)">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg> Find
+        </button>
+        <button class="ws-btn" id="cl-goto" type="button" title="Go to line (Ctrl/Cmd + G)">
+          Go to line
+        </button>
+      <button class="ws-btn" id="cl-format" type="button" title="Tidy indentation">
+        <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Tidy
+      </button>
+        <button class="ws-btn" id="cl-new-project" type="button" title="Create a new project">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Project
+        </button>
+        <button class="ws-btn" id="cl-export" type="button" title="Export active project">Export project</button>
+        <button class="ws-btn" id="cl-import" type="button" title="Import a project copy">Import project</button>
+        <input id="cl-import-file" type="file" accept="application/json,.json" hidden />
+        <button class="ws-btn" id="cl-snapshot" type="button" title="Create a restore snapshot">Snapshot</button>
+        <button class="ws-btn" id="cl-restore-snapshot" type="button" title="Restore a saved snapshot">Restore snapshot</button>
+      <button class="ws-btn" id="cl-toggle-panel" type="button" title="Toggle bottom panel">
+        <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg> Panel
+      </button>
+      <!-- Stop lives here hidden for the Run menu to dispatch against;
+           the visible Run button morphs into Stop while a program runs,
+           exactly like Robotic Lab. -->
+      <button class="ws-btn" id="cl-stop" type="button" title="Stop active program">Stop</button>
+      <button class="ws-btn" id="cl-fullscreen" type="button" title="Toggle full screen">
+        <svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg> Fullscreen
+      </button>
+    </div>
+
+    <!-- Main split -->
+    <div class="ws-main">
+      <!-- Activity rail -->
+      <div class="ws-rail" role="tablist" aria-label="Sidebar views">
+        <button class="ws-rail-btn is-active" type="button" data-rail="files" title="Explorer" aria-label="Explorer">
+          <svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>
+        </button>
+        <button class="ws-rail-btn" type="button" data-rail="search" title="Search" aria-label="Search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <button class="ws-rail-btn" type="button" data-rail="snippets" title="Snippets" aria-label="Snippets">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg>
+        </button>
+        <button class="ws-rail-btn" type="button" data-rail="help" title="Shortcuts" aria-label="Shortcuts">
+          <svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg>
+        </button>
+      </div>
+
+      <!-- Side panel -->
+      <div class="ws-side" id="cl-side">
+        <div class="ws-side-head">
+          <span id="cl-side-title">Explorer</span>
+          <span class="ws-side-actions">
+            <button class="ws-mini" id="cl-side-newfile" type="button" aria-label="New file">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>
+            </button>
+          </span>
+        </div>
+        <div class="ws-side-body" id="cl-side-body"></div>
+      </div>
+
+      <div class="ws-split" id="cl-split-left" aria-label="Resize explorer"></div>
+
+      <!-- Center: tabs + editor + panel -->
+      <div class="ws-center">
+        <div class="ws-tabs" id="cl-tabs" role="tablist" aria-label="Open files"></div>
+
+        <div class="ws-center-work" id="cl-center-work">
+          <div class="cl-center-col">
+          <div class="cl-editor-host" id="cl-editor-host">
+            <div class="cl-editor" id="cl-editor"></div>
+          </div>
+
+          <div class="ws-split horizontal" id="cl-split-bottom" aria-label="Resize panel"></div>
+
+          <!-- Bottom panel (fixed): Console, Input, Problems. -->
+          <div class="ws-bottom" id="cl-bottom">
+            <div class="ws-panel-tabs" id="cl-panel-tabs">
+              <button class="ws-ptab is-active" type="button" data-tab="console">Console <span class="count" id="cl-console-count">0</span></button>
+              <button class="ws-ptab" type="button" data-tab="input">Input</button>
+              <button class="ws-ptab" type="button" data-tab="problems">Problems <span class="count" id="cl-problem-count">0</span></button>
+              <span class="ws-spacer"></span>
+
+              <button class="ws-mini cl-clear-text" id="cl-clear" type="button" title="Clear console">Clear</button>
+              <button class="ws-mini" id="cl-popout" type="button" aria-label="Collapse panel" title="Collapse">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+              </button>
+            </div>
+
+            <div class="ws-panes">
+              <div class="ws-pane is-active" data-pane="console">
+                <div id="cl-console"></div>
+              </div>
+              <div class="ws-pane" data-pane="input">
+                <div class="cl-stdin-wrap">
+                  <label for="cl-stdin">Queued Python input</label>
+                  <p id="cl-stdin-help">Enter one response per line before running Python. This input stays in this browser tab and is not saved with the project.</p>
+                  <textarea id="cl-stdin" class="cl-stdin" spellcheck="false" aria-describedby="cl-stdin-help" placeholder="Alice&#10;42"></textarea>
+                </div>
+              </div>
+              <div class="ws-pane" data-pane="problems">
+                <div class="cl-problems" id="cl-problems"></div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div class="ws-split" id="cl-split-right" aria-label="Resize side panel"></div>
+
+          <!-- Right panel (fixed): Preview and Chat as two tabs. -->
+          <div class="cl-right" id="cl-right">
+            <div class="ws-panel-tabs" id="cl-right-tabs">
+              <button class="ws-ptab is-active" type="button" data-tab="preview"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Preview</span></button>
+              <!-- Chat lives in the right panel, not in a floating overlay. The
+                   Ask button switches to this tab, which shows Code Lab's own
+                   embedded AI chat — one conversation and no popup. -->
+              <button class="ws-ptab" type="button" data-tab="chat"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6"/><rect x="2" y="10" width="14" height="9" rx="2.5"/><path d="M6 19v3.5L9.5 19"/></g></svg><span>Chat</span></button>
+              <span class="ws-spacer"></span>
+
+              <button class="ws-mini" id="cl-refresh" type="button" aria-label="Refresh preview" title="Refresh">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-repeat"/></svg>
+              </button>
+            </div>
+
+            <div class="ws-panes">
+              <div class="ws-pane is-active" data-pane="preview">
+                <iframe id="cl-preview" class="cl-preview" title="Live preview"
+                        sandbox="allow-scripts"></iframe>
+              </div>
+              <div class="ws-pane" data-pane="chat">
+                <div class="cl-chat-host" id="cl-chat-host"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="ws-status">
+      <span class="st accent"><svg class="icon"><use href="#i-code"/></svg> <span id="cl-lang">HTML</span></span>
+      <span class="st" id="cl-cursor">Ln 1, Col 1</span>
+      <span class="ws-spacer"></span>
+      <span class="st" id="cl-saved-note">Changes save to this device</span>
+      <span class="st ok"><svg class="icon"><use href="#i-shield"/></svg> Sandboxed</span>
+      <span class="st">Spaces: 2</span>
+    </div>
+  </div>
+</div>
+
+</main>
+  <script src="./app/js/state.js" defer></script>
+  <script src="./app/js/state/code-lab-state.js" defer></script>
+  <script src="./app/js/runtime/python-runtime.js" defer></script>
+  <script src="./features/ide/ide-highlight.js" defer></script>
+  <script src="./features/ide/ide-editor.js" defer></script>
+  <script src="./features/ide/ide-python.js" defer></script>
+  <script src="./app/components/code-editor/code-editor.js" defer></script>
+  <script src="./app/components/terminal/terminal.js" defer></script>
+  <script src="./app/components/resizable-panel/resizable-panel.js" defer></script>
+  <script src="./features/playground/code-lab/code-lab.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        window.addEventListener("storage", function (e) {
+          if (e.key === "consica-theme" && (e.newValue === "light" || e.newValue === "dark")) {
+            document.documentElement.dataset.theme = e.newValue;
+          }
+        });
+      } catch (e) {}
+      if (window.NXApp && NXApp.screens && NXApp.screens.codeLab) {
+        NXApp.screens.codeLab(document.getElementById("app-content"));
+      }
+    });
+  </script>
+<!--lab:home--><a class="tool-home" href="../../tools/index.html" aria-label="All tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tools</a><!--/lab:home-->
+</body>
+</html>

@@ -1,0 +1,369 @@
+/* ============================================================
+   NEXORA · Apple Minimal Overrides — Final layer
+   Loaded absolute last. Resets every section box to pure
+   white (light) / black (dark), no borders, no shadows,
+   no gradients, no glass.
+   ============================================================ */
+
+/* Hide decorative orbs / gradients / grid */
+.hero-orb-1, .hero-orb-2, .orb, .cta-orb, .grid-lines { display: none !important; }
+.hero .grid-lines { display: none !important; }
+
+/* Global section backgrounds flat */
+.section, .section-alt, .move-section {
+  background: var(--bg-page) !important;
+}
+
+/* ---------- Hero: elevated cards — Maya Chen + floats --- */
+.hero-card, .dash-card, .float-proof, .float-move, .float-match {
+  background: var(--bg-elevated) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+  border-radius: var(--radius-lg) !important;
+}
+
+/* Floats hover OVER the hero card — one elevation step above it (E2) */
+.float-proof, .float-move, .float-match {
+  box-shadow: var(--hi-top), var(--elev-2) !important;
+}
+
+.net-svg { opacity: var(--opacity-ghost) !important; }
+.net-node { fill: var(--bg-elevated) !important; stroke: transparent !important; }
+.net-node-core { fill: var(--text-3) !important; filter: none !important; }
+.net-line { stroke: var(--n-200) !important; }
+[data-theme="dark"] .net-line { stroke: var(--surface-2) !important; }
+
+.dash-chrome {
+  background: var(--surface-2) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.chrome-url {
+  background: var(--bg-page) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.chrome-dots span {
+  background: var(--surface-3) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+.dash-stats {
+  background: transparent !important;
+  border-block: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+.float-proof .icon-tile, .float-match .icon-tile {
+  background: var(--surface-2) !important;
+  border: none !important;
+  color: var(--text-2) !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .float-proof .icon-tile,
+[data-theme="dark"] .float-match .icon-tile { background: var(--surface) !important; }
+
+.ring-bg { stroke: var(--surface-2) !important; }
+[data-theme="dark"] .ring-bg { stroke: var(--surface) !important; }
+.ring-fg { stroke: var(--accent) !important; }
+
+/* Marquee — flat, no border/mask */
+.marquee {
+  border: none !important;
+  background: var(--bg-page) !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* ---------- Problem / Compare / Fragments ------------------ */
+.frag-card {
+  background: var(--bg-elevated) !important;
+  border: none !important;
+  border-style: none !important;
+  box-shadow: none !important;
+}
+.frag-link { border-top: none !important; }
+.vs-row::before, .vs-row::after { background: var(--surface-2) !important; }
+[data-theme="dark"] .vs-row::before, [data-theme="dark"] .vs-row::after { background: var(--surface) !important; }
+.vs-chip { border: none !important; background: var(--surface-2) !important; box-shadow: none !important; }
+[data-theme="dark"] .vs-chip { background: var(--surface) !important; }
+
+.nexora-bar {
+  background: var(--bg-elevated) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.nexora-bar::before { display: none !important; }
+.nexora-bar .icon-tile { background: var(--surface-2) !important; box-shadow: none !important; }
+[data-theme="dark"] .nexora-bar .icon-tile { background: var(--surface) !important; }
+
+.compare-card, .compare-card.cert, .compare-card.proof {
+  background: var(--bg-elevated) !important;
+  border: none !important;
+  border-style: none !important;
+  box-shadow: none !important;
+}
+
+/* ---------- Loop ------------------------------------------ */
+.loop-steps::before { background: var(--surface-2) !important; }
+[data-theme="dark"] .loop-steps::before { background: var(--surface) !important; }
+.loop-node { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.loop-num { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .loop-num { background: var(--surface) !important; }
+.loop-back { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+
+/* ---------- Proof / Pos module ---------------------------- */
+.claim-card { background: var(--bg-elevated) !important; border: none !important; border-style: none !important; box-shadow: none !important; }
+.evidence-card { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.pos-module {
+  background: var(--bg-elevated) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.pos-module::before, .id-card::before, .room-card::before, .move-card::before { display: none !important; }
+.pos-tab { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .pos-tab { background: var(--surface) !important; }
+.pos-tab.is-active { background: var(--accent-soft) !important; color: var(--accent-text) !important; border: none !important; box-shadow: inset 0 0 0 1px var(--accent-border) !important; }
+.pos-tab:hover:not(.is-active), .disc-chip:hover:not(.is-active) { background: var(--hover-fill-strong) !important; color: var(--text-1) !important; }
+.ev-row { border-bottom: none !important; }
+.pos-footer { border-top: 1px solid var(--surface-2) !important; background: transparent !important; }
+[data-theme="dark"] .pos-footer { border-top-color: var(--surface) !important; }
+
+/* ---------- Skill Identity -------------------------------- */
+.identity-quote { border-left: 2px solid var(--text-3) !important; background: transparent !important; }
+.id-card { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.id-head, .id-skills, .id-stats { border-bottom: 1px solid var(--surface-2) !important; }
+[data-theme="dark"] .id-head, [data-theme="dark"] .id-skills, [data-theme="dark"] .id-stats { border-color: var(--surface) !important; }
+.id-stats .kpi, .id-col li { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .id-stats .kpi, [data-theme="dark"] .id-col li { background: var(--surface) !important; }
+.id-foot { background: transparent !important; border-top: 1px solid var(--surface-2) !important; }
+[data-theme="dark"] .id-foot { border-top-color: var(--surface) !important; }
+
+/* ---------- Discovery ------------------------------------- */
+.discovery-shell { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.discover-search { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .discover-search { background: var(--surface) !important; }
+.disc-chip { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .disc-chip { background: var(--surface) !important; }
+.disc-chip.is-active { background: var(--accent-soft) !important; color: var(--accent-text) !important; border: none !important; box-shadow: inset 0 0 0 1px var(--accent-border) !important; }
+.d-col > h4 .count { background: var(--surface-2) !important; border: none !important; }
+[data-theme="dark"] .d-col > h4 .count { background: var(--surface) !important; }
+.d-item { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.d-item.d-strong { background: var(--bg-elevated) !important; border: none !important; }
+
+/* ---------- Projects / Rooms ------------------------------ */
+.room-card { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.need-chip { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .need-chip { background: var(--surface) !important; }
+.need-chip .slot { border: none !important; background: var(--n-200) !important; }
+[data-theme="dark"] .need-chip .slot { background: var(--surface-2) !important; }
+.slot.filled { background: var(--text-1) !important; box-shadow: none !important; }
+.need-chip.open { border: none !important; }
+.room-progress { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.ms-pip .dot { border: none !important; background: var(--surface-2) !important; }
+[data-theme="dark"] .ms-pip .dot { background: var(--surface) !important; }
+.ms-pip.active .dot { box-shadow: none !important; background: var(--text-1) !important; }
+
+/* ---------- Next Move ------------------------------------- */
+.move-card { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.move-head { border-bottom: 1px solid var(--surface-2) !important; background: transparent !important; }
+[data-theme="dark"] .move-head { border-color: var(--surface) !important; }
+.move-why { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .move-why { background: var(--surface) !important; }
+.move-steps li .step-dot { border: none !important; background: var(--surface-2) !important; box-shadow: none !important; }
+[data-theme="dark"] .move-steps li .step-dot { background: var(--surface) !important; }
+li.doing .step-dot, li.done .step-dot { background: var(--text-1) !important; border: none !important; box-shadow: none !important; }
+li.done .step-dot { color: var(--bg-page) !important; }
+.done-ring { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .done-ring { background: var(--surface) !important; }
+.upgrade-visual, .lvl { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.next-teaser { border: none !important; background: var(--bg-elevated) !important; box-shadow: none !important; }
+
+/* ---------- AI / Orbit ------------------------------------ */
+.orbit-stage { border: none !important; background: var(--bg-elevated) !important; box-shadow: none !important; }
+.orbit-ring { border: none !important; }
+.orbit-core { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.orbit-chip { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .orbit-chip { background: var(--surface) !important; }
+.orbit-scan { background: var(--text-3) !important; box-shadow: none !important; }
+.ai-note { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .ai-note { background: var(--surface) !important; }
+
+/* ---------- Ecosystem / Flow ------------------------------ */
+.flow-node { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .flow-node { background: var(--surface) !important; }
+.flow-node.goal { background: var(--text-1) !important; color: var(--bg-page) !important; border: none !important; box-shadow: none !important; }
+.flow-node.highlight { border: none !important; }
+.flow-arrow::before, .flow-branch::before, .flow-branch::after { background: var(--surface-2) !important; }
+[data-theme="dark"] .flow-arrow::before, [data-theme="dark"] .flow-branch::before, [data-theme="dark"] .flow-branch::after { background: var(--surface) !important; }
+
+/* ---------- Audience -------------------------------------- */
+.aud-outcome { border-top: none !important; }
+
+/* ---------- Opportunities --------------------------------- */
+.opp-filter { background: var(--surface-2) !important; border: none !important; box-shadow: none !important; }
+[data-theme="dark"] .opp-filter { background: var(--surface) !important; }
+.opp-filter.is-active { background: var(--text-1) !important; color: var(--bg-page) !important; border: none !important; box-shadow: none !important; }
+.opp-match { background: none !important; color: var(--text-1) !important; -webkit-text-fill-color: var(--text-1) !important; }
+.opp-foot { border-top: 1px solid var(--surface-2) !important; }
+[data-theme="dark"] .opp-foot { border-top-color: var(--surface) !important; }
+
+/* ---------- FAQ ------------------------------------------- */
+.faq-item { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+.faq-item.is-open { background: var(--bg-elevated) !important; border: none !important; box-shadow: none !important; }
+
+/* ---------- CTA ------------------------------------------- */
+.cta-rings span { display: none !important; }
+
+/* ---------- General: Apple minimal depth — visible but soft -- */
+.card, .frag-card, .faq-item, .claim-card, .compare-card, .nexora-bar,
+.orbit-stage, .id-card, .room-card, .discovery-shell, .move-card,
+.flow-node, .loop-node, .d-item, .pos-module {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+  backdrop-filter: none !important;
+  background: var(--bg-elevated) !important;
+}
+
+/* Hover elevation */
+.card-hover:hover, .d-item:hover {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--hi-top), var(--elev-1-hover) !important;
+}
+
+/* ---------- Icon centering fix — Discovery + all tiles ----- */
+.icon-tile {
+  display: grid !important;
+  place-items: center !important;
+  place-content: center !important;
+  line-height: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+  aspect-ratio: 1 !important;
+}
+
+.icon-tile .icon,
+.icon-tile svg {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  flex: none !important;
+}
+
+.d-item {
+  align-items: center !important;
+}
+
+.d-item .icon-tile {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+}
+
+/* ---------- App shell — elevated sidebar/dock ----------- */
+body.app { background: var(--bg-page) !important; }
+.sidebar, .app-sidebar, .top-dock, #app-sidebar, #app-topdock {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+  backdrop-filter: none !important;
+}
+.app .card, .app .row-item, .app .chip {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+  background: var(--bg-elevated) !important;
+  backdrop-filter: none !important;
+}
+.app .card:hover, .app .row-item:hover {
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--hi-top), var(--elev-1-hover) !important;
+}
+
+/* ---------- App Home / Learn / Build / Skills — remove glass gradients */
+.lh-overall, .lh-search, .lh-results, .lh-continue, .sv-hero, .sv-module,
+.move-panel, .id-panel, .subj-card, .part-card, .ex-chip, .sv-lesson,
+.lh-hit {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+  backdrop-filter: none !important;
+}
+
+.mv-why, .move-side, .lh-continue {
+  background: var(--bg-elevated) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+}
+
+.mv-why .icon, .lh-search > .icon, .ex-chip .icon { color: var(--text-2) !important; }
+
+.ms-ic, .sv-state {
+  background: var(--surface-2) !important;
+  color: var(--text-2) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+[data-theme="dark"] .ms-ic, [data-theme="dark"] .sv-state { background: var(--surface) !important; }
+.ms-ic.done, .sv-state.done { background: var(--surface-2) !important; color: var(--text-1) !important; }
+[data-theme="dark"] .ms-ic.done, [data-theme="dark"] .sv-state.done { background: var(--surface) !important; }
+.ms-ic.active, .sv-state.current { background: var(--text-1) !important; color: var(--bg-page) !important; border-color: transparent !important; }
+
+.diff, .ex-chip.is-active, .lh-hit:hover, .sv-lesson:hover {
+  background: var(--bg-elevated) !important;
+  box-shadow: var(--hi-top), var(--elev-1) !important;
+}
+.ex-chip.is-active { background: var(--text-1) !important; color: var(--bg-page) !important; border-color: transparent !important; }
+.part-thumb { background: var(--bg-page) !important; border: 1px solid var(--border) !important; }
+
+/* ---------- Asset icons (project assets) ---------- */
+.icon-tile .asset-icon,
+.asset-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+.icon-tile .asset-icon { width: 26px; height: 26px; }
+.d-item .icon-tile .asset-icon { width: 22px; height: 22px; }
+
+/* ---------- Home icons perfect square fix ---------- */
+.ms-ic, .sv-state {
+  display: grid !important;
+  place-items: center !important;
+  place-content: center !important;
+  line-height: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: 1 !important;
+}
+.ms-ic .icon, .sv-state .icon {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  line-height: 0 !important;
+}
+
+/* ---------- Global popup animation — premium ---------- */
+:root { --popup-ease: cubic-bezier(0.32, 0.72, 0, 1); --popup-dur: 0.34s; }
+
+.td-pop, .td-results, .side-sub,
+.ai-dock, .ai-backdrop {
+  will-change: opacity, transform, filter;
+}
+
+/* ---------- Universal popups — Apple depth ----------
+   Floating layer (E3): elevated bg + hairline + lit top edge +
+   the large shadow. No backdrop blur — popups are opaque. */
+.td-pop, .td-results,
+.side-dock.is-collapsed .side-group > .side-sub {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--hi-top), var(--shadow-lg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

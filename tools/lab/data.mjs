@@ -130,9 +130,9 @@ export const ACADEMY = {
   ],
   tools: [
     ['Code Quest', 'Game', 'Drag blocks, turn the robot, and solve coding quests with loops, sensors and stars.', 'tools/codequest/index.html', 'Play'],
-    ['Visual Programming', 'Playground', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'Start building'],
-    ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'Start coding'],
-    ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'Start building'],
+    ['Visual Programming', 'Code Block', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'Start building'],
+    ['Code Lab', 'Programming', 'Write and run Python and web code in a browser IDE with live preview and terminal.', 'tools/code-lab/index.html', 'Start coding'],
+    ['Robotic Lab', 'Robotic', 'Wire boards, sensors and motors in a simulated circuit lab with live serial output.', 'tools/robotic-lab/index.html', 'Open lab'],
   ],
 };
 
@@ -216,9 +216,9 @@ export const NAV = {
 
 export const TOOLS = [
   ['Code Quest', 'Game', 'Drag blocks, turn the robot, and solve coding quests with loops, sensors and stars.', 'tools/codequest/index.html', 'academy', 'amber'],
-  ['Visual Programming', 'Playground', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'browser', 'blue'],
-  ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'snake', 'green'],
-  ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'blocks', 'pink'],
+  ['Visual Programming', 'Code Block', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'browser', 'blue'],
+  ['Code Lab', 'Programming', 'Write and run Python and web code in a browser IDE with live preview and terminal.', 'tools/code-lab/index.html', 'snake', 'green'],
+  ['Robotic Lab', 'Robotic', 'Wire boards, sensors and motors in a simulated circuit lab with live serial output.', 'tools/robotic-lab/index.html', 'chip', 'amber'],
   ['ESP32 Circuit Simulator', 'Simulator', 'Wire photorealistic components to an ESP32 and watch the circuit run.', 'tools/psim.html', 'breadboard', 'plain'],
   ['ESP32 Simulator Classic', 'Simulator', 'The first version of the circuit simulator, kept for existing lessons.', 'tools/sim.html', 'chip', 'amber'],
   ['Journey of a Webpage', 'Interactive', 'Follow a request from the browser to a server and back.', 'tools/journey-of-a-webpage/index.html', 'globe', 'red'],

@@ -1,0 +1,142 @@
+/* ============================================================
+   NEXORA · Base / Typography
+   ============================================================ */
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: var(--font-weight-regular);
+  color: var(--text-2);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-1);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: var(--fs-hero);
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  letter-spacing: -0.02em;
+}
+
+h4 {
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+p {
+  max-width: 68ch;
+}
+
+strong {
+  color: var(--text-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Lead paragraph under section titles */
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.small {
+  font-size: var(--fs-small);
+}
+
+/* Monospace utilities */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  letter-spacing: 0.02em;
+}
+
+.micro {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+/* Gradient headline accent — Apple minimal: solid.
+   Reserved for ONE emphasis word per page/section (contextual emphasis),
+   never whole headings or paragraphs. */
+.text-gradient {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--accent-text);
+}
+
+.color-accent {
+  color: var(--accent-text);
+}
+
+.color-muted {
+  color: var(--text-3);
+}
+
+.color-primary {
+  color: var(--text-1);
+}
+
+/* In-content links — NEXORA accent (Level 2) instead of arbitrary blue.
+   Navigation chrome (menus, footer columns, buttons) stays monochrome. */
+.ac-faq a,
+.le-note a,
+.ai-bubble a,
+a.link-accent {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 2px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+/* Visited stays in the accent family — no arbitrary browser purple/blue. */
+.ac-faq a:visited,
+.le-note a:visited,
+.ai-bubble a:visited,
+a.link-accent:visited {
+  color: var(--accent-text);
+}
+
+.ac-faq a:hover,
+.le-note a:hover,
+.ai-bubble a:hover,
+a.link-accent:hover {
+  color: var(--accent);
+}
+
+.ac-faq a:active,
+.le-note a:active,
+.ai-bubble a:active,
+a.link-accent:active {
+  color: var(--accent-strong);
+}
+
+.ac-faq a:focus-visible,
+.le-note a:focus-visible,
+.ai-bubble a:focus-visible,
+a.link-accent:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

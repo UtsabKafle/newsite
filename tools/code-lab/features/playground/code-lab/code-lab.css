@@ -1,0 +1,550 @@
+/* ============================================================
+   NEXORA · Screen / Code Lab
+   Screen-specific layout only — chrome comes from
+   components/workspace-toolbar/workspace.css
+   ============================================================ */
+
+/* Editor region */
+.cl-editor-host {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+.cl-editor {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- File tree ----------------------------------------- */
+
+.cl-tree {
+  display: grid;
+  gap: 1px;
+}
+
+.cl-node {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+
+.cl-node:hover {
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cl-node.is-active {
+  color: var(--text-1);
+  background: var(--accent-soft);
+}
+
+.cl-node .icon {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+}
+
+.cl-node .fname {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-node .fdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex: none;
+}
+
+.cl-node-actions {
+  display: none;
+  gap: 0.1rem;
+}
+
+.cl-node:hover .cl-node-actions,
+.cl-node:focus .cl-node-actions,
+.cl-node:focus-within .cl-node-actions {
+  display: flex;
+}
+
+.cl-folder-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.5rem 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* File-type accents & asset icons */
+img.asset-icon {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+
+/* Tighter, uniform file rows in the explorer */
+.cl-node {
+  gap: 0.4rem;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.72rem;
+}
+.cl-node img.asset-icon { width: 13px; height: 13px; }
+.cl-node .icon { width: 0.9em; height: 0.9em; }
+
+/* Compact editor tabs: smaller padding, type, and icons */
+.ws-tab {
+  gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.72rem;
+}
+.ws-tab img.asset-icon { width: 12px; height: 12px; }
+.ws-tab .icon { width: 0.95em; height: 0.95em; }
+.ws-tab-close { width: 16px; height: 16px; }
+
+.ft-html { color: var(--code-tag); }
+.ft-css  { color: var(--code-sel); }
+.ft-js   { color: var(--code-att); }
+.ft-py   { color: var(--code-fn); }
+.ft-json { color: var(--code-key); }
+.ft-cpp  { color: var(--code-prop); }
+.ft-md   { color: var(--text-2); }
+
+/* ---------- Search pane --------------------------------------- */
+
+.cl-search-box {
+  margin-bottom: 0.6rem;
+}
+
+.cl-search-box .input {
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.cl-hit {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.cl-hit:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-1);
+}
+
+.cl-hit b {
+  color: var(--accent-2);
+  font-weight: 500;
+}
+
+.cl-hit mark {
+  background: color-mix(in srgb, var(--ach-hi) 28%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+
+/* ---------- Snippets / help ------------------------------------ */
+
+.cl-snip-group {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 0.6rem 0.4rem 0.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 0.4rem;
+}
+
+.cl-snip-group:first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.cl-snip {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast);
+}
+
+.cl-snip:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cl-snip b {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--text-1);
+}
+
+.cl-snip span {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-3);
+}
+
+.cl-keys {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.cl-keys div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--text-2);
+}
+
+.cl-keys kbd {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+/* ---------- Preview + problems ---------------------------------- */
+
+.cl-preview {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* User-code preview surface stays white in both themes */
+  background: var(--n-0);
+  display: block;
+}
+
+.cl-stdin-wrap {
+  display: grid;
+  gap: 0.45rem;
+  height: 100%;
+  padding: 0.7rem;
+}
+
+.cl-stdin-wrap label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--text-1);
+}
+
+.cl-stdin-wrap p {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.cl-stdin {
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  resize: vertical;
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-1);
+  font: 0.78rem/1.5 var(--font-mono);
+}
+
+.cl-stdin:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.cl-problems {
+  height: 100%;
+  overflow: auto;
+  padding: 0.5rem;
+}
+
+.cl-problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.cl-problem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.cl-problem .icon {
+  width: 0.95em;
+  height: 0.95em;
+  margin-top: 0.15rem;
+  flex: none;
+}
+
+.cl-problem.error { color: var(--danger); }
+.cl-problem.warn { color: var(--warning); }
+.cl-problem.info { color: var(--text-3); }
+
+.cl-problem .where {
+  margin-left: auto;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+/* Inline rename input */
+.cl-rename {
+  width: 100%;
+  padding: 0.3rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.1);
+  border: 0;
+  border-radius: var(--radius-xs);
+  outline: none;
+}
+
+.cl-rename:focus {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* ============================================================
+   Application chrome — the Code Lab as ONE window
+
+   The same frame the Robotic Lab wears: a compact title bar, the
+   menu bar beneath it, then the workspace, all on one surface, so
+   the Lab reads as a desktop application rather than as a page of
+   buttons. Scoped to `.code-lab` on purpose — the shared `.ws-body`
+   chrome is used by other screens and changing it is a separate,
+   wider decision.
+   ============================================================ */
+.code-lab {
+  position: relative;
+  gap: 0;                                  /* one continuous frame */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Fullscreen is the one place the window frame must get out of the way. */
+.code-lab.is-fullscreen,
+.code-lab:fullscreen,
+:fullscreen .code-lab {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The title bar's icon tile follows the Lab's compact 20px scale. */
+.code-lab .rl-titlebar-icon .icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- menu bar, directly under the title bar ---------- */
+.code-lab .rl-topbar {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0.25rem 0.45rem;
+}
+
+/* The popover panels must paint above the workspace, not under it. */
+.code-lab .rl-menu-panel { z-index: var(--z-flyout); }
+
+/* ---------- the workspace continues the same window ---------- */
+.code-lab .ws-body {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* On narrow screens the view switch sits between the menu bar and the
+   workspace, so it needs its own breathing room now that the frame has no
+   gap. */
+@media (max-width: 900px) {
+  .code-lab .ws-mobile-switch {
+    margin: 0.4rem 0.5rem 0;
+  }
+}
+
+/* ---------- Chat host ------------------------------------------
+   Code Lab's own embedded AI chat lives in the right panel's Chat tab —
+   never a floating overlay. A flex column lets the dock own its own
+   scrolling (transcript + composer) instead of the panel scrolling as a
+   whole. */
+.cl-chat-host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---------- Fixed layout ------------------------------------------
+   Editor + bottom panel (Console | Input | Problems) fill the center;
+   Preview | Chat live in a fixed right panel. Panel positions are fixed:
+   there is no dock switcher, so none of the dock-bottom/left/right rules
+   apply here. Both panels stay resizable through their splitters. */
+#cl-center-work {
+  flex-direction: row;
+}
+.cl-center-col {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#cl-center-work .cl-editor-host {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+#cl-split-right {
+  width: 5px;
+  cursor: col-resize;
+  flex: none;
+}
+.cl-right {
+  width: var(--right-w, 440px);
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: color-mix(in srgb, var(--n-1000) 20%, transparent);
+  min-width: 0;
+}
+[data-theme="light"] .cl-right {
+  background: color-mix(in srgb, var(--n-0) 40%, transparent);
+}
+.cl-right > .ws-panes {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ============================================================
+   Right-panel tabs (Preview | Chat) match the Robotic Lab side
+   tabs: icon + label with an underline active state. Scoped to
+   #cl-right-tabs so the bottom Console/Input/Problems tabs keep
+   the shared .ws-ptab look.
+   ============================================================ */
+#cl-right-tabs { padding-bottom: 0; }
+#cl-right-tabs .ws-ptab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem 0.65rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-3);
+}
+#cl-right-tabs .ws-ptab .icon { width: 19px; height: 19px; flex: none; }
+#cl-right-tabs .ws-ptab:hover { color: var(--text-1); background: none; }
+#cl-right-tabs .ws-ptab.is-active { color: var(--accent-text); background: none; }
+#cl-right-tabs .ws-ptab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+/* ============================================================
+   Bottom panel tabs (Console | Input | Problems) wear the same
+   underline active state. Scoped to #cl-bottom so the right
+   Preview/Chat strip above keeps its own rules.
+   ============================================================ */
+#cl-bottom .ws-panel-tabs { padding-bottom: 0; }
+#cl-bottom .ws-ptab {
+  position: relative;
+  border: 0;
+  background: none;
+}
+#cl-bottom .ws-ptab:hover { background: none; }
+#cl-bottom .ws-ptab.is-active { background: none; }
+#cl-bottom .ws-ptab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+#cl-bottom .ws-mini.cl-clear-text {
+  width: auto;
+  padding-inline: 0.55rem;
+  font-size: 0.72rem;
+}
+
+/* ============================================================
+   Autosaved dropdown in the title bar — the state dot + text keep
+   being written by markSaved; the menu reuses the shared rl-menu
+   panel already loaded app-wide for the menubars.
+   ============================================================ */
+.cl-autosave-wrap { position: relative; display: inline-flex; }
+button.cl-autosave { cursor: pointer; border: 0; }
+button.cl-autosave .icon { width: 0.85em; height: 0.85em; color: var(--text-3); }
+.cl-autosave-wrap .rl-menu-panel { top: calc(100% + 6px); left: auto; right: 0; min-width: 210px; }
+.cl-autosave-wrap .rl-menu-panel[hidden] { display: none; }
+
+/* Commands that select a right-hand tab reveal it on compact screens. */
+@media (max-width: 900px) {
+  .code-lab:not([data-view="right"]) .cl-right { display: none; }
+  .code-lab[data-view="right"] .cl-center-col { display: none; }
+  .code-lab[data-view="right"] .cl-right { display: flex; width: 100%; flex: 1; }
+}

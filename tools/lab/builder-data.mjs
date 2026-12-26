@@ -15,7 +15,7 @@ export const BUILDER = [
       ['Capstone', 'Plan, build and demo a program of your own.'],
     ],
     projects: [['Number Guessing Game', 'Logic, input and loops in one game.'], ['Record Keeping App', 'A school record system with files.']],
-    tools: ['Python Simulator', 'VS Code'], link: ['tools/python.html', 'Open Python Simulator'],
+    tools: ['Code Lab', 'VS Code'], link: ['tools/code-lab/index.html', 'Open Code Lab'],
   },
   {
     slug: 'web-development', title: 'Web Development', tone: 'sky', icon: 'code',
@@ -117,6 +117,6 @@ export const BUILDER = [
       ['Build a chain', 'Code a minimal blockchain in Python.'],
     ],
     projects: [['Blockchain Transaction Game', 'Act as a node and watch consensus form.'], ['Toy Chain', 'A chain with mining and validation.']],
-    tools: ['Python Simulator'], link: ['tools/python.html', 'Open Python Simulator'],
+    tools: ['Code Lab'], link: ['tools/code-lab/index.html', 'Open Code Lab'],
   },
 ];

@@ -1,0 +1,500 @@
+/* ============================================================
+   NEXORA · Global Color Foundation + Base Tokens
+   ------------------------------------------------------------
+   Single source of truth for ALL color, type, spacing, radius,
+   shadow and motion tokens. Landing + PWA app both link this
+   file; components must consume tokens, never raw values.
+
+   Visual balance: ~85–90% monochrome, ~10–15% controlled color.
+
+   LEVEL 1 · Monochrome foundation (surfaces, text, borders)
+   LEVEL 2 · NEXORA Indigo/Violet signature accent
+   LEVEL 3 · Semantic colors (success / warning / error / info)
+   LEVEL 4 · Gold achievement accents (most sparing)
+
+   Theme: dark is default (:root); light is [data-theme="light"].
+   Light and dark are NOT simple inversions — each theme maps
+   roles to the tonal value that works on its own surfaces.
+
+   The raw scales (--n-*, --nx-*) are theme-independent.
+   The role tokens below them are what components consume.
+   ============================================================ */
+
+:root {
+  /* ============ 1 · NEUTRAL SCALE (raw, theme-independent) ===
+     Apple-gray lineage. Pure #000/#fff are reserved as scale
+     endpoints only; surfaces use near-black / off-white steps. */
+  --n-0:    #ffffff;
+  --n-50:   #fafafa;
+  --n-100:  #f5f5f7;   /* light page                       */
+  --n-200:  #e8e8ed;   /* light pressed / divider          */
+  --n-300:  #d2d2d7;
+  --n-400:  #aeaeb2;
+  --n-500:  #8e8e93;
+  --n-600:  #6e6e73;
+  --n-700:  #48484c;
+  --n-750:  #3a3a3c;
+  --n-800:  #2c2c2e;   /* dark hover surface               */
+  --n-850:  #232326;
+  --n-900:  #1c1c1e;   /* dark card / elevated surface     */
+  --n-950:  #0a0a0c;   /* dark page (near-black)           */
+  --n-1000: #050506;   /* deepest well (IDE, code, canvas) */
+
+  /* ============ 2 · NEXORA ACCENT SCALE (raw, theme-…) =====
+     Blue → Indigo → Violet. Muted saturation: technological,
+     intelligent, premium — not neon, not gaming purple.      */
+  --nx-50:   #f0f1fe;
+  --nx-100:  #e2e4fd;
+  --nx-200:  #c9cdfb;
+  --nx-300:  #a7abf7;   /* dark-theme text/icon accent      */
+  --nx-400:  #8583f2;   /* dark-theme interactive accent    */
+  --nx-500:  #6d5ff0;   /* scale core (brand mid)           */
+  --nx-600:  #5a45e8;   /* light-theme interactive accent   */
+  --nx-700:  #4a34c9;   /* light-theme text accent (AA on white) */
+  --nx-800:  #3c2ba0;
+  --nx-900:  #2f2477;
+  --nx-950:  #1e1849;
+
+  /* ============ 3 · SEMANTIC BASE HUES (raw) ================
+     One controlled hue per meaning. No neon.                 */
+  --emerald:  #16a34a;   /* success base (light)         */
+  --emerald-hi: #30d158; /* success base (dark)          */
+  --amber:    #f59e0b;   /* warning base (light)         */
+  --amber-hi: #fbbf24;   /* warning base (dark)          */
+  --red:      #ff3b30;   /* error base (light)           */
+  --red-hi:   #ff453a;   /* error base (dark)            */
+  --sky:      #0284c7;   /* info base (light)            */
+  --sky-hi:   #38bdf8;   /* info base (dark)             */
+  --ach:      #d97706;   /* achievement base (light)     */
+  --ach-hi:   #f5c451;   /* achievement base (dark)      */
+
+  /* ============ 4 · ACCENT ROLES (dark = default) ===========
+     Level 2 — the signature accent. Use for: AI features,
+     focus, selected hints, links, primary interactive states. */
+  --accent:        var(--nx-400);      /* interactive (fill/icon/link) */
+  --accent-strong: var(--nx-300);      /* hover / pressed / emphasis   */
+  --accent-soft:   rgba(133, 131, 242, 0.14);  /* subtle tinted bg     */
+  --accent-border: rgba(133, 131, 242, 0.32);  /* tinted hairline      */
+  --accent-text:   var(--nx-300);      /* accent as text (AA on dark)  */
+  --accent-on:     var(--n-950);       /* text ON accent fill (dark)   */
+  --accent-glow:   rgba(133, 131, 242, 0.35);  /* soft outer glow      */
+
+  /* Legacy aliases — keep old call sites working, now tinted */
+  --accent-2: var(--accent);
+  --accent-3: var(--accent-strong);
+
+  /* ============ 5 · SEMANTIC ROLES (dark = default) =========
+     Level 3 — each meaning gets base / text / soft / border.  */
+  --success:        var(--emerald-hi);
+  --success-text:   #4ade80;
+  --success-on:     #ffffff;   /* text on success fills (both themes) */
+  --success-soft:   rgba(48, 209, 88, 0.13);
+  --success-border: rgba(48, 209, 88, 0.30);
+
+  --warning:        var(--amber-hi);
+  --warning-text:   #fde68a;
+  --warning-soft:   #1c1910;
+  --warning-border: #3a3000;
+
+  --danger:         var(--red-hi);
+  --danger-text:    #ff8f85;
+  --danger-soft:    rgba(255, 69, 58, 0.13);
+  --danger-border:  rgba(255, 69, 58, 0.35);
+
+  --info:           var(--sky-hi);
+  --info-text:      var(--sky-hi);
+  --info-soft:      rgba(56, 189, 248, 0.12);
+  --info-border:    rgba(56, 189, 248, 0.28);
+
+  /* Level 4 — achievement (gold). Use most sparingly. */
+  --achievement:        var(--ach-hi);
+  --achievement-text:   #ffd60a;
+  --achievement-soft:   rgba(245, 196, 81, 0.14);
+  --achievement-border: rgba(245, 196, 81, 0.32);
+  --gold:               var(--achievement-text); /* legacy alias */
+
+  /* AI — NEXORA Indigo/Violet. The accent IS the AI hue. */
+  --ai-accent:  var(--accent);
+  --ai-soft:    var(--accent-soft);
+  --ai-border:  var(--accent-border);
+  --ai-text:    var(--accent-text);
+  --ai-glow:    var(--accent-glow);
+
+  /* ============ 6 · MONOCHROME ROLES (dark = default) =======
+     Level 1 — surfaces, text, borders. No color here.       */
+  --bg-page:       var(--n-950);   /* page background        */
+  --bg-page-2:     var(--n-950);   /* alt sections           */
+  --bg-elevated:   var(--n-900);   /* cards, docks, popups   */
+  --bg-elevated-2: var(--n-800);   /* hover / pressed card   */
+  --bg-recessed:   var(--n-1000);  /* wells: IDE, code, canvas */
+  --bg-glass:      var(--bg-elevated);
+
+  --surface:       var(--n-900);   /* alias: card bg         */
+  --surface-2:     var(--n-800);   /* chips, pills, sub bg   */
+  --surface-3:     var(--n-750);   /* bar track, dividers    */
+  --surface-inset: var(--n-950);   /* inputs, search wells   */
+
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-accent: rgba(255, 255, 255, 0.14); /* hover border (mono) */
+
+  /* Monochrome interaction fills + inner highlights */
+  --hover-fill:      rgba(255, 255, 255, 0.06);
+  --hover-fill-strong: rgba(255, 255, 255, 0.11);
+  --inset-hi:        rgba(255, 255, 255, 0.1);
+
+  --text-1:        var(--n-100);   /* headings, primary      */
+  --text-2:        var(--n-400);   /* body, secondary        */
+  --text-3:        var(--n-600);   /* tertiary, mono         */
+  --text-disabled: var(--n-700);   /* disabled               */
+
+  /* ============ 7 · INTERACTION ROLES ======================= */
+  --focus:       var(--accent);
+  --focus-ring:  0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  --focus-ring-strong: 0 0 0 3px color-mix(in srgb, var(--accent) 34%, transparent);
+  --danger-ring: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent);
+
+  --glow-accent: var(--accent-glow);
+  --glow-cyan:   transparent; /* retired — was legacy cyan glow */
+
+  /* Selected/active nav — intentional monochrome (identity) */
+  --gradient-selection:    linear-gradient(135deg, var(--n-900) 0%, var(--n-1000) 100%);
+  --gradient-selection-2:  linear-gradient(135deg, var(--n-800) 0%, var(--n-1000) 100%);
+
+  /* Brand identity gradients — analogous blue→violet only */
+  --gradient-brand:      linear-gradient(135deg, var(--nx-500) 0%, var(--nx-700) 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgba(109, 95, 240, 0.28) 0%, rgba(167, 171, 247, 0.16) 100%);
+  --gradient-text:       none; /* solid var(--text-1), no gradient clip */
+
+  /* ============ 8 · CHART SERIES ============================
+     c1–c5: ordinal skill ramp — accent leads, neutrals follow.
+     chart-1..5: categorical status ramp (project donut):
+     planning → building → testing → ready → completed.       */
+  --c1: var(--nx-400);
+  --c2: var(--nx-600);
+  --c3: var(--n-500);
+  --c4: var(--n-400);
+  --c5: var(--n-700);
+
+  --chart-1: var(--n-600);   /* planning  · neutral   */
+  --chart-2: var(--nx-400);  /* building  · accent    */
+  --chart-3: var(--nx-300);  /* testing   · accent lt */
+  --chart-4: var(--nx-200);  /* ready     · accent lt2 */
+  --chart-5: var(--emerald-hi); /* completed · success */
+
+  /* Code syntax palette — accent-led, semantic families only */
+  --code-key:  var(--nx-300);  /* keywords       */
+  --code-str:  #3dd68c;        /* strings (success family) */
+  --code-num:  #ffc94d;        /* numbers (achievement family) */
+  --code-fn:   var(--sky-hi);  /* functions (info family) */
+  --code-tag:  #ff8fa3;        /* HTML tags (error family) */
+  --code-att:  #ffc94d;        /* attributes / dunders */
+  --code-sel:  var(--sky-hi);  /* CSS selectors */
+  --code-prop: var(--nx-400);  /* CSS properties (accent) */
+  --code-pre:  #ff9d5c;        /* decorators (warning family) */
+
+  /* ============ Elevation scale (E0–E3) =====================
+     Subtle depth, not decoration. Dark mode leans on tonal
+     separation + borders + top highlights, not black-on-black
+     shadows, so shadows stay small. */
+  --elev-0: none;
+  --elev-1:        0 1px 2px rgba(0,0,0,0.4);
+  --elev-1-hover:  0 2px 4px rgba(0,0,0,0.5), 0 8px 18px -8px rgba(0,0,0,0.55);
+  --elev-2:        0 1px 2px rgba(0,0,0,0.5);
+  --elev-2-hover:  0 2px 4px rgba(0,0,0,0.55), 0 10px 22px -8px rgba(0,0,0,0.6);
+  --elev-2-pressed: inset 0 1px 3px rgba(0,0,0,0.6);
+  --elev-3:        0 2px 6px rgba(0,0,0,0.5), 0 18px 44px -12px rgba(0,0,0,0.72);
+  /* Inner top highlight — the "lit edge" that sells tactility in dark mode */
+  --hi-top: inset 0 1px 0 rgba(255,255,255,0.08);
+  /* Recessed wells (inputs, code fields) */
+  --inset-well: inset 0 1px 2px rgba(0,0,0,0.35);
+  /* Legacy aliases (existing components keep working) */
+  --shadow-sm: var(--elev-1);
+  --shadow-md: var(--elev-1-hover);
+  --shadow-lg: var(--elev-3);
+  --shadow-glow: none;
+
+  /* ============ Typography ================================== */
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, monospace;
+
+  --fs-hero: clamp(2.7rem, 1.75rem + 4.4vw, 4.85rem);
+  --fs-h2: clamp(1.95rem, 1.45rem + 2.4vw, 2.85rem);
+  --fs-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-xs: 0.75rem;
+
+  /* Font weights — standard steps; components reference these,
+     never literals, so a future weight re-map is one edit. */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Line heights. */
+  --leading-none: 1;
+  --leading-tight: 1.12;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  /* Letter spacing. */
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.12em;
+  --tracking-widest: 0.16em;
+
+  /* ============ Radii ======================================= */
+  --radius-xs: 10px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* Shape roles — semantic aliases over the scale above. Components
+     consume the role (button/card/modal/input/control), never the
+     raw step, so corner language changes in one place. */
+  --radius-button: var(--radius-full);
+  --radius-card: var(--radius-lg);
+  --radius-modal: var(--radius-xl);
+  --radius-input: var(--radius-md);
+  --radius-control: var(--radius-sm);
+
+  /* ============ Spacing scale =============================== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --section-pad: clamp(3rem, 2rem + 4vw, 5rem);
+  --container: 76rem;
+  --container-narrow: 60rem;
+  --container-pad: clamp(1.25rem, 0.7rem + 2vw, 2rem);
+
+  /* Code Lab fixed right panel (Preview | Chat). The splitter persists the
+     width per device by writing this property inline; the value here is the
+     default for first paint. */
+  --right-w: 440px;
+
+  /* T-shirt spacing aliases over the scale above (xs→2xl). Sections
+     and components consume these names; the scale stays canonical. */
+  --spacing-xs: var(--space-1);
+  --spacing-sm: var(--space-2);
+  --spacing-md: var(--space-4);
+  --spacing-lg: var(--space-6);
+  --spacing-xl: var(--space-8);
+  --spacing-2xl: var(--space-10);
+  --spacing-section: var(--section-pad);
+
+  /* ============ Motion ====================================== */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.44, 1);
+  --dur-fast: 0.18s;
+  --dur: 0.35s;
+  --dur-slow: 0.7s;
+
+  /* ============ Controls ======================================
+     Standard control heights (measured from shipped controls).
+     Button padding is a component token so each frontend owns its
+     density; states use the opacity steps below — never ad-hoc. */
+  --control-height-sm: 2.45rem;
+  --control-height-md: 2.6rem;
+  --button-padding: 0.85rem 1.55rem;
+
+  --opacity-disabled: 0.55;
+  --opacity-dim: 0.7;
+  --opacity-faint: 0.3;
+  --opacity-ghost: 0.12;
+
+  /* ============ Layers (z-index) ==============================
+     The single stacking ladder for every frontend. Values preserve
+     the shipped stacking order exactly (audit 2026-09-05) — each
+     name documents intent so future compression is a value edit,
+     not a file hunt. Backdrop always sits directly below dialog.
+     Breakpoints stay conventional (untokenizable without a build):
+     767 phone · 1023–1024 tablet · 1120 rail · 560/420 compact. */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-content: 2;
+  --z-lift: 3;
+  --z-sticky: 4;
+  --z-fixed: 10;
+  --z-floatbar: 20;
+  --z-popover: 40;
+  --z-preview: 45;
+  --z-veil: 46;
+  --z-sheet: 47;
+  --z-menu: 50;
+  --z-panel: 70;
+  --z-drawer: 80;
+  --z-tray: 85;
+  --z-bar: 90;
+  --z-fab: 90;
+  --z-sidebar: 92;
+  --z-topbar: 95;
+  --z-chrome: 100;
+  --z-dock: 109;
+  --z-dock-top: 110;
+  --z-toast: 120;
+  --z-overlay: 130;
+  --z-flyout: 140;
+  --z-navmenu: 150;
+  --z-modal: 160;
+  --z-modal-top: 180;
+  --z-float: 200;
+  --z-mobilebar: 220;
+  --z-mobilepop: 260;
+  --z-backdrop: 300;
+  --z-popup: 300;
+  --z-dialog: 301;
+  --z-dialog-top: 320;
+  --z-tooltip: 320;
+  --z-pwa: 390;
+  --z-pwa-modal: 420;
+  --z-host: 480;
+  --z-debug: 500;
+  --z-fullscreen: 1200;
+  --z-takeover: 9999;
+  --z-immersive: 10050;
+  --z-immersive-top: 10051;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   LIGHT THEME
+   Same raw scales; roles re-mapped to values that hold on
+   light surfaces (darker accent for AA text, solid tints for
+   soft backgrounds, black-based borders).
+   ============================================================ */
+[data-theme="light"] {
+  /* Accent roles */
+  --accent:        var(--nx-600);
+  --accent-strong: var(--nx-700);
+  --accent-soft:   rgba(90, 69, 232, 0.08);
+  --accent-border: rgba(90, 69, 232, 0.28);
+  --accent-text:   var(--nx-700);
+  --accent-on:     #ffffff;
+  --accent-glow:   rgba(90, 69, 232, 0.26);
+
+  /* Semantic roles */
+  --success:        var(--emerald);
+  --success-text:   #15803d;
+  --success-soft:   rgba(22, 163, 74, 0.08);
+  --success-border: rgba(22, 163, 74, 0.25);
+
+  --warning:        #d97706;   /* amber-600 — icon-safe on white */
+  --warning-text:   #92400e;
+  --warning-soft:   #fffbeb;
+  --warning-border: #fde68a;
+
+  --danger:         var(--red);
+  --danger-text:    #b91c1c;
+  --danger-soft:    rgba(255, 59, 48, 0.08);
+  --danger-border:  rgba(255, 59, 48, 0.25);
+
+  --info:           var(--sky);
+  --info-text:      #0369a1;
+  --info-soft:      rgba(2, 132, 199, 0.08);
+  --info-border:    rgba(2, 132, 199, 0.22);
+
+  --achievement:        var(--ach);
+  --achievement-text:   #a16207;
+  --achievement-soft:   rgba(217, 119, 6, 0.10);
+  --achievement-border: rgba(217, 119, 6, 0.28);
+  --gold:               var(--achievement-text);
+
+  /* Monochrome roles */
+  --bg-page:       var(--n-100);
+  --bg-page-2:     var(--n-100);
+  --bg-elevated:   var(--n-0);
+  --bg-elevated-2: var(--n-0);
+  --bg-recessed:   var(--n-50);
+  --bg-glass:      var(--bg-elevated);
+
+  --surface:       var(--n-0);
+  --surface-2:     var(--n-100);
+  --surface-3:     var(--n-200);
+  --surface-inset: var(--n-100);
+
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+  --border-accent: rgba(0, 0, 0, 0.12);
+
+  --hover-fill:      rgba(0, 0, 0, 0.05);
+  --hover-fill-strong: rgba(0, 0, 0, 0.08);
+  --inset-hi:        rgba(255, 255, 255, 0.6);
+
+  --text-1:        var(--n-900);
+  --text-2:        var(--n-600);
+  --text-3:        var(--n-500);
+  --text-disabled: var(--n-400);
+
+  /* Interaction */
+  --focus:       var(--accent);
+  --focus-ring:  0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  --focus-ring-strong: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+
+  --glow-accent: var(--accent-glow);
+  --glow-cyan:   transparent;
+
+  --gradient-brand-soft: linear-gradient(135deg, rgba(109, 95, 240, 0.16) 0%, rgba(167, 171, 247, 0.10) 100%);
+
+  --gradient-text: none;
+
+  /* Chart series (light: darker accents for contrast on white) */
+  --c1: var(--nx-600);
+  --c2: var(--nx-700);
+  --c3: var(--n-500);
+  --c4: var(--n-600);
+  --c5: var(--n-400);
+
+  --chart-1: var(--n-500);
+  --chart-2: var(--nx-600);
+  --chart-3: var(--nx-500);
+  --chart-4: var(--nx-800);
+  --chart-5: var(--emerald);
+
+  /* Code palette (light) */
+  --code-key:  var(--nx-700);
+  --code-str:  #15803d;
+  --code-num:  #b45309;
+  --code-fn:   var(--sky);
+  --code-tag:  #be123c;
+  --code-att:  #b45309;
+  --code-sel:  var(--sky);
+  --code-prop: var(--nx-600);
+  --code-pre:  #c2410c;
+
+  /* Elevation scale (light) */
+  --elev-0: none;
+  --elev-1:        0 1px 2px rgba(0,0,0,0.04), 0 1px 1px rgba(0,0,0,0.03);
+  --elev-1-hover:  0 2px 4px rgba(0,0,0,0.05), 0 8px 18px -8px rgba(0,0,0,0.1);
+  --elev-2:        0 1px 2px rgba(0,0,0,0.06), 0 1px 1px rgba(0,0,0,0.04);
+  --elev-2-hover:  0 2px 4px rgba(0,0,0,0.06), 0 10px 20px -8px rgba(0,0,0,0.14);
+  --elev-2-pressed: inset 0 1px 2px rgba(0,0,0,0.08);
+  --elev-3:        0 4px 8px rgba(0,0,0,0.04), 0 16px 40px -12px rgba(0,0,0,0.16);
+  --hi-top: inset 0 1px 0 rgba(255,255,255,0.85);
+  --inset-well: inset 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: var(--elev-1);
+  --shadow-md: var(--elev-1-hover);
+  --shadow-lg: var(--elev-3);
+  --shadow-glow: none;
+
+  color-scheme: light;
+}

@@ -1,0 +1,2655 @@
+/* ============================================================
+   NEXORA · Screen / Robotic Lab
+   Canvas, component library, pins, wires, inspector.
+   Chrome comes from components/workspace-toolbar/workspace.css
+   ============================================================ */
+
+/* The circuit name is plain text in the title bar, not a control. */
+.rl-titlebar-circuit {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 260px;
+  text-align: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Compact icon-only circuits button. */
+.rl-circuits-btn {
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--radius-xs);
+}
+.rl-circuits-btn .icon { width: 14px; height: 14px; }
+
+/* ---------- Library ------------------------------------------- */
+
+.rl-lib-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  flex: none;
+}
+
+.rl-lib-search .icon { color: var(--accent-2); }
+
+.rl-lib-search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.rl-lib-search kbd {
+  flex: none;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-3);
+}
+
+.rl-cat {
+  padding: 0.6rem 0.5rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.rl-part {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  text-align: left;
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+
+.rl-part:hover {
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateX(2px);
+}
+
+.rl-part:active { cursor: grabbing; }
+
+.rl-part-thumb {
+  /* Big enough that the card's connection nodes and terminal names are
+     legible — the card is a component, not a list icon. */
+  width: 66px;
+  height: 46px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.05);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.rl-part-thumb svg { width: 100%; height: 100%; }
+
+.rl-part b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.2;
+}
+
+.rl-part-body {
+  min-width: 0;
+  display: block;
+}
+
+.rl-part-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Canvas --------------------------------------------- */
+
+.rl-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 500px at 50% 0%, color-mix(in srgb, var(--nx-500) 6%, transparent), transparent 65%),
+    color-mix(in srgb, var(--n-1000) 28%, transparent);
+}
+
+[data-theme="light"] .rl-canvas-wrap {
+  background: color-mix(in srgb, var(--n-100) 70%, transparent);
+}
+
+.rl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: default;
+  outline: none;
+  touch-action: none;
+}
+
+/* `.rl-canvas.mode-wire` used to live here, for the wire-mode toggle that
+   the Smart Rewire button replaced. The mode is gone, so the rule went
+   with it — a dead cursor rule is worse than no rule, because the next
+   reader assumes the mode still exists. */
+.rl-canvas.panning { cursor: grabbing; }
+
+/* Nothing on the canvas is a paragraph. Without this, dragging a part
+   dragged a text selection through the silkscreen labels instead, and
+   the whole board came out highlighted blue. Scoped to the canvas so
+   the sketch editor and the inspector's inputs stay selectable. */
+.rl-canvas,
+.rl-canvas * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+/* Library rows are dragged onto the canvas too, so their labels must
+   not start a selection either. */
+.rl-part,
+.rl-part-thumb,
+.rl-insp-thumb,
+.rl-cat {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+.grid-dot { fill: var(--border-strong); opacity: 0.55; }
+
+.rl-canvas.drop-active { box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* Component group */
+.rl-comp { cursor: grab; }
+.rl-comp.dragging { cursor: grabbing; }
+
+.rl-comp-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2;
+}
+
+.rl-comp.selected .rl-comp-hit {
+  stroke: var(--accent-2);
+  stroke-dasharray: 5 4;
+  fill: color-mix(in srgb, var(--sky-hi) 5%, transparent);
+}
+
+/* Fault Mode must be visible where the learner is wiring, not only after
+   opening the inspector.  The badge is a simulation overlay and does not
+   alter the physical SVG artwork or intercept component interactions. */
+.rl-component-status { pointer-events: none; }
+.rl-fault-badge-ring {
+  fill: var(--red-hi);
+  stroke: var(--n-0);
+  stroke-width: 1.5;
+}
+.rl-fault-badge-mark {
+  fill: none;
+  stroke: var(--n-0);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.rl-comp.is-damaged .rl-comp-hit {
+  stroke: var(--red-hi);
+  stroke-dasharray: 4 3;
+  fill: color-mix(in srgb, var(--red-hi) 8%, transparent);
+}
+
+/* ---------- Component UI layer -----------------------------------------
+   The interface drawn AROUND a physical component: its caption, value /
+   state line, connection nodes and terminal labels. None of this is part
+   of the hardware — a node is a software target, not a washer, pad or
+   rivet, so it carries no metal, no shadow and no colour of its own. The
+   geometry comes from component-ui.js so the canvas and the library tile
+   cannot drift apart. */
+
+.rl-comp-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  fill: var(--text-1);
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Value / state. Lower visual priority than the component, its name or its
+   terminals — it is the last thing that should catch the eye. */
+.rl-comp-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  /* One step lighter than the name and the terminals, so the value never
+     competes with the hardware. --text-3 measured 2.9:1 on the light
+     background, which is below AA for text this small. */
+  fill: var(--text-2);
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Terminal names. Centred on their node's x by component-ui.js, never
+   nudged by hand. */
+.rl-pin-label {
+  /* electrical names — the simulator's technical mono language */
+  font-family: var(--font-mono);
+  font-weight: 500;
+  fill: var(--text-1);
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Connection nodes -------------------------------------------
+   ONE design for every component: circular, flat, light neutral fill, a
+   medium-grey outline, and identical treatment on every part. */
+.rl-pin {
+  fill: var(--n-100);
+  stroke: var(--n-500);
+  stroke-width: 1.4;
+  cursor: crosshair;
+  transition: stroke .12s ease, stroke-width .12s ease;
+}
+
+/* Hover emphasises the outline and adds a focus ring. It never changes the
+   radius: a node that grows would move every label around it. */
+.rl-pin:hover {
+  stroke: var(--text-1);
+  stroke-width: 2;
+}
+
+.rl-pingroup:hover .rl-pin {
+  stroke: var(--text-1);
+  stroke-width: 2;
+}
+
+.rl-pingroup:focus-visible .rl-pin,
+.rl-pin:focus-visible {
+  stroke: var(--accent-2);
+  stroke-width: 2.4;
+}
+
+/* Selected for wiring: the accent on the outline, with a hollow centre so
+   the lead underneath stays visible. */
+.rl-pin.wiring {
+  stroke: var(--accent-2);
+  stroke-width: 2.4;
+  fill: color-mix(in srgb, var(--accent-2) 14%, transparent);
+}
+
+/* Connected: keep the neutral circle, add a thin accent ring.
+   Structural only — present iff a wire lands on this terminal
+   (paintNets). Voltage is shown on the wire itself (.live). */
+.rl-pin.connected {
+  stroke: var(--accent-2);
+  stroke-width: 1.8;
+}
+
+/* Invalid: a warning outline only. The physical lead is never recoloured. */
+.rl-pin.invalid {
+  stroke: var(--red-hi);
+  stroke-width: 2.4;
+  stroke-dasharray: 2.5 2;
+}
+
+.rl-pin-hit { fill: transparent; cursor: crosshair; }
+
+/* ---------- Interactive artwork (declared by the definition) ----------
+   Rendered after the component hit rect, so it sits on top of it and can
+   actually be clicked — the artwork group itself is pointer-events:none. */
+.rl-hotspot {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill var(--dur-fast), stroke var(--dur-fast);
+}
+
+.rl-hotspot:hover,
+.rl-hotspot:focus-visible {
+  fill: color-mix(in srgb, var(--accent) 16%, transparent);
+  stroke: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.rl-hotspot:active {
+  fill: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* ---------- Pin tooltip -----------------------------------------------
+   ONE tooltip for the whole canvas, owned by one piece of state. It is an
+   HTML overlay rather than an SVG <g> so it does not inherit a component's
+   rotation, so it floats above every SVG layer, and so it can be
+   `pointer-events: none` — the pointer can never be trapped inside it,
+   which is what made the old card stick to the canvas. */
+.rl-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-popover);
+  pointer-events: none;              /* never a pointer target */
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--glass-bg-strong, rgba(16, 18, 24, 0.95));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.rl-tip[hidden] { display: none; }
+
+[data-theme="light"] .rl-tip {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 6px 18px rgba(20, 22, 28, 0.16);
+}
+
+.rl-tip-line + .rl-tip-line { margin-top: 2px; }
+
+.rl-tip-line.is-title {
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.rl-tip-line:nth-child(2) { color: var(--text-3); }
+
+/* Wires
+   ----------------------------------------------------------------
+   Routing and stroke widths come from wire-geometry.js, which emits a
+   real `stroke-width` attribute. Everything here is presentation only:
+   nothing in this block decides where a wire goes. */
+.rl-wire {
+  fill: none;
+  stroke-width: 3;               /* fallback; the element carries the real value */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: stroke-width 0.12s ease;
+}
+
+/* Hover: clearer, not louder. The wire keeps its size class; it just
+   gains weight and a halo, so a thin wire does not jump to thick. */
+.rl-wire:hover { filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.32)); }
+
+/* ============================================================
+   Why the wire hit paths live in a SEPARATE, TOP layer
+   ------------------------------------------------------------
+   Paint order and hit order are the same thing in SVG. Wires are drawn
+   BELOW components — deliberately, so a part is never covered by a wire —
+   which also means every `.rl-comp-hit` rectangle is tested BEFORE any
+   wire. A wire from the Uno to an LED spends most of its length over one
+   board or the other, so it was clickable only in the gap between them.
+
+   The measured sweep, before this change: 9 of 21 sample points along a
+   Uno->LED wire actually hit the wire, and the dead span was f=0.05..0.50
+   — the wire's own midpoint was dead centre of the Uno's hit rect.
+
+   So the transparent 16-unit interaction band is drawn again in
+   `#rl-wire-hit-layer`, above everything. The visible stroke stays down
+   in `#rl-wires` where it belongs; only the invisible target moves up.
+   A pointer that lands on the band is routed to the wire by the normal
+   event handlers, because the band carries the same data-wire attribute.
+
+   `pointer-events: stroke` is required, not decorative: a transparent
+   `fill` is still hit-testable, and a wire's fill region is not its
+   stroke. Without this, only the band's fill (the area enclosed by the
+   curve) would take a click, which for a mostly-flat wire is nothing.
+   ============================================================ */
+.rl-wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+/* The interaction band must stay finger-sized even when the user zooms
+   out, or a wire becomes untappable at 50%. This counter-scales the hit
+   path against the viewport zoom. */
+.rl-canvas[data-zoomed="out"] .rl-wire-hit { vector-effect: non-scaling-stroke; }
+
+/* A wire that runs pin-to-pin along one header: straight, no belly, so
+   it reads as a soldered link rather than a looped jumper. */
+.rl-wire-straight { stroke-linejoin: round; }
+
+.rl-wire.live { filter: drop-shadow(0 0 4px currentColor); }
+
+/* Other wires on the same electrical node as the selected one. */
+.rl-wire.net-hi {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+/* THE SELECTED WIRE. Selection is carried by more than colour — the
+   brief is explicit that colour alone must not be the signal, and it
+   also has to read in both themes. Outline + travel-dash + two dots at
+   the ends, all drawn in the accent, independent of the wire's own
+   colour. */
+.rl-wire.is-selected {
+  stroke-width: 5;
+  paint-order: stroke;
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 70%, transparent));
+  stroke-dasharray: 7 5;
+  animation: rl-wire-march 1.1s linear infinite;
+}
+
+@keyframes rl-wire-march {
+  to { stroke-dashoffset: -12; }
+}
+
+/* Respect a user who has asked for less motion: keep the selection
+   obvious, drop the animation. */
+@media (prefers-reduced-motion: reduce) {
+  .rl-wire.is-selected { animation: none; stroke-dasharray: none; }
+}
+
+.rl-ghost-wire {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* ---- wire decoration layer (above components) ------------------- */
+
+/* The sleeve is the heat-shrink collar over a terminal: decoration, not a
+   target. It sits in the decoration layer ABOVE the components, so if it
+   took the pointer it would steal the first ~15 units of every wire — and
+   at f=0 of the wire sweep the topmost element was exactly this path. */
+.rl-sleeve {
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+/* A junction dot means "these terminals are electrically the same
+   node". It is drawn only where that is true. */
+.rl-junction {
+  fill: var(--text-1);
+  stroke: var(--bg-page);
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+
+/* Ring shown around the terminal a wire would snap to. */
+.rl-snap-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+  animation: rl-snap-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes rl-snap-pulse {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+/* Grab handles on the ends of the selected wire. Large enough to hit
+   with a thumb: 6.5 canvas units of radius is ~13 units across. */
+.rl-endpoint-handle {
+  fill: var(--accent);
+  stroke: var(--bg-page);
+  stroke-width: 2;
+  cursor: grab;
+}
+
+.rl-endpoint-handle:hover { fill: var(--accent-2); }
+.rl-canvas.re-routing { cursor: grabbing; }
+.rl-canvas.re-routing .rl-endpoint-handle { cursor: grabbing; }
+
+/* ---- wire inspector -------------------------------------------- */
+
+.rl-insp-head-wire { align-items: center; }
+
+.rl-wire-chip {
+  flex: none;
+  width: 34px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+/* Preset swatches. Wrapped, not scrolled, so every colour is reachable
+   without a horizontal gesture on touch. */
+.rl-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.rl-sw {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--sw);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.rl-sw:hover { transform: scale(1.1); }
+
+/* Selected swatch: ring + checkmark-free halo. Deliberately not just a
+   border colour change, so it survives a low-contrast palette. */
+.rl-sw.is-on {
+  box-shadow: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent);
+  transform: scale(1.06);
+}
+
+.rl-sw-custom {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-strong);
+  overflow: hidden;
+  cursor: pointer;
+  background:
+    conic-gradient(#e5484d, #f5c451, #39d353, #3b82f6, #8b5cf6, #e5484d);
+}
+
+.rl-sw-custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.rl-seg-group {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rl-seg {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.rl-seg + .rl-seg { border-left: 1px solid var(--border-strong); }
+.rl-seg:hover { background: rgba(255, 255, 255, 0.06); }
+
+.rl-seg.is-on {
+  background: var(--accent);
+  color: var(--bg-page);
+  font-weight: 600;
+}
+
+.rl-wire-ends b.warn { color: var(--warning); }
+
+/* Explanatory body copy. Uses --text-2, not --text-3: this is a sentence the
+   user is meant to read, and in light theme the third text step lands at
+   3.26:1 on white — under the 4.5:1 WCAG AA body threshold. The second text
+   step measures 5.07:1 on white and 4.66:1 on the page tint.
+   (Token names, not literal values: a hex in a comment is still a hex to the
+   foundation audit, and the numbers are what matter.) */
+.rl-insp-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.rl-insp-actions { margin-top: 0.75rem; }
+.rl-insp-actions .ws-btn { width: 100%; justify-content: center; }
+
+[data-theme="light"] .rl-junction { stroke: #ffffff; }
+[data-theme="light"] .rl-endpoint-handle { stroke: #ffffff; }
+[data-theme="light"] .rl-sleeve { stroke: rgba(0, 0, 0, 0.3); }
+[data-theme="light"] .rl-seg:hover { background: rgba(0, 0, 0, 0.05); }
+[data-theme="light"] .rl-wire:hover { filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.28)); }
+
+/* Placeholder-scale copy inside the Inspector. The note above was the worst
+   offender; the same near-white-tint problem applies to the other lines that
+   sit on --text-3 in light theme. Scoped to the panel, not the role token:
+   --text-3 is correct for de-emphasised mono metadata elsewhere, and changing
+   it globally is not this task's business.
+
+   Target is #rl-inspector (an id, on .ws-side-body). There is no
+   .rl-inspector class — writing one silently does nothing. Measured after:
+   identity label 5.07, edu body 5.07, insp desc 5.07 (were all 3.26). */
+[data-theme="light"] #rl-inspector .rl-insp-note,
+[data-theme="light"] #rl-inspector .rl-insp-desc,
+[data-theme="light"] #rl-inspector .rl-edu p,
+[data-theme="light"] #rl-inspector .rl-insp-identity span { color: var(--text-2); }
+
+.rl-marquee {
+  fill: color-mix(in srgb, var(--nx-500) 12%, transparent);
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+/* Parts inside the selection box preview the pending selection. */
+.rl-comp.marquee-hint .rl-comp-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+}
+
+/* ---------- Serial input ------------------------------------- */
+
+.rl-serial-send {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex: none;
+  padding: 0.35rem 0.5rem;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.rl-serial-send .icon { color: var(--accent-2); flex: none; }
+
+/* `.ws-mini` is a 26 px square icon button; this one carries a label. */
+.rl-serial-send .ws-mini {
+  width: auto;
+  flex: none;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-2);
+}
+
+.rl-serial-send .ws-mini:hover { color: var(--text-1); border-color: var(--border-strong); }
+
+.rl-serial-send input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.ws-pane[data-pane="serial"] {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ws-pane[data-pane="serial"].is-active { display: flex; }
+
+.ws-pane[data-pane="serial"] #rl-serial { flex: 1; min-height: 0; }
+
+/* ---------- Example circuits -------------------------------- */
+
+.rl-drawer.rl-examples { width: min(360px, 92vw); }
+.rl-examples-note {
+  margin: 0 0 0.5rem;
+  padding: 0 0.4rem;
+  color: var(--text-3);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.rl-example {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.55rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+
+.rl-example:hover {
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateX(2px);
+}
+
+.rl-example b {
+  display: block;
+  color: var(--text-1);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+}
+
+.rl-example span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-3);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+/* Component internal text classes (used by the SVG defs) */
+.pcb-lbl { font-family: var(--font-mono); font-size: 7.5px; fill: #dbe7ea; }
+.pcb-mini { font-family: var(--font-mono); font-size: 7px; fill: #a9c3c9; }
+.pcb-chip { font-family: var(--font-mono); font-size: 8px; fill: #98a3ad; }
+.pcb-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; fill: #e6f3f5; letter-spacing: 1px; }
+/* Secondary silkscreen line under the board name, and the tiny PCB
+   reference designators (U1, U3, X1 …) the real board prints next to
+   each part. Both are sized so they never compete with pin names. */
+.pcb-name-sm { font-family: var(--font-display); font-size: 9.5px; font-weight: 700; fill: #d7ebee; letter-spacing: 2.6px; }
+.pcb-ref { font-family: var(--font-mono); font-size: 5.4px; fill: #8fb4bb; }
+/* Chip part markings on the Nano. The board is only 45 mm long, so its
+   package text has to be smaller than the Uno's to stay inside the body. */
+.pcb-nano-chip { font-family: var(--font-mono); font-size: 4.6px; fill: #98a3ad; letter-spacing: .1px; }
+.pcb-nano-title { font-family: var(--font-display); font-size: 8px; font-weight: 700; fill: #d7ebee; letter-spacing: 1.6px; }
+/* Package markings on the Mega. Its MCU is a TQFP-100, so the part text has
+   more room than on the Nano but still has to stay inside an 88 px body. */
+.pcb-mega-chip { font-family: var(--font-mono); font-size: 5.2px; fill: #98a3ad; letter-spacing: .1px; }
+/* The Uno spaces its pins at the real 2.54 mm header pitch, which is
+   tighter than any other part here. Its pin names therefore use a
+   smaller face than .pcb-lbl — sized to the same fraction of the board
+   that the real silkscreen uses, so neighbours still clear each other. */
+.pv-uno .pv-pin-label { font-size: 6px; }
+.cmp-lbl { font-family: var(--font-mono); font-size: 9px; fill: var(--text-2); }
+.cmp-mini { font-family: var(--font-mono); font-size: 8px; fill: var(--text-3); }
+.cmp-val { font-family: var(--font-mono); font-size: 9px; fill: var(--text-2); }
+.bb-mini { font-family: var(--font-mono); font-size: 7px; fill: #8a8578; }
+.bb-sign { font-family: var(--font-mono); font-size: 10px; font-weight: 700; }
+.bb-sign.pos { fill: #d24b52; }
+.bb-sign.neg { fill: #3b6fd4; }
+.lcd-txt { font-family: var(--font-mono); font-size: 12px; fill: #06210f; letter-spacing: 1px; }
+
+/* Floating hint */
+.rl-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  box-shadow: var(--depth), var(--glass-edge);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-3);
+  pointer-events: none;
+  white-space: nowrap;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rl-hint kbd {
+  padding: 0.05rem 0.3rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-1);
+}
+
+/* ---------- Inspector -------------------------------------------- */
+
+.rl-insp-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.2rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.7rem;
+}
+
+.rl-insp-thumb {
+  width: 52px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.rl-insp-thumb svg { width: 100%; height: 100%; }
+
+.rl-insp-head b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-1);
+}
+
+.rl-insp-head span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+}
+
+.rl-prop {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.85rem;
+}
+
+.rl-prop label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rl-prop label .v { color: var(--accent-2); }
+
+.rl-prop select,
+.rl-prop input[type="number"] {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.06);
+  border: 0;
+  border-radius: var(--radius-xs);
+  outline: none;
+}
+
+.rl-prop input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.rl-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.rl-toggle input { accent-color: var(--accent); }
+
+.rl-insp-info {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.rl-insp-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.rl-insp-info div b {
+  color: var(--text-2);
+  font-weight: 500;
+  text-align: right;
+}
+
+.rl-insp-desc {
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--text-3);
+  margin-bottom: 0.8rem;
+}
+
+.rl-pin-list {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.7rem;
+}
+
+.rl-pin-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+}
+
+.rl-pin-row .dotp {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.rl-pin-row .st-v {
+  margin-left: auto;
+  color: var(--accent-2);
+}
+
+/* Wired far end(s): dimmer than the live value, elided rather than
+   wrapped, so one crowded row cannot stretch the panel. */
+.rl-pin-row .st-peer {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-3);
+  font-size: 0.62rem;
+}
+
+/* Live values read in the accent mono; the "—" for an unsolved pin
+   stays quiet so it never poses as a reading. */
+.rl-pin-row .st-v { color: var(--accent-text); }
+.rl-pin-row .st-v.is-na { color: var(--text-3); }
+
+/* ---------- Inspector cards --------------------------------------
+   The component inspector is a stack of cards: overview, properties,
+   pins, specifications, learn, links, legend. The wire inspector
+   below keeps its original structure and inherits these surfaces
+   where the class names overlap. Everything is role tokens, so both
+   themes hold. */
+#rl-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rl-insp-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.8rem;
+  box-shadow: var(--shadow-sm);
+  flex: none;
+}
+
+.rl-insp-card-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+
+/* Overview: artwork on top, name + pills, description, identity rows. */
+.rl-insp-photo {
+  display: grid;
+  place-items: center;
+  height: 110px;
+  margin-bottom: 0.7rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-2) 65%, transparent);
+  overflow: hidden;
+}
+
+.rl-insp-photo svg { max-width: 100%; max-height: 100%; }
+
+.rl-insp-title b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+
+.rl-insp-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+
+.rl-pill {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.rl-pill-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+
+.rl-insp-card .rl-insp-desc { margin: 0.6rem 0; }
+
+.rl-insp-card .rl-insp-identity {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+.rl-insp-identity > div {
+  display: grid;
+  grid-template-columns: 16px auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 0.74rem;
+}
+
+.rl-insp-identity > div .icon { width: 14px; height: 14px; margin-top: 0.15rem; color: var(--text-3); }
+
+.rl-insp-identity > div span { color: var(--text-1); font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+
+.rl-insp-identity > div b { color: var(--text-2); font-weight: 500; text-align: right; min-width: 0; overflow-wrap: anywhere; word-break: break-word; line-height: 1.45; }
+
+/* Pin families: titled groups, divided like the spec table. */
+.rl-pin-group + .rl-pin-group {
+  margin-top: 0.7rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+}
+
+.rl-pin-group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.rl-pin-group-title .dotp { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+/* Specifications read as a table: icon + label, value right. */
+.rl-insp-card .rl-insp-info { margin-top: 0; padding-top: 0; border-top: 0; }
+
+.rl-insp-card .rl-insp-info div {
+  display: grid;
+  grid-template-columns: 16px minmax(96px, 0.9fr) 1.1fr;
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.74rem;
+}
+
+.rl-insp-card .rl-insp-info div:last-child { border-bottom: 0; }
+
+.rl-insp-card .rl-insp-info .icon { width: 14px; height: 14px; margin-top: 0.1rem; color: var(--text-3); }
+
+.rl-insp-card .rl-insp-info span { color: var(--text-1); font-weight: 500; }
+
+.rl-insp-card .rl-insp-info b { color: var(--text-2); font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+
+.rl-insp-card .rl-insp-info .is-damage b { color: var(--danger-text); font-weight: 600; }
+
+/* Learn card: the details keep their behaviour, lose the outer dividers. */
+.rl-insp-card .rl-edu { margin-top: 0; border-top: 0; padding-top: 0; }
+
+/* Links stretch full width in the narrow pane. */
+.rl-insp-links .ws-btn { flex: 1 1 auto; justify-content: center; }
+
+/* Legend for the pin family colours. */
+.rl-insp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.64rem;
+  color: var(--text-2);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  flex: none;
+}
+
+.rl-insp-legend > .icon { width: 15px; height: 15px; color: var(--accent-text); }
+
+.rl-insp-legend .lg { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+
+.rl-insp-legend .dotp { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+/* Inside the pins card the legend sits under the title, so it needs
+   breathing room before the first pin group. */
+.rl-insp-card .rl-insp-legend { margin-bottom: 0.65rem; }
+
+/* ---------- Inspector empty state ------------------------------- */
+.rl-insp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: 1rem 0.6rem;
+  flex: none;
+}
+
+.rl-insp-empty-art {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.rl-insp-empty-art svg { width: 66px; height: 66px; }
+.rl-insp-empty-art .art-chip { fill: none; stroke: var(--accent); stroke-width: 4; }
+.rl-insp-empty-art .art-pins { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.rl-insp-empty-art .art-spark { fill: var(--accent-text); opacity: 0.5; }
+
+.rl-insp-empty > b {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+
+.rl-insp-empty > p {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.rl-insp-empty-card {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.8rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rl-insp-empty-card > div {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  text-align: left;
+}
+
+.rl-insp-empty-card > div + div { border-top: 1px solid var(--border); }
+
+.rl-insp-empty-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.rl-insp-empty-tile .icon { width: 18px; height: 18px; }
+
+.rl-insp-empty-tile.is-blue { background: var(--info-soft); color: var(--info-text); box-shadow: inset 0 0 0 1px var(--info-border); }
+.rl-insp-empty-tile.is-green { background: var(--success-soft); color: var(--success-text); box-shadow: inset 0 0 0 1px var(--success-border); }
+.rl-insp-empty-tile.is-purple { background: var(--accent-soft); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-border); }
+
+.rl-insp-empty-card > div > span:last-child { display: grid; gap: 0.1rem; min-width: 0; }
+.rl-insp-empty-card b { font-size: 0.8rem; color: var(--text-1); }
+.rl-insp-empty-card small { font-size: 0.7rem; color: var(--text-2); line-height: 1.4; }
+
+.rl-insp-empty-tip { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.2rem; }
+.rl-insp-empty-tip > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--achievement-soft);
+  color: var(--achievement-text);
+  box-shadow: inset 0 0 0 1px var(--achievement-border);
+}
+.rl-insp-empty-tip > span .icon { width: 15px; height: 15px; }
+.rl-insp-empty-tip p { margin: 0; font-size: 0.76rem; color: var(--text-2); }
+.rl-insp-empty-tip b { color: var(--text-1); }
+
+/* ---------- Checks panel ------------------------------------------ */
+
+.rl-checks {
+  height: 100%;
+  overflow: auto;
+  padding: 0.6rem;
+}
+
+.rl-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  margin-bottom: 0.35rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.rl-check .icon { flex: none; margin-top: 0.15rem; }
+.rl-check.error { color: var(--danger); }
+.rl-check.warn { color: var(--warning); }
+.rl-check.ok { color: var(--success); }
+
+/* ---------- Circuits drawer ---------------------------------------- */
+
+/* The entrance animation must END in the centering offset: the shared
+   refresh-item keyframe ends in `transform: none`, which (with fill
+   mode `both`) permanently overrides translate(-50%,-50%) and leaves
+   the drawer hanging off the bottom-right instead of centred. */
+@keyframes rl-drawer-in {
+  from { opacity: 0; transform: translate(-50%, -46%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+.rl-drawer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-popover);
+  width: min(340px, 90vw);
+  max-height: min(70dvh, 440px);
+  overflow-y: auto;
+  padding: 0.8rem;
+  border-radius: 16px;
+  background: var(--bg-elevated, var(--surface));
+  border: 1px solid var(--border-strong, var(--border));
+  box-shadow: var(--shadow-lg);
+  animation: rl-drawer-in 0.25s var(--ease-out) both;
+}
+
+.rl-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.2rem 0.2rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.5rem;
+  color: var(--text-1);
+  font-family: var(--font-display);
+}
+
+.rl-drawer-head b { font-size: 0.92rem; font-weight: 700; letter-spacing: -0.01em; }
+
+.rl-circuit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.rl-circuit-row:hover { background: var(--hover-fill-strong); }
+.rl-circuit-row.is-active { background: var(--accent-soft); border-color: var(--accent-border); }
+
+.rl-circuit-row .nm {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.84rem;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rl-circuit-row .mono {
+  font-size: 0.62rem;
+  color: var(--text-3);
+}
+
+/* ---------- Responsive -------------------------------------------- */
+
+@media (max-width: 900px) {
+  .rl-titlebar-circuit { max-width: 140px; }
+
+  .ws[data-view="editor"] .ws-side.right,
+  .ws[data-view="panel"] .ws-side.right { display: none; }
+
+  .ws[data-view="side"] .ws-side.right { display: none; }
+
+  .rl-hint { font-size: 0.6rem; }
+}
+
+/* ---------- Component library metadata / favorites ---------------- */
+.rl-lib-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.5rem 0.35rem;
+}
+
+.rl-lib-tools select {
+  min-width: 0;
+  flex: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding: 0.36rem 1.6rem 0.36rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.05);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 0.8em;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  outline: none;
+}
+
+/* Page-rendered library dropdown: the visible button keeps the old
+   select's look; its option list is an in-panel popup (same pattern as
+   the Mentor lesson picker) so it works in element-fullscreen, where
+   native select popups break. */
+.rl-lib-filterwrap { position: relative; flex: 1; min-width: 0; }
+.rl-lib-select {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.36rem 1.6rem 0.36rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background-color: rgba(255, 255, 255, 0.05);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8a94' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 0.8em;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  text-align: left;
+  cursor: pointer;
+}
+.rl-lib-select:hover { border-color: var(--border-strong); color: var(--text-1); }
+.rl-lib-select:focus-visible { outline: 2px solid var(--accent, #6a63ff); outline-offset: 2px; }
+.rl-lib-select > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rl-lib-options {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: grid;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+}
+.rl-lib-options[hidden] { display: none; }
+.rl-lib-group {
+  padding: 0.35rem 0.5rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.rl-lib-option {
+  display: block;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-align: left;
+  cursor: pointer;
+}
+.rl-lib-option:hover { background: var(--hover-fill-strong); color: var(--text-1); }
+.rl-lib-option.is-on { color: var(--accent-text); background: var(--accent-soft); }
+.rl-lib-option:focus-visible { outline: 2px solid var(--accent, #6a63ff); outline-offset: -2px; }
+
+.rl-lib-tools .mono {
+  font-size: 0.55rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.rl-part { position: relative; padding-right: 2rem; }
+.rl-part > span:nth-child(2) { min-width: 0; flex: 1; }
+.rl-part .rl-part-meta {
+  display: block;
+  margin-top: 0.13rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rl-fav {
+  position: absolute;
+  top: 0.32rem;
+  right: 0.3rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.rl-fav:hover { background: rgba(255,255,255,.08); color: var(--text-1); }
+.rl-fav.is-on { color: var(--warning); }
+.rl-fav .icon { width: 1rem; height: 1rem; }
+
+.rl-edu {
+  margin-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.65rem;
+}
+.rl-edu details {
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  padding: 0.35rem 0;
+}
+.rl-edu summary {
+  cursor: pointer;
+  color: var(--text-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.rl-edu p {
+  margin: 0.35rem 0 0.2rem;
+  color: var(--text-3);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+.rl-insp-links { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.65rem; }
+.rl-insp-links a { text-decoration: none; }
+
+.rl-drawer-actions { display: flex; align-items: center; gap: 0.25rem; }
+.rl-drawer-actions .ws-mini { width: auto; padding-inline: 0.45rem; font-size: 0.62rem; }
+
+/* ============================================================
+   Inspector | Chat | Mentor tabs
+   Icon + label tabs with an underline active state. The Ask button
+   switches to Chat, which hosts the lab's embedded AI panel, and the
+   Mentor tab hosts the step-by-step teacher in its own pane.
+   ============================================================ */
+.rl-side-tabs {
+  gap: 0.2rem;
+  padding: 0.35rem 0.4rem 0;
+  justify-content: flex-start;
+}
+
+.rl-side-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem 0.65rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-3);
+  transition: color var(--dur-fast);
+}
+
+.rl-side-tab .icon { width: 19px; height: 19px; flex: none; }
+
+.rl-side-tab:hover {
+  color: var(--text-1);
+  background: none;
+}
+
+.rl-side-tab.is-active {
+  color: var(--accent-text);
+  background: none;
+}
+
+.rl-side-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+/* ============================================================
+   Ask split button — the main half asks, the chevron opens a
+   two-item menu. Both items dispatch to real controls through
+   dispatchItem/openAction, so this adds no behaviour.
+   ============================================================ */
+.rl-ask-split { position: relative; display: inline-flex; }
+.rl-ask-split #rl-ask {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+.rl-ask-split .rl-ask-chevron {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding-inline: 0.45rem;
+}
+.rl-ask-split .rl-ask-chevron .icon { width: 0.85em; height: 0.85em; }
+.rl-ask-split .rl-menu-panel { top: calc(100% + 6px); left: auto; right: 0; min-width: 210px; }
+.rl-ask-split .rl-menu-panel[hidden] { display: none; }
+
+/* ============================================================
+   Floating canvas toolbar — a FRONT END over the controls that
+   already exist (same contract as the menubar). Only features
+   with live handlers appear here.
+   ============================================================ */
+.rl-toolbar {
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100% - 1.2rem);
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: none;
+}
+.rl-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgb(0 0 0 / 0.18));
+  pointer-events: auto;
+}
+.rl-toolbar-group button {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding-inline: 0.3rem;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.rl-toolbar-group button:hover { background: var(--hover-fill-strong); color: var(--text-1); }
+.rl-toolbar-group button .icon { width: 16px; height: 16px; }
+.rl-toolbar-group button.is-on { color: var(--accent-text); background: var(--accent-soft); }
+.rl-toolbar-zoom {
+  min-width: 3.2em;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-2);
+}
+
+/* ============================================================
+   Bottom panel tabs — uppercase pill active state. Scoped to
+   #rl-bottom so other .ws-ptab strips keep the shared look.
+   ============================================================ */
+#rl-bottom .ws-ptab {
+  border: 0;
+  background: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#rl-bottom .ws-ptab.is-active {
+  background: var(--accent-soft);
+  border-radius: var(--radius-full);
+}
+#rl-bottom .ws-ptab:hover { background: var(--hover-fill-strong); }
+#rl-bottom .ws-ptab.is-active:hover { background: var(--accent-soft); }
+.robotic-lab .ws-bottom.is-hidden { display: none; }
+
+/* The panel body must not scroll as a whole when chat is inside it: the
+   dock manages its own scrolling (transcript + composer). */
+.rl-chat-host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rl-chat-host[hidden] { display: none; }
+
+/* ============================================================
+   Menu bar + dialog
+   A professional application menu bar replaces the crowded button
+   toolbar. Only Run stays prominent; Pause/Step/Stop appear beside it
+   while a simulation is live. Every menu item dispatches a click on a
+   real control, so the visual change is the whole change.
+   ============================================================ */
+.rl-topbar {
+  position: relative;
+  gap: 0.4rem;
+  padding-block: 0.3rem;
+}
+
+.rl-menubar {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.rl-menu { position: relative; }
+
+.rl-menu-btn {
+  padding: 0.34rem 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  color: var(--text-2);
+  border-radius: var(--radius-xs);
+  transition: color var(--dur-fast), background var(--dur-fast);
+}
+
+.rl-menu-btn:hover,
+.rl-menu-btn.is-open {
+  color: var(--text-1);
+  background: var(--hover-fill-strong);
+}
+
+.rl-menu-panel {
+  max-width: calc(100vw - 16px);
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: var(--z-flyout);
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg, 0 12px 32px rgb(0 0 0 / 0.18)), 0 0 0 1px rgb(0 0 0 / 0.08);
+  display: grid;
+  gap: 2px;
+}
+
+.rl-menu-panel[hidden] { display: none; }
+
+.rl-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-2);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+
+.rl-menu-item:disabled { opacity: 0.45; cursor: default; }
+.rl-menu-item:disabled:hover { background: none; color: var(--text-3); }
+.rl-menu-item:hover { color: var(--text-1); background: var(--hover-fill-strong); }
+.rl-menu-item:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: -2px; background: var(--hover-fill-strong); }
+
+.rl-menu-item kbd {
+  flex: none;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-3);
+}
+
+/* A toggle item reflects the real control's state — read from the control,
+   never tracked separately. */
+.rl-menu-item[role="menuitemcheckbox"]::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+
+.rl-menu-item[role="menuitemcheckbox"].is-on::before {
+  background: var(--accent-text);
+  border-color: var(--accent-text);
+}
+
+.rl-menu-sep {
+  height: 1px;
+  margin: 0.25rem 0.3rem;
+  background: var(--border);
+}
+
+.rl-zoom { display: flex; align-items: center; gap: 0.2rem; }
+.rl-run-cluster { display: flex; align-items: center; gap: 0.3rem; }
+
+/* ---------- Run / Stop button ----------
+   Fixed geometry: "Stop" is wider than "Run", so without a minimum width
+   the whole cluster jumps every time a simulation starts. The minimum fits
+   the wider label and the shorter one centers in the same box, so the
+   toggle never moves its neighbours.
+
+   No inset top highlight: the shared --hi-top hairline reads as a white
+   line across the top edge of a filled button (stark in light theme), so
+   the filled states below deliberately omit it and keep only the success
+   glow. The toggle itself (Run <-> Stop, icon swap, aria-label) lives in
+   setSimState() and is untouched. Scoped to #rl-run so Code Lab keeps its
+   own button finish. */
+#rl-run {
+  min-width: 5.25rem;
+  justify-content: center;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--success) 35%, transparent);
+}
+#rl-run:hover {
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--success) 50%, transparent);
+}
+#rl-run:active {
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--success) 35%, transparent);
+}
+[data-theme="light"] #rl-run {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--success) 30%, transparent);
+}
+[data-theme="light"] #rl-run:hover {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--success) 45%, transparent);
+}
+
+/* The legacy controls stay in the DOM for their handlers and shortcuts. */
+.rl-legacy-controls { display: none; }
+
+/* ---------- dialog ----------
+   FIXED, not absolute. The backdrop is appended to the Lab root, and the Lab
+   root is not a positioned ancestor — an absolutely-positioned backdrop
+   resolved against whatever ancestor happened to be positioned (or the
+   document), so the dialog could open somewhere other than the middle of the
+   window: below the fold on a long page, or off-centre after a scroll.
+   `fixed` centres it in the viewport no matter where the Lab sits in the
+   page, which is what a modal dialog means. */
+/* Dialogs anchor to the lab root (absolute), never the viewport
+   (fixed): fixed popups are the only surfaces that fail inside
+   element-fullscreen on some engines, while absolute ones paint in
+   every mode. The root above is positioned, so centering holds in
+   normal and fullscreen alike. */
+.rl-dialog-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-dialog-top);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.rl-dialog {
+  width: min(420px, 100%);
+  max-height: min(calc(100dvh - 48px), 520px, 100%);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-strong, var(--border));
+  border-radius: 16px;
+  background: var(--bg-elevated, var(--surface));
+  box-shadow: var(--shadow-lg, 0 18px 48px rgb(0 0 0 / 0.28)), 0 0 0 1px rgb(0 0 0 / 0.08);
+  overflow: hidden;
+}
+
+.rl-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.rl-dialog-head b {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+
+.rl-dialog-head .ws-mini {
+  width: auto;
+  padding-inline: 0.65rem;
+  font-size: 0.72rem;
+}
+/* Hero header for the shortcuts sheet: tile + title + subtitle on the left,
+   the square X on the right. */
+.rl-dialog-head-hero {
+  align-items: center; gap: 0.65rem; padding: 0.7rem 0.85rem;
+}
+.rl-dialog-head-hero .rl-about-tile { width: 34px; height: 34px; border-radius: 10px; }
+.rl-dialog-head-hero .rl-about-tile .icon { width: 18px; height: 18px; }
+.rl-dialog-head-hero .rl-about-titles b { font-size: 1rem; }
+.rl-dialog-head-hero .rl-about-titles > span { font-size: 0.75rem; }
+.rl-sc-x {
+  flex: none; display: grid; place-items: center;
+  width: 34px; height: 34px; margin-left: auto; padding: 0;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elevated); color: var(--text-2); cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.rl-sc-x:hover { background: var(--surface-2); color: var(--text-1); border-color: var(--text-3); }
+.rl-sc-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rl-sc-x .icon { width: 17px; height: 17px; }
+/* "Esc to close" hint ahead of the hero X. The hint takes the free space so
+   the X keeps its square without an auto margin of its own. */
+.rl-dialog-head-hero .rl-sc-escape {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.75rem; color: var(--text-3); white-space: nowrap;
+}
+.rl-dialog-head-hero .rl-sc-escape + .rl-sc-x { margin-left: 0; }
+
+.rl-dialog-body {
+  min-height: 0;
+  padding: 0.75rem 0.85rem;
+  overflow: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.rl-dialog-lead { margin: 0 0 0.5rem; font-weight: 650; color: var(--text-1); }
+.rl-dialog-body p { margin: 0 0 0.6rem; }
+.rl-dialog-body .input { min-height: 40px; padding: 0.5rem 0.65rem; font-size: 0.8rem; }
+.rl-dialog-body .ws-btn { min-height: 34px; padding: 0.4rem 0.65rem; font-size: 0.76rem; }
+.rl-dialog-body .rl-command-item { justify-content: flex-start; text-align: left; }
+
+.rl-dialog-table { width: 100%; border-collapse: collapse; }
+.rl-dialog-table td { padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+.rl-dialog-table td:last-child { text-align: right; color: var(--text-1); font-family: var(--font-mono); }
+
+.rl-dialog-list { display: grid; gap: 0.3rem; }
+.rl-dialog-row { display: flex; align-items: baseline; gap: 0.7rem; }
+.rl-dialog-row kbd {
+  flex: 0 0 11rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-1);
+}
+
+/* ---------- About windows (Robotic Lab + Code Lab) -----------------
+   Wide two-column product sheet. Every fact is sourced from the product
+   itself — version follows the account-screen convention, company and
+   developer are stated, and the feature rows mirror the registry, README
+   and offline-store wording already in the build. Nothing invented. */
+.rl-dialog-wide { width: min(620px, 100%); max-height: min(80dvh, 560px, 100%); }
+.rl-about { display: grid; gap: 0.65rem; }
+.rl-about-head { display: flex; align-items: center; gap: 0.65rem; }
+.rl-about-tile {
+  flex: none; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--accent); color: var(--accent-on);
+  box-shadow: 0 8px 20px -12px var(--accent-glow);
+}
+.rl-about-tile .icon { width: 21px; height: 21px; }
+.rl-about-titles { display: grid; gap: 0.15rem; min-width: 0; }
+.rl-about-titles b {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+  letter-spacing: -0.02em; color: var(--text-1);
+}
+.rl-about-titles > span { font-size: 0.76rem; color: var(--text-2); }
+.rl-about-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+.rl-about-ver {
+  font-family: var(--font-mono); font-size: 0.7rem; padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-full); background: var(--accent-soft);
+  border: 1px solid var(--accent-border); color: var(--accent-text);
+}
+.rl-about-beta {
+  display: inline-flex; align-items: center; gap: 0.28rem;
+  font-size: 0.7rem; font-weight: 600; padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-full); background: var(--warning-soft, var(--accent-soft));
+  border: 1px solid var(--warning-border, var(--accent-border));
+  color: var(--warning-text, var(--accent-text));
+}
+.rl-about-beta .icon { width: 13px; height: 13px; }
+.rl-about-cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.65rem; }
+.rl-about-sec {
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.65rem 0.7rem; background: var(--bg-elevated); min-width: 0;
+}
+.rl-about-sec h4 {
+  display: flex; align-items: center; gap: 0.45rem;
+  margin: 0 0 0.5rem; font-size: 0.86rem; font-weight: 700; color: var(--text-1);
+}
+.rl-about-sec h4 .icon { width: 17px; height: 17px; color: var(--accent-text); }
+.rl-about-sec p { margin: 0 0 0.5rem; font-size: 0.78rem; line-height: 1.6; color: var(--text-2); }
+.rl-about-sec p:last-child { margin-bottom: 0; }
+.rl-about-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.rl-about-list li {
+  display: flex; align-items: center; gap: 0.55rem;
+  padding: 0.32rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.78rem; color: var(--text-2);
+}
+.rl-about-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.rl-about-list li:first-child { padding-top: 0; }
+.rl-about-list .icon { flex: none; width: 16px; height: 16px; color: var(--text-3); }
+.rl-about-ai {
+  display: flex; gap: 0.55rem; align-items: flex-start;
+  margin-top: 0.5rem; padding: 0.5rem 0.6rem; border-radius: 10px;
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  font-size: 0.77rem; line-height: 1.55; color: var(--accent-text);
+}
+.rl-about-ai .icon { flex: none; width: 16px; height: 16px; margin-top: 0.1rem; }
+.rl-about-id {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.35rem 0; border-bottom: 1px solid var(--border);
+}
+.rl-about-id:last-child { border-bottom: 0; padding-bottom: 0; }
+.rl-about-id:first-child { padding-top: 0; }
+.rl-about-who { display: grid; gap: 0.08rem; min-width: 0; }
+.rl-about-id b { font-size: 0.79rem; color: var(--text-1); }
+.rl-about-id small { font-size: 0.73rem; color: var(--text-2); overflow-wrap: anywhere; }
+.rl-about-id small em { font-style: normal; color: var(--text-1); font-weight: 550; }
+/* The portfolio is a square icon button at the row's right edge, not a
+   text link: the row already names the person, so repeating the address
+   would only add noise. `margin-left:auto` pins it right regardless of how
+   long the name is, and the fixed box + flex:none keeps it a true square at
+   any text length. */
+.rl-about-link {
+  flex: none; display: grid; place-items: center;
+  width: 30px; height: 30px; margin-left: auto;
+  border: 1px solid var(--accent-border); border-radius: 9px;
+  background: var(--accent-soft); color: var(--accent-text);
+  text-decoration: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.rl-about-link:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
+.rl-about-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rl-about-link .icon { width: 15px; height: 15px; }
+.rl-about-note {
+  margin: 0.7rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--border);
+  font-size: 0.73rem; line-height: 1.5; color: var(--text-3);
+}
+.rl-about-idtile {
+  flex: none; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 11px;
+  background: var(--accent-soft); color: var(--accent-text);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.rl-about-idtile .icon { width: 18px; height: 18px; }
+.rl-about-privacy {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  padding: 0.5rem 0.65rem; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.76rem; line-height: 1.55; color: var(--text-2);
+}
+.rl-about-privacy .icon { flex: none; width: 17px; height: 17px; margin-top: 0.1rem; color: var(--text-3); }
+.rl-about-privacy b { color: var(--text-1); margin-right: 0.4rem; }
+
+/* ---------- Keyboard shortcuts sheet -------------------------------
+   A searchable, filterable table of the lab's REAL key bindings. Every
+   row is data (`SHORTCUTS`), so the sheet and the handler cannot drift:
+   search and the category chips only ever filter that same list. */
+.rl-sc { display: grid; gap: 0.65rem; }
+.rl-sc-tools { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.rl-sc-search { position: relative; flex: 1 1 230px; min-width: 190px; }
+.rl-sc-search > .icon {
+  position: absolute; left: 0.6rem; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; color: var(--text-3); pointer-events: none;
+}
+.rl-sc-search input {
+  width: 100%; box-sizing: border-box; padding: 0.55rem 0.7rem 0.55rem 2.05rem;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-recessed); color: var(--text-1);
+  font: inherit; font-size: 0.8rem;
+}
+.rl-sc-search input::placeholder { color: var(--text-3); }
+.rl-sc-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rl-sc-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-left: auto; }
+.rl-sc-chip {
+  padding: 0.32rem 0.6rem; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-elevated);
+  color: var(--text-2); font: inherit; font-size: 0.76rem; font-weight: 600;
+  cursor: pointer; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.rl-sc-chip:hover { border-color: var(--accent); color: var(--text-1); }
+.rl-sc-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rl-sc-chip[aria-pressed="true"] {
+  background: var(--text-1); border-color: var(--text-1); color: var(--bg-elevated);
+}
+.rl-sc-table {
+  border: 1px solid var(--border); border-radius: 12px; overflow: auto;
+  /* The table scrolls inside the sheet, so the search box, the chips and the
+     footer stay put instead of scrolling away with a long list. */
+  max-height: min(38dvh, 300px); overscroll-behavior: contain;
+}
+.rl-sc-head, .rl-sc-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.65rem; align-items: center; padding: 0.42rem 0.65rem;
+}
+.rl-sc-head {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-3);
+}
+.rl-sc-row { border-top: 1px solid var(--border); }
+.rl-sc-row:first-of-type { border-top: 0; }
+.rl-sc-row:hover { background: var(--surface-2); }
+.rl-sc-keys { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; min-width: 0; }
+.rl-sc-keys .rl-sc-sep { color: var(--text-3); font-size: 0.7rem; }
+.rl-sc-keys .rl-sc-note { color: var(--text-3); font-size: 0.72rem; }
+kbd.rl-sc-key {
+  display: inline-block; min-width: 1.9em; padding: 0.22rem 0.45rem;
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 7px;
+  background: var(--bg-recessed); color: var(--text-1);
+  font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.3; text-align: center;
+}
+.rl-sc-desc { display: flex; align-items: center; gap: 0.6rem; min-width: 0; font-size: 0.79rem; color: var(--text-1); }
+.rl-sc-desc > .icon { flex: none; width: 17px; height: 17px; }
+/* Row tint follows the category chip that produced it, so the colour in
+   the list always explains the colour in the filter. */
+.rl-sc-desc > .icon[data-cat="general"] { color: var(--success-text); }
+.rl-sc-desc > .icon[data-cat="navigation"] { color: var(--info-text); }
+.rl-sc-desc > .icon[data-cat="edit"] { color: var(--warning-text); }
+.rl-sc-desc > .icon[data-cat="file"] { color: var(--danger-text); }
+.rl-sc-desc > .icon[data-cat="canvas"] { color: var(--accent-text); }
+.rl-sc-empty { padding: 1.1rem 0.85rem; text-align: center; font-size: 0.78rem; color: var(--text-3); }
+.rl-sc-foot {
+  display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;
+  padding-top: 0.75rem; border-top: 1px solid var(--border);
+}
+.rl-sc-tip { display: flex; gap: 0.5rem; align-items: center; font-size: 0.75rem; color: var(--text-2); min-width: 0; }
+.rl-sc-tip > .icon { flex: none; width: 17px; height: 17px; color: var(--warning-text); }
+.rl-sc-foot .ws-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; }
+.rl-sc-foot .ws-btn .icon { width: 15px; height: 15px; }
+
+/* ---------- Code Lab "Create new file" dialog --------------------
+   Name field + extension picker + optional folder + actions. The
+   extension picker is a page-rendered listbox, never a native select:
+   native option popups break inside element-fullscreen. */
+.cl-newfile { display: grid; gap: 0.7rem; }
+.cl-newfile-fields { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 0.65rem; }
+.cl-newfile-field { display: grid; gap: 0.35rem; min-width: 0; align-content: start; }
+.cl-newfile-field > span {
+  font-size: 0.74rem; font-weight: 600; color: var(--text-2);
+}
+/* Compact single-line fields: the global .input is roomy by design, but
+   this sheet pairs the name box against the extension picker, so both
+   share one metric and render at the same height. */
+.cl-newfile .cl-newfile-field .input {
+  width: 100%; box-sizing: border-box;
+  height: 40px; min-height: 40px;
+  padding: 0 0.65rem; font-size: 0.82rem; line-height: 1.4;
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  background: var(--surface-inset); color: var(--text-1);
+  box-shadow: none;
+}
+.cl-newfile-ext { position: relative; }
+.cl-newfile-extbtn {
+  width: 100%; box-sizing: border-box;
+  height: 40px; min-height: 40px;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--border-strong); border-radius: 12px;
+  background: var(--surface-inset); color: var(--text-1);
+  font: inherit; font-size: 0.82rem; line-height: 1.4; cursor: pointer;
+}
+.cl-newfile-extbtn > span { font-family: var(--font-mono); font-weight: 500; }
+.cl-newfile-extbtn > small { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text-3); font-size: 0.72rem; }
+.cl-newfile .cl-newfile-field .input:hover { border-color: var(--text-3); }
+.cl-newfile .cl-newfile-field .input:focus,
+.cl-newfile-extbtn:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.cl-newfile-extbtn:hover { border-color: var(--accent); }
+.cl-newfile-extbtn .icon { flex: none; width: 16px; height: 16px; color: var(--text-3); }
+.cl-newfile-extbtn[aria-expanded="true"] { border-color: var(--accent); }
+.cl-newfile-extbtn[aria-expanded="true"] .icon { color: var(--accent-text); }
+.cl-newfile-extlist {
+  position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px);
+  margin: 0; padding: 0.3rem; list-style: none;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elevated); box-shadow: var(--shadow-lg);
+  display: grid; gap: 0.15rem;
+}
+.cl-newfile-extlist[hidden] { display: none; }
+.cl-newfile-extlist[popover] { position: fixed; inset: auto; margin: 0; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; }
+.cl-newfile-extlist::backdrop { background: transparent; }
+.cl-newfile-extlist-inline { position: static; margin-top: 6px; max-height: 240px; overflow-y: auto; }
+.cl-newfile-extopt {
+  display: flex; align-items: center; gap: 0.55rem;
+  padding: 0.5rem 0.6rem; border-radius: 8px;
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-2);
+  cursor: pointer;
+}
+.cl-newfile-extopt:hover { background: var(--surface-2); color: var(--text-1); }
+.cl-newfile-extopt:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface-2); }
+.cl-newfile-extopt[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.cl-newfile-extopt small {
+  margin-left: auto; font-family: var(--font-sans, inherit); font-size: 0.7rem; color: var(--text-3);
+}
+.cl-newfile-preview { display: flex; align-items: center; gap: 0.6rem; min-width: 0; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-size: 0.72rem; }
+.cl-newfile-preview > span { flex: none; color: var(--text-3); }
+.cl-newfile-preview code { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); font-family: var(--font-mono); }
+.cl-newfile-folderrow {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--text-2); font: inherit; font-size: 0.78rem; text-align: left;
+}
+.cl-newfile-folderrow:hover { color: var(--text-1); }
+.cl-newfile-folderrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.cl-newfile-folderplus {
+  flex: none; display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 9px;
+  border: 1px dashed var(--text-3); color: var(--text-3);
+}
+.cl-newfile-folderrow:hover .cl-newfile-folderplus { border-color: var(--accent); color: var(--accent-text); }
+.cl-newfile-folderrow[aria-pressed="true"] .cl-newfile-folderplus {
+  border-style: solid; border-color: var(--accent);
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.cl-newfile-folderplus .icon { width: 15px; height: 15px; }
+.cl-newfile-error { margin: 0; font-size: 0.76rem; color: var(--danger-text); }
+.cl-newfile-error[hidden] { display: none; }
+.cl-newfile-foot {
+  display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap;
+  padding-top: 0.75rem; border-top: 1px solid var(--border);
+}
+.cl-newfile-foot .ws-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.cl-newfile-foot .ws-btn .icon { width: 15px; height: 15px; }
+.cl-newfile-foot .cl-newfile-spacer { flex: 1; }
+
+@media (max-width: 560px) {
+  .cl-newfile-fields { grid-template-columns: 1fr; }
+}
+
+/* ---------- Code Lab Quick open sheet ---------------------------
+   Search box, recency-ordered file cards with real type icons and real
+   open times, keyboard navigation, footer tip. */
+.cl-qo { display: grid; gap: 0.65rem; }
+.cl-qo-search {
+  position: relative; display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--accent); border-radius: 12px;
+  background: var(--bg-recessed);
+  box-shadow: 0 0 0 1px var(--accent-border), 0 0 18px -6px var(--accent-glow);
+}
+.cl-qo-search > .icon { flex: none; width: 19px; height: 19px; color: var(--text-3); }
+.cl-qo-search input {
+  flex: 1; min-width: 0; border: 0; background: none; padding: 0;
+  color: var(--text-1); font: inherit; font-size: 0.9rem;
+}
+.cl-qo-search input::placeholder { color: var(--text-3); }
+.cl-qo-search input:focus { outline: none; }
+.cl-qo-search:focus-within { border-color: var(--accent); }
+.cl-qo-keys { display: inline-flex; gap: 0.25rem; flex: none; }
+.cl-qo-section {
+  margin: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--text-3);
+}
+.cl-qo-list { display: grid; gap: 0.35rem; margin: 0; padding: 0; }
+.cl-qo-row {
+  display: flex; align-items: center; gap: 0.65rem; width: 100%;
+  padding: 0.45rem 0.65rem; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elevated); color: var(--text-1); font: inherit;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.cl-qo-row:hover { border-color: var(--text-3); }
+.cl-qo-row.is-active, .cl-qo-row:focus-visible {
+  border-color: var(--accent); background: var(--accent-soft);
+  outline: none;
+}
+.cl-qo-row:focus-visible { box-shadow: 0 0 0 2px var(--accent-border); }
+.cl-qo-fileicon { flex: none; display: grid; place-items: center; width: 26px; height: 26px; }
+.cl-qo-fileicon .asset-icon { width: 22px; height: 22px; }
+.cl-qo-fileicon .icon { width: 22px; height: 22px; color: var(--text-3); }
+.cl-qo-names { flex: 1; display: grid; gap: 0.1rem; min-width: 0; }
+.cl-qo-names b { font-size: 0.85rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-qo-names small { font-size: 0.74rem; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-qo-when {
+  flex: none; display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; color: var(--text-3); white-space: nowrap;
+}
+.cl-qo-when .icon { width: 15px; height: 15px; }
+.cl-qo-go { flex: none; display: grid; place-items: center; color: var(--text-3); }
+.cl-qo-go .icon { width: 17px; height: 17px; }
+.cl-qo-row.is-active .cl-qo-go { color: var(--accent-text); }
+.cl-qo-empty { margin: 0; padding: 1rem 0.5rem; text-align: center; font-size: 0.8rem; color: var(--text-3); }
+.cl-qo-foot {
+  display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;
+  padding-top: 0.75rem; border-top: 1px solid var(--border);
+}
+.cl-qo-viewall {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.35rem;
+  border: 0; background: none; cursor: pointer; padding: 0.3rem 0.2rem;
+  color: var(--accent-text); font: inherit; font-size: 0.79rem; font-weight: 600;
+}
+.cl-qo-viewall:hover { text-decoration: underline; }
+.cl-qo-viewall:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.cl-qo-viewall .icon { width: 15px; height: 15px; }
+
+@media (max-width: 560px) {
+  .cl-qo-when { display: none; }
+  .rl-dialog-head-hero .rl-sc-escape { display: none; }
+}
+
+@media (max-width: 560px) {
+  .rl-sc-chips { margin-left: 0; }
+  .rl-sc-head, .rl-sc-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+/* Download as PDF: hide the app, print only the sheet. `visibility` keeps
+   the sheet's own layout intact, which `display:none` on the parent would
+   otherwise destroy. */
+@media print {
+  body.is-printing-shortcuts * { visibility: hidden !important; }
+  body.is-printing-shortcuts .rl-sc-print,
+  body.is-printing-shortcuts .rl-sc-print * { visibility: visible !important; }
+  body.is-printing-shortcuts .rl-sc-print {
+    position: absolute; left: 0; top: 0; width: 100%;
+    padding: 0.5cm; background: #fff; color: #000;
+  }
+  body.is-printing-shortcuts .rl-sc-chip,
+  body.is-printing-shortcuts .rl-sc-tools { display: none !important; }
+  /* Print the WHOLE list: the on-screen scroll box would clip the rest. */
+  body.is-printing-shortcuts .rl-sc-table { max-height: none !important; overflow: visible !important; }
+  body.is-printing-shortcuts .rl-sc-head { position: static !important; }
+  body.is-printing-shortcuts kbd.rl-sc-key { background: #fff; color: #000; border-color: #999; }
+  body.is-printing-shortcuts .rl-sc-desc { color: #000; }
+}
+
+/* ---------- command palette (Code Lab) -----------------
+   Deliberately narrow and short: it floats over the workspace, so it takes
+   one column of single-line rows rather than the two-line cards of the
+   design sketch. Search field, suggested row, scrolling list, one footer. */
+.cl-dialog-palette { width: min(520px, 100%); max-height: min(78dvh, 560px, 100%); }
+/* Only the command list scrolls, so the search field and the footer stay
+   put however long the list is. */
+.cl-dialog-palette .rl-dialog-body { display: flex; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.cl-pal { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; min-height: 0; }
+.cl-pal .cl-qo-search, .cl-pal .cl-pal-sug, .cl-pal .cl-pal-head, .cl-pal .cl-pal-foot { flex: none; }
+.cl-pal .cl-qo-search { padding: 0.4rem 0.6rem; }
+.cl-pal .cl-qo-search input { font-size: 0.85rem; }
+.cl-pal-label {
+  margin: 0 0 0.3rem; font-size: 0.63rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3);
+}
+.cl-pal-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+.cl-pal-card {
+  display: flex; align-items: center; gap: 0.45rem; min-width: 0;
+  padding: 0.35rem 0.5rem; cursor: pointer; text-align: left;
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elevated); color: var(--text-1); font: inherit;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.cl-pal-card:hover { border-color: var(--text-3); background: var(--surface-2); }
+.cl-pal-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cl-pal-cardname {
+  flex: 1; min-width: 0; font-size: 0.78rem; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cl-pal-card .cl-pal-keys { flex: none; }
+.cl-pal-head {
+  display: flex; align-items: baseline; gap: 0.5rem;
+  margin: 0.15rem 0 0; padding-top: 0.45rem; border-top: 1px solid var(--border);
+  font-size: 0.63rem; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--text-3);
+}
+.cl-pal-count { margin-left: auto; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.cl-pal-list {
+  display: grid; gap: 2px; margin: 0; padding: 0 2px 0 0;
+  align-content: start;
+  flex: 0 1 auto; min-height: 0; max-height: min(42dvh, 330px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.cl-pal-row {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%;
+  padding: 0.3rem 0.5rem; cursor: pointer; text-align: left;
+  border: 1px solid transparent; border-radius: 8px;
+  background: none; color: var(--text-1); font: inherit;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.cl-pal-row:hover { background: var(--surface-2); }
+.cl-pal-row.is-active {
+  background: var(--accent-soft); border-color: var(--accent-border);
+}
+.cl-pal-tile {
+  flex: none; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 7px;
+  background: var(--surface-2); color: var(--text-2);
+}
+.cl-pal-tile .icon { width: 13px; height: 13px; }
+.cl-pal-row.is-active .cl-pal-tile { background: var(--bg-elevated); color: var(--accent-text); }
+.cl-pal-names { flex: 1; display: flex; align-items: baseline; gap: 0.45rem; min-width: 0; }
+.cl-pal-names b {
+  font-size: 0.8rem; font-weight: 600; color: var(--text-1);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.cl-pal-menu { flex: none; font-size: 0.7rem; color: var(--text-3); }
+.cl-pal-keys { flex: none; display: inline-flex; gap: 0.2rem; }
+.cl-pal-keys .rl-sc-key { min-width: 18px; padding: 0.05rem 0.25rem; font-size: 0.65rem; text-align: center; }
+.cl-pal-foot {
+  display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+  padding-top: 0.5rem; border-top: 1px solid var(--border);
+}
+.cl-pal-tip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.72rem; color: var(--text-3);
+}
+.cl-pal-tip > .icon { width: 14px; height: 14px; color: var(--accent-text); }
+.cl-pal-tip span { display: inline-flex; align-items: center; gap: 0.2rem; }
+.cl-pal-tip .rl-sc-key { min-width: 17px; padding: 0.02rem 0.22rem; font-size: 0.64rem; text-align: center; }
+.cl-pal-viewall {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.3rem;
+  border: 0; background: none; cursor: pointer; padding: 0.2rem 0.15rem;
+  color: var(--accent-text); font: inherit; font-size: 0.74rem; font-weight: 600;
+}
+.cl-pal-viewall:hover { text-decoration: underline; }
+.cl-pal-viewall:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.cl-pal-viewall .icon { width: 14px; height: 14px; }
+
+@media (max-width: 560px) {
+  .cl-pal-cards { grid-template-columns: minmax(0, 1fr); }
+  .cl-pal-menu { display: none; }
+  .cl-pal-list { max-height: min(38dvh, 260px); }
+  .cl-pal-tip { display: none; }
+}
+
+/* ---------- new circuit (Robotic Lab) ------------------
+   One field, one helper line, two buttons. The counter is live and the cap
+   is enforced by the input's maxlength, so the two can never disagree. */
+.rl-newck { display: grid; gap: 0.45rem; }
+.rl-newck-field { display: grid; gap: 0.3rem; }
+.rl-newck-top { display: flex; align-items: baseline; gap: 0.5rem; }
+.rl-newck-caption { font-size: 0.76rem; font-weight: 600; color: var(--text-1); }
+.rl-newck-count {
+  margin-left: auto; font-family: var(--font-mono);
+  font-size: 0.7rem; color: var(--text-3); font-variant-numeric: tabular-nums;
+}
+.rl-newck-count.is-full { color: var(--warning-text, var(--text-2)); }
+.rl-newck-control {
+  position: relative; display: flex; align-items: center;
+  border: 1px solid var(--border-strong, var(--border)); border-radius: 10px;
+  background: var(--bg-recessed);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.rl-newck-control:focus-within {
+  border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-border);
+}
+.rl-newck-control .input {
+  flex: 1; min-width: 0; min-height: 36px; padding: 0.4rem 0.6rem;
+  border: 0; background: none; color: var(--text-1);
+  font-size: 0.85rem; box-shadow: none;
+}
+.rl-newck-control .input:focus { outline: none; box-shadow: none; }
+.rl-newck-clear {
+  flex: none; display: grid; place-items: center;
+  width: 22px; height: 22px; margin-right: 0.4rem; padding: 0;
+  border: 0; border-radius: 6px; background: var(--surface-2);
+  color: var(--text-3); cursor: pointer;
+  transition: color .15s ease, background-color .15s ease;
+}
+.rl-newck-clear:hover { color: var(--text-1); background: var(--bg-elevated-2, var(--surface)); }
+.rl-newck-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rl-newck-clear .icon { width: 13px; height: 13px; }
+.rl-newck-hint { margin: 0; font-size: 0.74rem; color: var(--text-3); }
+.rl-newck-foot {
+  display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem;
+  margin-top: 0.35rem; padding-top: 0.55rem; border-top: 1px solid var(--border);
+}
+.rl-newck-foot .ws-btn { min-height: 32px; padding: 0.35rem 0.7rem; font-size: 0.78rem; }
+.rl-newck-foot .ws-btn.primary { display: inline-flex; align-items: center; gap: 0.35rem; }
+.rl-newck-foot .ws-btn.primary .icon { width: 14px; height: 14px; }
+
+/* ---------- responsive ----------
+   Below the tablet breakpoint the menu bar would overflow. Collapse it to a
+   single menu button; the menus themselves are unchanged. */
+@media (max-width: 900px) {
+  .rl-menubar { gap: 0; }
+  .rl-menu-btn { padding-inline: 0.45rem; font-size: 0.7rem; }
+  .rl-menu-panel { min-width: 200px; }
+}
+
+@media (max-width: 640px) {
+  .rl-topbar { flex-wrap: wrap; row-gap: 0.35rem; }
+  .rl-zoom { order: 3; }
+  .rl-run-cluster { order: 2; margin-left: auto; }
+  .rl-menu-panel {
+    position: fixed;
+    left: 0.5rem;
+    right: auto;
+    width: min(300px, calc(100vw - 1rem));
+    top: auto;
+    min-width: 0;
+    max-height: 60vh;
+    overflow: auto;
+  }
+  .rl-menu-btn { padding-inline: 0.4rem; font-size: 0.68rem; }
+  /* The About sheet keeps its columns until it truly has no room. */
+  .rl-about-cols { grid-template-columns: 1fr; }
+  .rl-dialog-wide { width: min(420px, 96%); }
+}
+
+@media (pointer: coarse) {
+  .rl-dialog-body .ws-btn, .rl-dialog-head button,
+  .rl-menu-item, .cl-newfile-extopt, .rl-sc-chip { min-height: 44px; }
+}
+
+/* ============================================================
+   Application chrome — the Lab as ONE window
+
+   The Lab used to render as a page header floating above a card. Two
+   things were wrong with that:
+
+     1. The title was a page heading — a 40px icon tile, a display-size
+        h1 and a subtitle — which reads as page content, not as part of
+        an application.
+     2. The card was never actually drawn. `.ws-body` asks for
+        `var(--glass-bg)`, `var(--glass-blur)`, `var(--glass-edge)` and
+        `var(--depth-lg)`, and NONE of those names exist: the token file
+        defines `--bg-glass` and `--shadow-lg`. The names were transposed
+        at some point and the consumers were never updated, so the
+        surface silently resolved to nothing. That is why the Lab looked
+        like loose page content rather than an application.
+
+   Here the Lab is framed as a window — a compact title bar, the menu
+   bar beneath it, then the workspace, all on one surface — using tokens
+   that actually exist. Scoped to `.robotic-lab` on purpose: the same
+   missing tokens affect the sidebar, the code editor and the component
+   viewer, and changing those is a separate, wider decision.
+   ============================================================ */
+.robotic-lab {
+  position: relative;
+  gap: 0;                                  /* one continuous frame */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Fullscreen is the one place the window frame must get out of the way. */
+.robotic-lab.is-fullscreen,
+.robotic-lab:fullscreen,
+:fullscreen .robotic-lab {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.rl-appbar {
+  position: relative;
+  z-index: var(--z-sticky);
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- title bar ---------- */
+.rl-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rl-titlebar-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-xs);
+  flex: 0 0 auto;
+}
+
+.rl-titlebar-icon img.asset-icon {
+  width: 12px;
+  height: 12px;
+}
+
+.rl-titlebar-name {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+/* Where the Lab sits, shown the way a desktop window shows the document
+   it has open — a small labelled divider, not a subtitle sentence. */
+.rl-titlebar-scope {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding-left: 0.4rem;
+  border-left: 1px solid var(--border);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------- menu bar, directly under the title bar ---------- */
+.robotic-lab .rl-topbar {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0.25rem 0.45rem;
+}
+
+/* ---------- the workspace continues the same window ---------- */
+.robotic-lab .ws-body {
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* On narrow screens the view switch sits between the menu bar and the
+   workspace, so it needs its own breathing room now that the frame has
+   no gap. */
+@media (max-width: 900px) {
+  .robotic-lab .ws-mobile-switch {
+    margin: 0.4rem 0.5rem 0;
+  }
+}
+
+/* ============================================================
+   Dialog action buttons — custom alert/confirm/prompt dialogs
+   ============================================================ */
+.rl-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Drawer buttons — better than the tiny ws-mini defaults. */
+.rl-drawer-actions .ws-mini {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.72rem;
+  border-radius: var(--radius-xs);
+  color: var(--text-2);
+  background: var(--surface-2);
+}
+.rl-drawer-actions .ws-mini:hover {
+  color: var(--text-1);
+  background: var(--hover-fill-strong);
+}
+
+@media (max-width: 900px) {
+  .robotic-lab[data-view="details"] .ws-side:not(.right),
+  .robotic-lab[data-view="details"] .ws-center { display: none; }
+  .robotic-lab[data-view="details"] .ws-side.right { display: flex; flex-direction: column; flex: 1; max-height: none; min-height: 0; }
+}
