@@ -99,7 +99,7 @@ export function LevelCreator({
   };
 
   const share = async (payload: { name: string; description?: string; grid: number[][]; startFacing: string }) => {
-    const url = `${window.location.origin}/?share=${encodeShare({
+    const url = `${window.location.origin}${window.location.pathname}?share=${encodeShare({
       name: payload.name,
       description: payload.description ?? "",
       grid: payload.grid,

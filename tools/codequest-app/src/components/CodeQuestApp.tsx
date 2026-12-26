@@ -904,7 +904,7 @@ export function CodeQuestApp({ initialState }: { initialState: AppState }) {
       setCurrentLevelId(id);
       setView("play");
       loadDraft(id, level);
-      window.history.replaceState(null, "", `/?level=${id}`);
+      window.history.replaceState(null, "", `?level=${encodeURIComponent(id)}`);
       sound.play("click");
     },
     [loadDraft],
