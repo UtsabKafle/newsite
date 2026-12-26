@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { MODULE_ART } from './data.mjs';
-import { BUILDER } from './builder-data.mjs';
+import { BUILDER_COURSE, builderChapterHref, builderDiagramHref } from './builder-course.mjs';
 import { icon, plate } from './layout.mjs';
 import { mail, button, crumbs, intro, sec, headed, cols, numbered, set, tags, pad } from './parts.mjs';
 
@@ -47,6 +47,7 @@ export function modulePage(m) {
     sec(headed('What you will learn') + `<div class="text learn">${m.paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` + ticks(m.outcomes)),
     sec(headed('Chapters') + `<ol class="ch-list">${list}</ol>`, { id: 'chapters' }),
     m.extras.length ? sec(headed('More diagrams') + `<ul class="dg-list">${m.extras.map((e) => `<li><a href="${e.dir}/index.html">${esc(clean(e.title))}${icon('arrow', 'arr')}</a></li>`).join('')}</ul>`) : '',
+    m.dir === 'module9' ? sec(`<p class="ch-cross">Build a working blockchain in the <a class="link" href="../../builder/blockchain-technology.html">Builder Pack: Blockchain Technology ${icon('arrow', 'arr')}</a></p>`) : '',
     sec(pager(prev ? [`../${prev.dir}/${prev.file}`, prev.title, 'Previous module'] : [`${root}products/courses/explorer-pack.html`, 'Explorer Pack', 'All modules'], next ? [`../${next.dir}/${next.file}`, next.title, 'Next module'] : [`${root}products/courses/builder-pack.html`, 'Builder Pack', 'Next pack'])),
   ].join('\n');
   return { file: moduleHref(m), root, title: `${m.title} | Explorer Pack | Consica Academy`, desc: m.subtitle, css: COURSE_CSS, body, scripts: reader(root) };
@@ -54,19 +55,27 @@ export function modulePage(m) {
 
 /* ---------------- builder pack module ---------------- */
 export function builderPage(b, i) {
-  const root = '../../../', art = MODULE_ART['builder-pack'][i], prev = BUILDER[i - 1], next = BUILDER[i + 1];
+  const m = BUILDER_COURSE[i], root = '../../../', art = MODULE_ART['builder-pack'][i], prev = BUILDER_COURSE[i - 1], next = BUILDER_COURSE[i + 1];
+  const terms = m.chapters.reduce((a, c) => a + c.terms, 0), questions = m.chapters.reduce((a, c) => a + c.quiz, 0);
+  const first = builderChapterHref(m.slug, m.chapters[0].file);
+  const list = m.chapters.map((c) => `<li class="ch-row" data-ch="${m.id}c${c.n}">
+      <a class="ch-main" href="${builderChapterHref(m.slug, c.file)}"><span class="n">${pad(c.n)}</span><span><b>${esc(c.short)}</b><small>${esc(c.sub)}</small></span></a>
+      <a class="ch-diagram" href="${builderDiagramHref(m.slug, c.diagram)}" aria-label="Open the diagram for ${esc(c.short)}">${icon('network')}<span>Diagram</span></a>
+      <span class="ch-tick" aria-label="Completed">${icon('check')}</span></li>`).join('');
+  const tools = `<ul class="tags">${m.tools.map(([t, href]) => `<li>${/^https?:/.test(href) ? `<a href="${esc(href)}" rel="noopener">${esc(t)}</a>` : `<a href="${root}${esc(href)}">${esc(t)}</a>`}</li>`).join('')}</ul>`;
   const body = [
-    rail(BUILDER.map((x) => [`${x.slug}.html`, esc(x.title)]), i),
-    intro({ trail: [['Academy', `${root}products/academy.html`], ['Builder Pack', '../builder-pack.html'], [`Module ${i + 1}`]], title: esc(b.title), text: esc(b.blurb), art: art[0],
-      meta: count(b.units.length, 'unit') + count(b.outcomes.length, 'outcome') + count(b.projects.length, 'project') + count(b.tools.length, 'tool'),
-      acts: button(mail('Syllabus request: ' + b.title), 'Request syllabus') + (b.link ? button(root + b.link[0], b.link[1], true) : button('#units', 'Units', true)) }),
-    sec(headed('What you will learn') + ticks(b.outcomes)),
-    sec(headed('Units') + numbered(b.units.map(([t, d]) => [esc(t), esc(d)])), { id: 'units' }),
-    sec(headed('Projects') + cols(b.projects.map(([t, d]) => [esc(t), esc(d)]))),
-    sec(headed('Tools') + tags(b.tools.map(esc))),
+    rail(BUILDER_COURSE.map((x) => [`${x.slug}.html`, esc(x.title)]), i),
+    intro({ trail: [['Academy', `${root}products/academy.html`], ['Builder Pack', '../builder-pack.html'], [`Module ${m.n}`]], title: esc(m.title), text: esc(m.blurb), art: art[0],
+      meta: count(m.chapters.length, 'chapter') + count(m.chapters.length, 'diagram') + count(terms, 'term') + count(questions, 'question') + `<span data-prog="${m.id}" data-total="${m.chapters.length}"><b data-prog-n>0%</b> complete</span>`,
+      acts: button(first, 'Start chapter 1', false, ` data-start="${m.id}" data-first="${first}"`) + button('#chapters', 'All chapters', true) }),
+    sec(headed('What you will learn') + ticks(m.outcomes)),
+    sec(headed('Chapters') + `<ol class="ch-list">${list}</ol>`, { id: 'chapters' }),
+    sec(headed('Projects') + cols(m.projects.map(([t, d]) => [esc(t), esc(d)]))),
+    sec(headed('Tools') + tools),
+    m.slug === 'blockchain-technology' ? sec(`<p class="ch-cross">Go further with <a class="link" href="../lessons/module9/blockchain-technology.html">Explorer Module 9: Blockchain Technology ${icon('arrow', 'arr')}</a></p>`) : '',
     sec(pager(prev ? [`${prev.slug}.html`, prev.title, 'Previous module'] : ['../builder-pack.html', 'Builder Pack', 'All modules'], next ? [`${next.slug}.html`, next.title, 'Next module'] : ['../builder-pack.html', 'Builder Pack', 'All modules'])),
   ].join('\n');
-  return { file: `products/courses/builder/${b.slug}.html`, root, title: `${b.title} | Builder Pack | Consica Academy`, desc: b.blurb, css: COURSE_CSS, body };
+  return { file: `products/courses/builder/${m.slug}.html`, root, title: `${m.title} | Builder Pack | Consica Academy`, desc: m.blurb, css: COURSE_CSS, body, scripts: reader(root) };
 }
 
 /* ---------------- chapter reader ---------------- */

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>From Raw Data to a Dataset &mdash; Interactive Diagram | Consica Labs</title>
+  <link rel="stylesheet" href="styles.css">
+<!--lab:head-->
+<link rel="icon" href="../../../../../../../assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../../../../../assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../../../../../assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../../../../../shared/lab/css/fonts.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../../../../../../../shared/lab/css/diagram.css">
+<!--/lab:head-->
+</head>
+<body>
+<!--lab:bar-->
+<div class="lab-bar"><a class="lab-home" href="../../../../../../../index.html" aria-label="Consica Labs home"><svg class="lab-w" viewBox="0 0 1220 220" aria-hidden="true"><g transform="translate(18, 22) scale(0.097)"><path fill="currentColor" d="M996 4.07A910 910 0 1 0 910 1820H1779.5V1432H910A522 522 0 1 1 996 395.13ZM1001.87 661.44A265 265 0 1 0 1104.38 1090.12A614 614 0 0 1 1001.87 661.44ZM1077 4.07H1443V742.5A167.5 167.5 0 0 0 1610.5 910H1779.5V1276H1610.5A533.5 533.5 0 0 1 1077 742.5Z"/></g><g transform="translate(232, 78) scale(0.99)"><g fill="currentColor"><g fill-rule="evenodd"><path d="M97.7,35A50,50 0 1 0 97.7,65L73.64,65A28,28 0 1 1 73.64,35Z"></path><path d="M109.7,50a50,50 0 1 0 100,0a50,50 0 1 0 -100,0ZM131.7,50a28,28 0 1 1 56,0a28,28 0 1 1 -56,0Z"></path><path d="M221.7,100V46A46,46 0 0 1 313.7,46V100H291.7V46A24,24 0 0 0 243.7,46V100Z"></path><path d="M409.7,0H356.2A30.5,30.5 0 0 0 356.2,61H379.2V39H356.2A8.5,8.5 0 0 1 356.2,22H409.7Z"></path><path d="M325.7,100H379.2A30.5,30.5 0 0 0 379.2,39H356.2V61H379.2A8.5,8.5 0 0 1 379.2,78H325.7Z"></path><path d="M421.7,0H443.7V100H421.7ZM420.7,-26a12,12 0 1 0 24,0a12,12 0 1 0 -24,0Z"></path><path d="M553.39,35A50,50 0 1 0 553.39,65L529.34,65A28,28 0 1 1 529.34,35Z"></path><path d="M565.39,50a50,50 0 1 0 100,0a50,50 0 1 0 -100,0ZM587.39,50a28,28 0 1 1 56,0a28,28 0 1 1 -56,0Z"></path><path d="M643.39,0H665.39V100H643.39Z"></path></g></g><path d="M711,-2V100 M768,62m-33,0a33,33 0 1 0 66,0a33,33 0 1 0 -66,0 M801,29V100 M830,-2V100 M863,62m-33,0a33,33 0 1 0 66,0a33,33 0 1 0 -66,0 M951,40C945,32.5 936,29 927,29C914.5,29 906.5,35.5 906.5,44.5C906.5,54 915.5,58 928.5,60.5C942,63 951.5,68.5 951.5,79.5C951.5,90 942,95.5 928,95.5C915,95.5 906.5,90.5 902.5,83.5" fill="none" stroke="#676873" stroke-width="10.5" stroke-linecap="butt"/></g></svg></a><a href="../../../../../builder/introduction-to-ai.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Module</a></div>
+<!--/lab:bar-->
+  <div id="app-root" role="main" aria-label="Interactive Diagram: From Raw Data to a Dataset">
+    <div id="loading-skeleton" class="skeleton" aria-hidden="true">
+      <div class="skeleton-shimmer"></div>
+      <div class="skeleton-header"></div>
+      <div class="skeleton-visual"></div>
+      <div class="skeleton-controls"></div>
+    </div>
+    <div id="diagram-container" class="diagram-container" style="display:none;">
+      <div id="error-boundary" class="error-boundary" role="alert" aria-live="assertive" style="display:none;"></div>
+      <header class="diagram-header">
+        <h1 class="diagram-title" id="diagram-title">From Raw Data to a Dataset</h1>
+        <div class="header-controls">
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">&#9680;</button>
+        </div>
+      </header>
+      <p class="diagram-desc">Follow the four steps of preparing data for a model.</p>
+      <div class="toolbar">
+        <div class="speed-control">
+          <label for="speed-slider" class="speed-label">Speed: <span id="speed-display">1.0x</span></label>
+          <input type="range" id="speed-slider" class="speed-slider" min="0.25" max="4" step="0.25" value="1" aria-label="Speed">
+        </div>
+        <button id="play-btn" class="ctrl-btn" aria-label="Play/Pause">&#x25b6; Play</button>
+        <button id="reset-btn" class="ctrl-btn" aria-label="Reset">&#x21ba; Reset</button>
+      </div>
+      <div id="visual-container" class="visual-container" role="img" aria-label="Visualization">
+        <svg id="diagram-svg" class="diagram-svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs id="svg-defs">
+            <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="var(--accent2, #3b82f6)"/></marker>
+          </defs>
+        </svg>
+      </div>
+      <div id="info-panel" class="info-panel" role="dialog" aria-label="Info" aria-hidden="true">
+        <button id="info-close" class="info-close" aria-label="Close">&#x2715;</button>
+        <h2 id="info-title" class="info-title"></h2>
+        <div id="info-content" class="info-content"></div>
+      </div>
+      <section class="challenge-section" aria-label="Challenge">
+        <h2 class="section-title">Knowledge Challenge</h2>
+        <div id="challenge-container" class="challenge-container"></div>
+        <div id="challenge-result" class="challenge-result" style="display:none;" role="alert"></div>
+      </section>
+      <div id="completion-overlay" class="completion-overlay" role="dialog" aria-modal="true" style="display:none;">
+        <div class="completion-card">
+          <h2 class="completion-title">Complete!</h2>
+          <p id="completion-score" class="completion-score"></p>
+          <div id="completion-concepts" class="completion-concepts"></div>
+          <button id="completion-close" class="ctrl-btn primary-btn">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

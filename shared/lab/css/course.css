@@ -185,3 +185,11 @@
 .reader :is(li,p).flex:has(> .vocab):has(> svg:first-child) { padding-left:1.625rem; }
 .reader :is(li,p).flex:has(> .vocab):has(> span:first-child:not(.vocab)) { padding-left:2.25rem; }
 .reader :is(li,p).flex:has(> .vocab) > :first-child:not(.vocab) { position:absolute; left:0; top:.15em; }
+
+/* Builder Pack code samples and cross links. */
+.reader .ch-body .ch-code-label { max-width:46rem; margin-top:1.25rem; margin-bottom:.4rem; font-size:var(--t-small); font-weight:500; color:var(--ink2); }
+.reader .ch-body pre { max-width:46rem; margin-top:1.25rem; padding:1.125rem 1.25rem; overflow-x:auto; border-radius:18px; background:var(--s1); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem; line-height:1.65; color:var(--ink); tab-size:2; }
+.reader .ch-body pre code { font:inherit; white-space:pre; }
+.ch-cross { font-size:1rem; color:var(--ink2); }
+.tags a { color:inherit; text-decoration:none; }
+.tags a:hover { text-decoration:underline; }

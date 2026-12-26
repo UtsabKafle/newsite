@@ -1,4 +1,5 @@
 // Builder Pack syllabus. Each module becomes products/courses/builder/<slug>.html via course.mjs.
+// Chapters, quizzes and diagrams live in tools/lab/builder-content.mjs and builder-course.mjs.
 export const BUILDER = [
   {
     slug: 'python-programming', title: 'Python Programming', tone: 'azure', icon: 'terminal',
@@ -15,7 +16,7 @@ export const BUILDER = [
       ['Capstone', 'Plan, build and demo a program of your own.'],
     ],
     projects: [['Number Guessing Game', 'Logic, input and loops in one game.'], ['Record Keeping App', 'A school record system with files.']],
-    tools: ['Code Lab', 'VS Code'], link: ['tools/code-lab/index.html', 'Open Code Lab'],
+    tools: [['Code Lab', 'tools/code-lab/index.html'], ['VS Code', 'https://code.visualstudio.com/']],
   },
   {
     slug: 'web-development', title: 'Web Development', tone: 'sky', icon: 'code',
@@ -32,11 +33,11 @@ export const BUILDER = [
       ['Launch', 'Deploy a personal site to the web.'],
     ],
     projects: [['Personal Portfolio', 'A responsive site published on GitHub Pages.'], ['Weather Dashboard', 'Live data from a public API.']],
-    tools: ['Visual Programming', 'GitHub'], link: ['tools/visual-programming/index.html', 'Open Visual Programming'],
+    tools: [['Visual Programming', 'tools/visual-programming/index.html'], ['GitHub', 'https://github.com/']],
   },
   {
-    slug: 'robotics-with-nodemcu', title: 'Robotics with Nodemcu', tone: 'aqua', icon: 'chip',
-    blurb: 'IoT, sensors and wireless control on a real microcontroller.',
+    slug: 'robotics-with-esp32', title: 'Robotics with ESP32', tone: 'aqua', icon: 'chip',
+    blurb: 'IoT, sensors and wireless control on a real ESP32 microcontroller.',
     outcomes: ['Read a circuit diagram and wire it safely', 'Drive LEDs, buzzers and motors', 'Sense distance, light and touch', 'Connect a board to Wi-Fi', 'Control a robot from a phone', 'Debug hardware and code together'],
     units: [
       ['Meet the board', 'Pins, power and the first upload.'],
@@ -48,8 +49,8 @@ export const BUILDER = [
       ['Power and safety', 'Batteries, regulators and clean wiring.'],
       ['Build day', 'Design and test a robot for a real task.'],
     ],
-    projects: [['Blinking LED', 'The classic first circuit.'], ['Smart Dustbin', 'A lid that opens with an ultrasonic sensor.']],
-    tools: ['ESP32 Circuit Simulator', 'Tinkercad'], link: ['tools/psim.html', 'Open Circuit Simulator'],
+    projects: [['Blinking LED', 'The classic first circuit.'], ['Smart Dustbin', 'A lid that opens with an ultrasonic sensor.'], ['Remote Controlled Car', 'A two-wheel robot steered from a phone browser.']],
+    tools: [['ESP32 Circuit Simulator', 'tools/psim.html'], ['Robotic Lab', 'tools/robotic-lab/index.html']],
   },
   {
     slug: 'introduction-to-ai', title: 'Introduction to AI', tone: 'cobalt', icon: 'spark',
@@ -66,7 +67,7 @@ export const BUILDER = [
       ['Capstone', 'Train a model and present its limits.'],
     ],
     projects: [['Image Classifier', 'Teach a model to tell objects apart.'], ['Bias Audit', 'Test a model and report what you find.']],
-    tools: ['Teachable Machine', 'Google Colab'], link: null,
+    tools: [['Teachable Machine', 'https://teachablemachine.withgoogle.com/'], ['Google Colab', 'https://colab.research.google.com/']],
   },
   {
     slug: 'creating-ai-agents', title: 'Creating AI Agents', tone: 'azure', icon: 'bolt',
@@ -83,7 +84,7 @@ export const BUILDER = [
       ['Build day', 'Ship an agent that does one job well.'],
     ],
     projects: [['Study Planner Agent', 'Plans a week of revision from a syllabus.'], ['Research Assistant', 'Finds, reads and summarizes sources.']],
-    tools: ['Gemini', 'Claude Code'], link: null,
+    tools: [['Gemini', 'https://gemini.google.com/'], ['Claude Code', 'https://claude.com/product/claude-code']],
   },
   {
     slug: 'using-ai-tools', title: 'Using AI Tools', tone: 'sky', icon: 'layers',
@@ -100,7 +101,7 @@ export const BUILDER = [
       ['Showcase', 'Present a workflow that saves real time.'],
     ],
     projects: [['AI Tool Mastery', 'Learn AI as a productive partner.'], ['Class Notes Studio', 'Notes to quiz, summary and audio.']],
-    tools: ['Gemini', 'NotebookLM', 'Claude Code'], link: null,
+    tools: [['Gemini', 'https://gemini.google.com/'], ['NotebookLM', 'https://notebooklm.google.com/'], ['Claude Code', 'https://claude.com/product/claude-code']],
   },
   {
     slug: 'blockchain-technology', title: 'Blockchain Technology', tone: 'aqua', icon: 'lock',
@@ -117,6 +118,6 @@ export const BUILDER = [
       ['Build a chain', 'Code a minimal blockchain in Python.'],
     ],
     projects: [['Blockchain Transaction Game', 'Act as a node and watch consensus form.'], ['Toy Chain', 'A chain with mining and validation.']],
-    tools: ['Code Lab'], link: ['tools/code-lab/index.html', 'Open Code Lab'],
+    tools: [['Code Lab', 'tools/code-lab/index.html']],
   },
 ];

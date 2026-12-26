@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { page } from './layout.mjs';
 import { lockup } from './icons.mjs';
 import { COURSE, READER_CSS, chapterPage } from './course.mjs';
+import { BUILDER_COURSE, builderChapterPage, builderDiagramFiles } from './builder-course.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LESSONS = path.join(ROOT, 'products/courses/lessons');
@@ -30,6 +31,30 @@ for (const m of COURSE) {
   }
 }
 
+// ---- builder pack chapters and diagrams (generated from tools/lab/builder-content.mjs) ----
+for (const m of BUILDER_COURSE) {
+  const dir = path.join(LESSONS, 'builder', m.slug);
+  for (const c of m.chapters) {
+    const file = path.join(dir, c.file);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const { html, style } = builderChapterPage(m, m.n - 1, c);
+    fs.writeFileSync(file, page({
+      file: rel(file), root: rootOf(file), title: `${c.title} | ${m.title} | Builder Pack | Consica Academy`, desc: c.sub, css: READER_CSS,
+      extraHead: style ? `<style>${style}</style>` : '', mainClass: 'lesson reader', body: html,
+      scripts: `\n<script src="${rootOf(file)}shared/lab/js/course.js" defer></script>`,
+    }));
+    pages++;
+  }
+  for (const c of m.chapters) {
+    const ddir = path.join(dir, c.diagram);
+    fs.mkdirSync(ddir, { recursive: true });
+    const files = builderDiagramFiles(c.data);
+    for (const [name, text] of Object.entries({ 'index.html': files.index, 'styles.css': files.styles, 'script.js': files.script })) {
+      fs.writeFileSync(path.join(ddir, name), text);
+    }
+  }
+}
+
 // ---- diagrams ----
 // Fonts come from this site. Whatever a page asked Google for goes.
 const ownFonts = (s) => s.replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, '').replace(/@import url\(['"]?https:\/\/fonts\.googleapis[^)]*\);?\s*/g, '');
@@ -42,8 +67,10 @@ for (const file of walk(LESSONS).filter((f) => { const p = f.split(path.sep).joi
   s = s.replace(/<!--lab:head-->[\s\S]*?<!--\/lab:head-->\n?/, '').replace(/<!--lab:bar-->[\s\S]*?<!--\/lab:bar-->\n?/, '');
   s = ownFonts(s).replace(/<link rel="icon"[^>]*>\s*/g, '');
   const moduleDir = path.dirname(path.dirname(path.dirname(file)));
+  const relPath = rel(file);
+  const builderSlug = relPath.startsWith('products/courses/lessons/builder/') ? relPath.split('/')[4] : null;
   const overview = fs.readdirSync(moduleDir).find((n) => n.endsWith('.html') && !n.startsWith('chapter-'));
-  const backHref = overview ? `../../${overview}` : '../../../../';
+  const backHref = builderSlug ? `../../../../../builder/${builderSlug}.html` : overview ? `../../${overview}` : '../../../../';
   const headBlock = `<!--lab:head-->\n${icons(root)}\n<meta name="theme-color" content="#ffffff">\n<link rel="stylesheet" href="${root}shared/lab/css/diagram.css">\n<!--/lab:head-->\n`;
   const barBlock = `<!--lab:bar-->\n<div class="lab-bar"><a class="lab-home" href="${root}index.html" aria-label="Consica Labs home">${logo}</a><a href="${backHref}">${back}Module</a></div>\n<!--/lab:bar-->\n`;
   // diagram.css must come after the diagram's own styles.css, so it goes just before </head>

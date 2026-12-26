@@ -1,4 +1,5 @@
 // Single source of truth for Consica Labs site content. Edit here, then run `node tools/lab/build.mjs`.
+import { BUILDER } from './builder-data.mjs';
 
 export const SITE = {
   name: 'Consica Labs',
@@ -175,35 +176,16 @@ export const PACKS = {
     ],
   },
   'builder-pack': {
-    name: 'Builder Pack', plate: 'toolbox', level: 'Intermediate', cls: 'Class 8 to 10', count: '7 Modules', extra: '10 Projects', other: 'explorer-pack',
-    lede: 'Write real code, build hardware, work with AI, and create applications that solve real problems.',
+    name: 'Builder Pack', plate: 'toolbox', level: 'Intermediate', cls: 'Class 8 to 10', count: '7 Modules', extra: `${BUILDER.reduce((a, b) => a + b.projects.length, 0)} Projects`, other: 'explorer-pack',
+    lede: 'Write real code, build hardware, work with AI tools, and ship applications.',
     approach: [
       ['Project-Based Learning', 'Websites, apps, robots and AI agents from day one.'],
       ['AI-First Approach', 'Use and create with Gemini, Claude Code and NotebookLM.'],
-      ['Hands-On Hardware', 'Robotics with Nodemcu, smart systems with sensors, remote-controlled builds.'],
+      ['Hands-On Hardware', 'Robotics with ESP32, smart systems with sensors, remote-controlled builds.'],
     ],
-    modules: [
-      ['Python Programming', 'Variables, loops, functions, and clean readable code from day one.', 'builder/python-programming.html'],
-      ['Web Development', 'HTML, CSS, and JavaScript for pages that work across devices.', 'builder/web-development.html'],
-      ['Robotics with Nodemcu', 'IoT, sensors, and wireless control.', 'builder/robotics-with-nodemcu.html'],
-      ['Introduction to AI', 'How AI thinks, learns, and makes decisions.', 'builder/introduction-to-ai.html'],
-      ['Creating AI Agents', 'Agents that perform real-world tasks autonomously.', 'builder/creating-ai-agents.html'],
-      ['Using AI Tools', 'Gemini Gems, NotebookLM, Claude Code: prompt, iterate, get results.', 'builder/using-ai-tools.html'],
-      ['Blockchain Technology', 'Decentralized systems, smart contracts, and trustless networks.', 'builder/blockchain-technology.html'],
-    ],
+    modules: BUILDER.map((b) => [b.title, b.blurb, `builder/${b.slug}.html`]),
     projectsTitle: 'Projects',
-    projects: [
-      ['Blinking LED', 'The classic first circuit with a microcontroller brain.'],
-      ['Tinkercad Circuits', 'Design and simulate circuits online before building them.'],
-      ['Python Programs', 'Variables, loops, functions in clean, maintainable code.'],
-      ['AI Tool Mastery', 'Learn AI as a productive partner.'],
-      ['Smart Dustbin', 'An automated dustbin that opens with ultrasonic sensors.'],
-      ['Remote Controlled Car', 'Control a car wirelessly with Nodemcu and motors.'],
-      ['AI Agents', 'Agents that automate, respond, and think.'],
-      ['School Website', 'A full website for your school, with real impact.'],
-      ['Number Guessing Game', 'An interactive Python game with logic and input.'],
-      ['Record Keeping App', 'A school record system: a real problem, a real application.'],
-    ],
+    projects: BUILDER.flatMap((b) => b.projects),
   },
 };
 
