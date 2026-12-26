@@ -69,11 +69,19 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-introduction-to-scratch.html" data-ch="m8c1"><span>01</span>Introduction to Scratch<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-the-scratch-interface.html" data-ch="m8c2"><span>02</span>The Scratch Interface<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-sprites-and-stage.html" data-ch="m8c3"><span>03</span>Sprites and Stage<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-motion-blocks.html" data-ch="m8c4"><span>04</span>Motion Blocks<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-looks-blocks.html" data-ch="m8c5"><span>05</span>Looks Blocks<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-sound-blocks.html" data-ch="m8c6"><span>06</span>Sound Blocks<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-events.html" aria-current="page" data-ch="m8c7"><span>07</span>Events<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-loops.html" data-ch="m8c8"><span>08</span>Loops<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-conditions.html" data-ch="m8c9"><span>09</span>Conditions<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-variables.html" data-ch="m8c10"><span>10</span>Variables<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-broadcast-messages.html" data-ch="m8c11"><span>11</span>Broadcast Messages<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-simple-game-logic.html" data-ch="m8c12"><span>12</span>Simple Game Logic<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-animation-projects.html" data-ch="m8c13"><span>13</span>Animation Projects<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-build-your-own-game.html" data-ch="m8c14"><span>14</span>Build Your Own Game<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m8c7"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m8c7">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In Scratch, nothing happens until you tell it to start. This is where <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> come in. Event blocks are like triggers — they wait for something to happen and then run a script in response. Clicking the green flag, pressing a key, clicking a sprite, or receiving a broadcast message are all <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> that can start scripts. Without <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span>, your sprites would just sit there, waiting for instructions.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> are fundamental to programming because they handle the 'when' of your program. They control the flow of execution, deciding which code runs and when. Scratch provides several types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span>: user-initiated (green flag, key press, sprite click), time-based (broadcast and wait), and system <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> (when backdrop switches to, when loudness > 10). Each type responds to a different trigger.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn how to use each event block, understand the difference between <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> and other control structures, and design event-driven programs that respond to user input and system changes. By the end, you will be able to create interactive projects that react to the user and to other sprites.</p>
+          </div>
+        </section>
 <section class="ch-sec" id="definition">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
@@ -152,41 +160,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
-            <a href="diagrams/diagram-07-events/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>Events</strong>. It shows event blocks (when green flag clicked, when key pressed, when sprite clicked) triggering scripts.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>click the green flag; press keys; click the sprite — watch different scripts start running based on events</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>event blocks start scripts when something happens — a flag click, key press, or sprite interaction triggers the code below</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In Scratch, nothing happens until you tell it to start. This is where <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> come in. Event blocks are like triggers — they wait for something to happen and then run a script in response. Clicking the green flag, pressing a key, clicking a sprite, or receiving a broadcast message are all <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> that can start scripts. Without <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span>, your sprites would just sit there, waiting for instructions.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> are fundamental to programming because they handle the 'when' of your program. They control the flow of execution, deciding which code runs and when. Scratch provides several types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span>: user-initiated (green flag, key press, sprite click), time-based (broadcast and wait), and system <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> (when backdrop switches to, when loudness > 10). Each type responds to a different trigger.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn how to use each event block, understand the difference between <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> and other control structures, and design event-driven programs that respond to user input and system changes. By the end, you will be able to create interactive projects that react to the user and to other sprites.</p>
-          </div>
-        </section>
 <section class="ch-sec" id="how-it-works">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
@@ -212,6 +185,33 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The 'when () key pressed' event can capture physical keyboard input. But Scratch also supports <span class="vocab cursor-pointer" onclick="scrollToVocabulary('sensing-block')">Sensing Block</span> like 'key () pressed?' that you can use inside loops to continuously check if a key is held down. The difference: 'when key pressed' fires once when the key is first pressed, while a loop with 'key pressed?' can detect held keys for continuous movement. Most games use the loop approach for smooth, responsive controls.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Event-driven programming is a major paradigm in software development. Scratch's event model mirrors event-driven architectures used in professional frameworks like JavaScript's addEventListener, Python's asyncio, and GUI toolkits like Tkinter and Qt. Learning event-driven thinking in Scratch prepares you for event-based programming in any language.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The order of event handling matters. If two <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> trigger at nearly the same time (for example, pressing a key while a broadcast is being received), Scratch processes <span class="vocab cursor-pointer" onclick="scrollToVocabulary('events')">Events</span> in the order they occurred. However, scripts triggered by the same event run in parallel through rapid interleaving. Understanding this concurrency model helps you design projects that behave predictably.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-07-events/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Events</strong>. It shows event blocks (when green flag clicked, when key pressed, when sprite clicked) triggering scripts.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click the green flag; press keys; click the sprite — watch different scripts start running based on events</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>event blocks start scripts when something happens — a flag click, key press, or sprite interaction triggers the code below</span>
+            </li>
+            </ul>
+            </div>
           </div>
         </section>
 <section class="ch-sec" id="vocabulary">
@@ -318,23 +318,6 @@
                 <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> 240</p>
               </div>
             </div>
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
-                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">

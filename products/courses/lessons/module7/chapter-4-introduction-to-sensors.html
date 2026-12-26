@@ -69,11 +69,19 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-a-robot.html" data-ch="m7c1"><span>01</span>What Is a Robot?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-types-of-robots.html" data-ch="m7c2"><span>02</span>Types of Robots<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-robot-components.html" data-ch="m7c3"><span>03</span>Robot Components<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-introduction-to-sensors.html" aria-current="page" data-ch="m7c4"><span>04</span>Introduction to Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-touch-sensors.html" data-ch="m7c5"><span>05</span>Touch Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-light-sensors.html" data-ch="m7c6"><span>06</span>Light Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-distance-sensors.html" data-ch="m7c7"><span>07</span>Distance Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-robot-controllers.html" data-ch="m7c8"><span>08</span>Robot Controllers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-robot-logic.html" data-ch="m7c9"><span>09</span>Robot Logic<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-motors-and-movement.html" data-ch="m7c10"><span>10</span>Motors and Movement<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-automation-basics.html" data-ch="m7c11"><span>11</span>Automation Basics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-robot-decision-making.html" data-ch="m7c12"><span>12</span>Robot Decision Making<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-real-world-robotics.html" data-ch="m7c13"><span>13</span>Real World Robotics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-design-your-own-robot.html" data-ch="m7c14"><span>14</span>Design Your Own Robot<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m7c4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m7c4">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">How does a robot know what is happening around it? The answer lies in sensors — devices that detect physical quantities like light, temperature, distance, touch, and sound. Sensors are the robot's window to the world. Without them, a robot would be blind, deaf, and unable to react to anything.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">A sensor works by converting a physical measurement into an electrical signal that the robot's controller can understand. For example, a temperature sensor converts heat into a voltage. A light sensor converts brightness into a changing resistance. The controller reads this signal and decides how to respond. This process of converting real-world measurements into electrical signals is called transduction.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn about the most common types of sensors used in robotics, how they work at the physical level, and how robots use sensor data to navigate, interact, and make decisions. Sensors are the reason robots can avoid obstacles, follow lines, detect colors, and respond to their environment.</p>
+          </div>
+        </section>
 <section class="ch-sec" id="definition">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
@@ -152,41 +160,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
-            <a href="diagrams/diagram-04-introduction-sensors/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>Introduction to Sensors</strong>. It shows various sensors (touch, light, distance, sound, temperature) detecting different environmental inputs.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>click each sensor type; watch it detect the corresponding input; see the sensor data displayed as numbers</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>sensors are the robots senses — they convert physical phenomena (light, touch, distance) into electrical signals the controller can read</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">How does a robot know what is happening around it? The answer lies in sensors — devices that detect physical quantities like light, temperature, distance, touch, and sound. Sensors are the robot's window to the world. Without them, a robot would be blind, deaf, and unable to react to anything.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">A sensor works by converting a physical measurement into an electrical signal that the robot's controller can understand. For example, a temperature sensor converts heat into a voltage. A light sensor converts brightness into a changing resistance. The controller reads this signal and decides how to respond. This process of converting real-world measurements into electrical signals is called transduction.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn about the most common types of sensors used in robotics, how they work at the physical level, and how robots use sensor data to navigate, interact, and make decisions. Sensors are the reason robots can avoid obstacles, follow lines, detect colors, and respond to their environment.</p>
-          </div>
-        </section>
 <section class="ch-sec" id="how-it-works">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
@@ -212,6 +185,33 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Sensor fusion is the technique of combining data from multiple sensors to produce a more accurate and reliable understanding of the environment. For example, a robot might combine data from a camera, a distance sensor, and a touch sensor to determine its position. If one sensor gives a faulty reading, the others can compensate. This is why self-driving cars use cameras, radar, lidar, and ultrasonic sensors simultaneously.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The Nyquist-Shannon sampling theorem states that to accurately measure a changing signal, you must sample it at least twice as fast as the highest frequency change you want to detect. If a robot's wheel is vibrating at 50 Hz, the sensor must take at least 100 readings per second to accurately capture that vibration. Sampling too slowly leads to aliasing, where fast changes appear as slow, misleading patterns.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Some sensors are active — they emit energy and measure the reflection. Examples include ultrasonic sensors (emit sound pulses) and lidar (emit laser pulses). Other sensors are passive — they only receive energy from the environment. Examples include cameras (detect ambient light) and thermometers (detect infrared radiation). Active sensors work in darkness but consume more power.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-04-introduction-sensors/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Introduction to Sensors</strong>. It shows various sensors (touch, light, distance, sound, temperature) detecting different environmental inputs.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click each sensor type; watch it detect the corresponding input; see the sensor data displayed as numbers</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>sensors are the robots senses — they convert physical phenomena (light, touch, distance) into electrical signals the controller can read</span>
+            </li>
+            </ul>
+            </div>
           </div>
         </section>
 <section class="ch-sec" id="vocabulary">
@@ -318,23 +318,6 @@
                 <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> A sensor</p>
               </div>
             </div>
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
-                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">

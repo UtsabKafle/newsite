@@ -103,10 +103,22 @@ function sections(main) {
   return out;
 }
 
+/* One reading order for every chapter: learn (intro → idea → how) →
+   explore (diagram) → check (vocabulary … quiz … projects). Unknown
+   sections sit with the idea block so chapter-specific openings such
+   as "what-is" or "process" stay first. */
+const ORDER = { introduction: 10, 'introduction-hook': 11, definition: 20, 'real-life-example': 21, 'internet-vs-web': 22, 'key-terms': 23, 'how-it-works': 30, 'interactive-diagram': 40, vocabulary: 50, 'fun-facts': 60, misconceptions: 61, 'common-misconceptions': 61, 'knowledge-check': 70, 'critical-thinking': 80, 'mini-projects': 90, 'teacher-notes': 100 };
+function orderSections(secs) {
+  secs.forEach((s, i) => { s._i = i; });
+  secs.sort((a, b) => (ORDER[a.id] ?? 25) - (ORDER[b.id] ?? 25) || a._i - b._i);
+}
+
 export function chapterPage(m, c, src) {
   const root = '../../../../';
   const main = (src.match(/<main[^>]*>([\s\S]*?)<\/main>/) || [, src])[1];
   const secs = sections(main);
+  orderSections(secs);
+  const navSecs = secs.filter((x) => x.id !== 'teacher-notes');
   const style = keepStyle((src.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1]);
   const prev = m.chapters[c.n - 2], next = m.chapters[c.n];
   const nextMod = COURSE[m.n], kc = secs.find((x) => x.id === 'knowledge-check'), art = MODULE_ART['explorer-pack'][m.n - 1];
@@ -118,12 +130,14 @@ export function chapterPage(m, c, src) {
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page">${secs.map((x) => `<a href="#${x.id}">${esc(x.title)}</a>`).join('')}</nav>
+    <nav class="index" aria-label="On this page">${navSecs.map((x) => `<a href="#${x.id}">${esc(x.title)}</a>`).join('')}</nav>
     <details class="ch-all"><summary>All chapters ${icon('chevron')}</summary><ol>${m.chapters.map((x) => `<li><a href="${x.file}"${x.n === c.n ? ' aria-current="page"' : ''} data-ch="m${m.n}c${x.n}"><span>${pad(x.n)}</span>${esc(x.short || x.title)}<i class="tick">${icon('check')}</i></a></li>`).join('')}</ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m${m.n}c${c.n}">${icon('check')}<span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m${m.n}c${c.n}">
-${secs.map((x) => `<section class="ch-sec" id="${x.id}">${x.inner}</section>`).join('\n')}
+${secs.map((x) => x.id === 'teacher-notes'
+    ? `<section class="ch-sec ch-tn" id="${x.id}"><details><summary>Teacher notes ${icon('chevron')}</summary>${x.inner}</details></section>`
+    : `<section class="ch-sec" id="${x.id}">${x.inner}</section>`).join('\n')}
 ${pager(prev ? [prev.file, prev.short || prev.title, 'Previous'] : [m.file, m.title, 'Module'], next ? [next.file, next.short || next.title, 'Next'] : nextMod ? [`../${nextMod.dir}/${nextMod.file}`, nextMod.title, 'Next module'] : [`${root}products/courses/builder-pack.html`, 'Builder Pack', 'Next pack'], ` data-complete="m${m.n}c${c.n}"`)}
   </article>
 </div>`;

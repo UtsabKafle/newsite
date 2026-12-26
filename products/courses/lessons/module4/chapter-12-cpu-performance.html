@@ -69,7 +69,7 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-a-cpu.html" data-ch="m4c1"><span>01</span>What Is a CPU?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-cpu-architecture.html" data-ch="m4c2"><span>02</span>CPU Architecture<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-the-control-unit.html" data-ch="m4c3"><span>03</span>The Control Unit<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-the-alu.html" data-ch="m4c4"><span>04</span>The ALU<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-registers.html" data-ch="m4c5"><span>05</span>Registers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-cpu-cache.html" data-ch="m4c6"><span>06</span>CPU Cache<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-clock-speed.html" data-ch="m4c7"><span>07</span>Clock Speed &amp; Cycles<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-instruction-cycle.html" data-ch="m4c8"><span>08</span>The Instruction Cycle<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-pipelining.html" data-ch="m4c9"><span>09</span>Pipelining<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-cores-and-threads.html" data-ch="m4c10"><span>10</span>Cores &amp; Threads<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-instruction-sets.html" data-ch="m4c11"><span>11</span>Instruction Sets<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-cpu-performance.html" aria-current="page" data-ch="m4c12"><span>12</span>CPU Performance<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-heat-and-power.html" data-ch="m4c13"><span>13</span>Heat, Power &amp; Cooling<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-future-of-cpus.html" data-ch="m4c14"><span>14</span>Future of CPUs<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m4c12"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
@@ -146,15 +146,35 @@
               <p class="text-sm text-theme-muted">CPU performance is multi-dimensional. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('clock-speed')">Clock speed</span>, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipc')">IPC</span>, core count, cache, memory bandwidth, and thermal design all interact in complex ways. The best CPU for one workload may be mediocre for another. This is why choosing a CPU requires understanding both the processor's specifications and the tasks you intend to run.</p>
             </div>
             <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              At a deeper level, cpu performance involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('benchmark')">Benchmark</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
+            </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to explore CPU Performance.</p>
+            <a href="diagrams/diagram-12-performance/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>CPU Performance</strong>. It shows a performance dashboard showing factors that affect CPU speed: clock, cores, cache, and architecture.
             </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipc')">IPC</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('flops')">FLOPS</span> design helps the system recover instead of shutting down completely.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
-            </p></div>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>adjust different performance factors; watch benchmark scores change; see real-world application performance</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>CPU performance depends on a combination of clock speed, core count, cache size, and architectural efficiency — not just one factor</span>
+            </li>
+            </ul>
+            </div>
+          </div>
         </section>
 <section class="ch-sec" id="vocabulary">
           <div class="glass-panel p-6 lg:p-8">
@@ -220,34 +240,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to explore CPU Performance.</p>
-            <a href="diagrams/diagram-12-performance/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>CPU Performance</strong>. It shows a performance dashboard showing factors that affect CPU speed: clock, cores, cache, and architecture.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>adjust different performance factors; watch benchmark scores change; see real-world application performance</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>CPU performance depends on a combination of clock speed, core count, cache size, and architectural efficiency — not just one factor</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
 <section class="ch-sec" id="knowledge-check">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
@@ -288,29 +280,6 @@
               </div>
 
             </div>
-
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) {
-                      if (!a.classList.contains('revealed')) hidden = true;
-                    });
-                    answers.forEach(function(a) {
-                      a.classList.toggle('revealed', hidden);
-                    });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">

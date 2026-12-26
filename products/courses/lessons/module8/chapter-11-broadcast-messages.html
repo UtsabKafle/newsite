@@ -69,11 +69,19 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-introduction-to-scratch.html" data-ch="m8c1"><span>01</span>Introduction to Scratch<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-the-scratch-interface.html" data-ch="m8c2"><span>02</span>The Scratch Interface<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-sprites-and-stage.html" data-ch="m8c3"><span>03</span>Sprites and Stage<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-motion-blocks.html" data-ch="m8c4"><span>04</span>Motion Blocks<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-looks-blocks.html" data-ch="m8c5"><span>05</span>Looks Blocks<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-sound-blocks.html" data-ch="m8c6"><span>06</span>Sound Blocks<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-events.html" data-ch="m8c7"><span>07</span>Events<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-loops.html" data-ch="m8c8"><span>08</span>Loops<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-conditions.html" data-ch="m8c9"><span>09</span>Conditions<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-variables.html" data-ch="m8c10"><span>10</span>Variables<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-broadcast-messages.html" aria-current="page" data-ch="m8c11"><span>11</span>Broadcast Messages<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-simple-game-logic.html" data-ch="m8c12"><span>12</span>Simple Game Logic<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-animation-projects.html" data-ch="m8c13"><span>13</span>Animation Projects<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-build-your-own-game.html" data-ch="m8c14"><span>14</span>Build Your Own Game<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m8c11"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m8c11">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In a play, when one actor finishes a scene, the next actor knows to enter because someone signaled them — maybe a doorbell rang, or a character shouted 'Come in!'. In Scratch, sprites communicate the same way using <span class="vocab cursor-pointer" onclick="scrollToVocabulary('broadcast-messages')">Broadcast Messages</span>. Broadcasts let one sprite send a message that all other sprites (and the stage) can hear and respond to. They are Scratch's way of coordinating actions between multiple characters.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Broadcasts solve an important problem: how do you make multiple sprites do things at the right time? Without broadcasts, you would have to rely on timers or complex condition chains. With broadcasts, any sprite can announce an event — 'Enemy Defeated', 'Level Complete', 'Coin Collected' — and any other sprite can respond by running its own script for that message. This keeps your project organized and modular.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn how to send and receive <span class="vocab cursor-pointer" onclick="scrollToVocabulary('broadcast-messages')">Broadcast Messages</span>, understand the difference between 'broadcast' and 'broadcast and wait', design communication systems between sprites, and use broadcasts to create coordinated multi-sprite behaviors. By the end, you will be able to orchestrate complex interactions between many sprites.</p>
+          </div>
+        </section>
 <section class="ch-sec" id="definition">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
@@ -152,41 +160,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
-            <a href="diagrams/diagram-11-broadcast-messages/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>Broadcast Messages</strong>. It shows one sprite broadcasting a message and other sprites receiving it and starting their scripts.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>click to send a broadcast; watch all receiving sprites react; see how messages coordinate multiple sprites</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>broadcasts allow sprites to communicate with each other — one sprite sends a message and others can respond to it</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In a play, when one actor finishes a scene, the next actor knows to enter because someone signaled them — maybe a doorbell rang, or a character shouted 'Come in!'. In Scratch, sprites communicate the same way using <span class="vocab cursor-pointer" onclick="scrollToVocabulary('broadcast-messages')">Broadcast Messages</span>. Broadcasts let one sprite send a message that all other sprites (and the stage) can hear and respond to. They are Scratch's way of coordinating actions between multiple characters.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Broadcasts solve an important problem: how do you make multiple sprites do things at the right time? Without broadcasts, you would have to rely on timers or complex condition chains. With broadcasts, any sprite can announce an event — 'Enemy Defeated', 'Level Complete', 'Coin Collected' — and any other sprite can respond by running its own script for that message. This keeps your project organized and modular.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will learn how to send and receive <span class="vocab cursor-pointer" onclick="scrollToVocabulary('broadcast-messages')">Broadcast Messages</span>, understand the difference between 'broadcast' and 'broadcast and wait', design communication systems between sprites, and use broadcasts to create coordinated multi-sprite behaviors. By the end, you will be able to orchestrate complex interactions between many sprites.</p>
-          </div>
-        </section>
 <section class="ch-sec" id="how-it-works">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
@@ -212,6 +185,33 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The order of receiver execution when a broadcast is sent is not guaranteed. Scratch runs receiving scripts in parallel through its interleaving scheduler. If you need a specific order, either use 'broadcast and wait' or design your broadcasts so that the first broadcast triggers the first action, which then sends a second broadcast for the next action, creating a sequential chain.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Multiple broadcasts can be sent in sequence. A sprite might broadcast 'show intro', wait 2 seconds, broadcast 'start gameplay', wait for 'game over' to be received, then broadcast 'show results'. This pattern creates a complete game flow controlled by broadcast-driven state transitions, similar to finite state machines used in professional game development.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Broadcasts can carry no data beyond the message name. If you need to send data with a broadcast (like the amount of damage dealt or the type of power-up collected), combine broadcasts with variables. Set a shared variable before broadcasting, and receivers can read it. For example: set 'damageAmount' to 25, then broadcast 'enemy hit'. The enemy sprite reads 'damageAmount' and subtracts it from its health.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-11-broadcast-messages/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Broadcast Messages</strong>. It shows one sprite broadcasting a message and other sprites receiving it and starting their scripts.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click to send a broadcast; watch all receiving sprites react; see how messages coordinate multiple sprites</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>broadcasts allow sprites to communicate with each other — one sprite sends a message and others can respond to it</span>
+            </li>
+            </ul>
+            </div>
           </div>
         </section>
 <section class="ch-sec" id="vocabulary">
@@ -318,23 +318,6 @@
                 <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> 240</p>
               </div>
             </div>
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
-                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">

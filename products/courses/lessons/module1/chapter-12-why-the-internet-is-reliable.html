@@ -69,11 +69,17 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#what-is-redundancy">What Is Route Redundancy?</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Misconceptions</a><a href="#knowledge-check">Knowledge Check</a><a href="#critical-thinking">Critical Thinking</a><a href="#mini-projects">Mini Projects</a><a href="#teacher-notes">Teacher Notes</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#what-is-redundancy">What Is Route Redundancy?</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Misconceptions</a><a href="#knowledge-check">Knowledge Check</a><a href="#critical-thinking">Critical Thinking</a><a href="#mini-projects">Mini Projects</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-the-internet.html" data-ch="m1c1"><span>01</span>What Is the Internet?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-how-devices-connect.html" data-ch="m1c2"><span>02</span>How Devices Connect<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-what-happens-when-you-open-a-website.html" data-ch="m1c3"><span>03</span>What Happens When You Open a Website<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-understanding-servers.html" data-ch="m1c4"><span>04</span>Understanding Servers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-packets.html" data-ch="m1c5"><span>05</span>Packets<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-ip-addresses.html" data-ch="m1c6"><span>06</span>IP Addresses<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-dns.html" data-ch="m1c7"><span>07</span>DNS<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-routers-and-data-paths.html" data-ch="m1c8"><span>08</span>Routers and Data Paths<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-undersea-internet-cables.html" data-ch="m1c9"><span>09</span>Undersea Internet Cables<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-data-centers.html" data-ch="m1c10"><span>10</span>Data Centers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-the-journey-of-a-webpage.html" data-ch="m1c11"><span>11</span>The Journey of a Webpage<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-why-the-internet-is-reliable.html" aria-current="page" data-ch="m1c12"><span>12</span>Why the Internet Is Reliable<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-cloud-computing.html" data-ch="m1c13"><span>13</span>Cloud Computing<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-internet-safety-basics.html" data-ch="m1c14"><span>14</span>Internet Safety Basics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m1c12"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m1c12">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The internet was designed with a fundamental principle: no single point of failure should be able to take it down. This <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">resilience</span> is built into every layer, from the physical cables on the ocean floor to the routing protocols that decide where your data goes next. In this chapter, we explore why the internet keeps working even when things go wrong.</p>
+          </div>
+        </section>
 <section class="ch-sec" id="what-is-redundancy">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">What Is Route Redundancy?</h2>
@@ -88,24 +94,6 @@
                 <p class="text-xs text-theme-faint">Routers automatically detect the failure and redirect data around it in milliseconds.</p>
               </div>
             </div>
-          </div>
-        </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
-            <a href="diagrams/diagram-12-route-redundancy/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The interactive diagram for this chapter illustrates <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> with a mesh of connected routers. You will see multiple paths between a source and destination. Clicking on any path will highlight it and show the sequence of routers it traverses. When you trigger a simulated failure (by clicking a router or cable), the diagram animates the rerouting process: affected paths turn red, routers recalculate, and alternative paths glow green as traffic shifts. The diagram also displays <span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">latency</span> measurements for each path so you can compare the primary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> with its backups.</p>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
-            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The internet was designed with a fundamental principle: no single point of failure should be able to take it down. This <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">resilience</span> is built into every layer, from the physical cables on the ocean floor to the routing protocols that decide where your data goes next. In this chapter, we explore why the internet keeps working even when things go wrong.</p>
           </div>
         </section>
 <section class="ch-sec" id="how-it-works">
@@ -126,15 +114,19 @@
               <p class="text-sm text-theme-muted">Understanding how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span> connect helps you explain why the internet is reliable to a friend using your own words — not just memorizing definitions.</p>
             </div>
             <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              At a deeper level, why the internet is reliable involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">Redundancy</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">Route</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">Packet</span> design helps the system recover instead of shutting down completely.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
-            </p></div>
+            </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-12-route-redundancy/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="text-theme-muted leading-relaxed text-[14px] lg:text-base mt-4">The interactive diagram for this chapter illustrates <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> <span class="vocab cursor-pointer" onclick="scrollToVocabulary('redundancy')">redundancy</span> with a mesh of connected routers. You will see multiple paths between a source and destination. Clicking on any path will highlight it and show the sequence of routers it traverses. When you trigger a simulated failure (by clicking a router or cable), the diagram animates the rerouting process: affected paths turn red, routers recalculate, and alternative paths glow green as traffic shifts. The diagram also displays <span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">latency</span> measurements for each path so you can compare the primary <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> with its backups.</p>
+          </div>
         </section>
 <section class="ch-sec" id="vocabulary">
           <div class="glass-panel p-6 lg:p-8">
@@ -189,21 +181,100 @@
 <section class="ch-sec" id="knowledge-check">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
+
             <div class="mt-6 space-y-6">
-              <div><p class="text-sm font-semibold text-brand-200 mb-2">Multiple Choice</p><ol class="list-decimal pl-5 space-y-3 text-theme-muted text-[14px]">
-                <li>What does <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> stand for? <span class="block text-xs text-theme-faint mt-1">A) Basic Gateway Protocol &nbsp; B) Border Gateway Protocol &nbsp; C) <span class="vocab cursor-pointer" onclick="scrollToVocabulary('backbone')">Backbone</span> Gateway Protocol &nbsp; D) Broad Global Protocol</span></li>
-                <li>What happens when a router detects that a path has failed? <span class="block text-xs text-theme-faint mt-1">A) The internet stops working &nbsp; B) The router waits for a technician &nbsp; C) It automatically recalculates a new <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">route</span> &nbsp; D) It sends a signal to the user</span></li>
-                <li>What is an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('autonomous-system')">Autonomous System</span>? <span class="block text-xs text-theme-faint mt-1">A) A single computer &nbsp; B) A network under one administrative control &nbsp; C) A type of router &nbsp; D) A fiber optic cable</span></li>
-              </ol></div>
-              <div><p class="text-sm font-semibold text-brand-200 mb-2">True or False</p><ol class="list-decimal pl-5 space-y-3 text-theme-muted text-[14px]">
-                <li>The internet has a single master cable that connects all countries. <span class="block text-xs text-theme-faint mt-1">Answer: False</span></li>
-                <li>Redundant <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span> help the internet keep working when parts of it break. <span class="block text-xs text-theme-faint mt-1">Answer: True</span></li>
-              </ol></div>
-              <div><p class="text-sm font-semibold text-brand-200 mb-2">Matching</p><p class="text-theme-muted text-[14px]">Match each term to its description:<br>1. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('bgp')">BGP</span> &mdash; <span class="text-theme-faint">Routing protocol for the internet</span><br>2. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('isp')">ISP</span> &mdash; <span class="text-theme-faint">Company that provides internet access</span><br>3. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('failover')">Failover</span> &mdash; <span class="text-theme-faint">Automatic switch to backup</span><br>4. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('latency')">Latency</span> &mdash; <span class="text-theme-faint">Delay in data transmission</span></p></div>
-              <div><p class="text-sm font-semibold text-brand-200 mb-2">Fill in the Blanks</p><ol class="list-decimal pl-5 space-y-3 text-theme-muted text-[14px]">
-                <li>________ is the ability of a network to maintain service during failures. <span class="block text-xs text-theme-faint mt-1">Answer: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('resilience')">Resilience</span></span></li>
-                <li>________ are large networks under a single administrative control that exchange routing information. <span class="block text-xs text-theme-faint mt-1">Answer: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('autonomous-system')">Autonomous Systems</span></span></li>
-              </ol></div>
+
+              <!-- MCQ 1 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. What does BGP stand for?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Basic Gateway Protocol</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Border Gateway Protocol</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Backbone Gateway Protocol</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Broad Global Protocol</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Border Gateway Protocol</p>
+              </div>
+
+              <!-- MCQ 2 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. What happens when a router detects that a path has failed?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> The internet stops working</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> The router waits for a technician</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> It automatically recalculates a new route</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> It sends a signal to the user</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> It automatically recalculates a new route</p>
+              </div>
+
+              <!-- MCQ 3 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. What is an Autonomous System?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A single computer</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A network under one administrative control</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A type of router</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> A fiber optic cable</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> A network under one administrative control</p>
+              </div>
+
+              <!-- MCQ 4 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">4. The internet has a single master cable that connects all countries.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq4" class="accent-brand-500"> True</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq4" class="accent-brand-500"> False</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> False</p>
+              </div>
+
+              <!-- MCQ 5 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">5. Redundant routes help the internet keep working when parts of it break.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq5" class="accent-brand-500"> True</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq5" class="accent-brand-500"> False</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> True</p>
+              </div>
+
+              <!-- MCQ 6 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">6. Matching: which pairing is correct?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> BGP → Routing protocol for the internet</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> ISP → Delay in data transmission</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> Failover → Company that provides internet access</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> Latency → Automatic switch to backup</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> BGP → Routing protocol for the internet</p>
+              </div>
+
+              <!-- MCQ 7 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">7. ______ is the ability of a network to maintain service during failures.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> Resilience</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> Latency</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> Bandwidth</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> Failover</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Resilience</p>
+              </div>
+
+              <!-- MCQ 8 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">8. ______ are large networks under a single administrative control that exchange routing information.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> Autonomous Systems</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> Local area networks</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> Firewalls</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> Routers</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Autonomous Systems</p>
+              </div>
             </div>
           </div>
         </section>
@@ -226,7 +297,7 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="teacher-notes">
+<section class="ch-sec ch-tn" id="teacher-notes"><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Teacher Notes</h2>
             <div class="mt-6 space-y-4">
@@ -235,7 +306,7 @@
               <div class="p-4 rounded-xl bg-brand-500/[0.03] border border-brand-500/10"><p class="text-sm font-semibold text-brand-200">Extended Activity</p><p class="text-xs text-theme-muted mt-1.5">Organize the class into groups representing different ASes. Give each group a few paper <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">packets</span>. Have them physically pass <span class="vocab cursor-pointer" onclick="scrollToVocabulary('packet')">packets</span> between groups along designated <span class="vocab cursor-pointer" onclick="scrollToVocabulary('route')">routes</span>. Introduce a failure (remove a group or connection) and observe how groups adapt and find new paths.</p></div>
             </div>
           </div>
-        </section>
+        </details></details></details></details></section>
 <nav class="pager" aria-label="Previous and next">
   <a href="chapter-11-the-journey-of-a-webpage.html"><svg class="ic arr back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous</small>The Journey of a Webpage</span></a>
   <a href="chapter-13-cloud-computing.html" data-complete="m1c12"><span><small>Next</small>Cloud Computing</span><svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>

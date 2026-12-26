@@ -69,11 +69,25 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#what-is-ip">What Is an IP Address?</a><a href="#why-need-ip">Why Do We Need IP Addresses?</a><a href="#example-ip">Example</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction: Why Every Device Needs a Unique Address</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts About IP Addresses</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a><a href="#critical-thinking">Critical Thinking Questions</a><a href="#mini-projects">Mini Projects</a><a href="#teacher-notes">Teacher Notes</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction: Why Every Device Needs a Unique Address</a><a href="#what-is-ip">What Is an IP Address?</a><a href="#why-need-ip">Why Do We Need IP Addresses?</a><a href="#example-ip">Example</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts About IP Addresses</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a><a href="#critical-thinking">Critical Thinking Questions</a><a href="#mini-projects">Mini Projects</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-the-internet.html" data-ch="m1c1"><span>01</span>What Is the Internet?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-how-devices-connect.html" data-ch="m1c2"><span>02</span>How Devices Connect<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-what-happens-when-you-open-a-website.html" data-ch="m1c3"><span>03</span>What Happens When You Open a Website<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-understanding-servers.html" data-ch="m1c4"><span>04</span>Understanding Servers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-packets.html" data-ch="m1c5"><span>05</span>Packets<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-ip-addresses.html" aria-current="page" data-ch="m1c6"><span>06</span>IP Addresses<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-dns.html" data-ch="m1c7"><span>07</span>DNS<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-routers-and-data-paths.html" data-ch="m1c8"><span>08</span>Routers and Data Paths<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-undersea-internet-cables.html" data-ch="m1c9"><span>09</span>Undersea Internet Cables<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-data-centers.html" data-ch="m1c10"><span>10</span>Data Centers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-the-journey-of-a-webpage.html" data-ch="m1c11"><span>11</span>The Journey of a Webpage<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-why-the-internet-is-reliable.html" data-ch="m1c12"><span>12</span>Why the Internet Is Reliable<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-cloud-computing.html" data-ch="m1c13"><span>13</span>Cloud Computing<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-internet-safety-basics.html" data-ch="m1c14"><span>14</span>Internet Safety Basics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m1c6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m1c6">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction: Why Every Device Needs a Unique Address</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              In the previous chapter, we learned that data is broken into packets. But how does each packet know exactly where to go? The answer lies in the <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP address</span></strong> — a unique numeric label assigned to every device connected to the Internet.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              Without <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span>, packets would wander aimlessly like letters with no address on the envelope. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span> make it possible for routers to forward data across the globe with pinpoint accuracy.
+            </p>
+            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+              In this chapter, we will explore what <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span> look like, the difference between <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span>, how devices get their addresses, and why the world is gradually transitioning to <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span>.
+            </p>
+          </div>
+        </section>
 <section class="ch-sec" id="what-is-ip">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">What Is an IP Address?</h2>
@@ -127,60 +141,6 @@
                 <li>&bull; Route Internet traffic</li>
               </ul>
             </div>
-          </div>
-        </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to explore how IP addresses work.</p>
-            <a href="diagrams/diagram-06-ip-address/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <div class="mt-4 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-3">Step-by-Step Walkthrough</p>
-            <div class="space-y-4 text-sm text-theme-muted">
-            <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">1</span>
-            <div><strong class="text-theme">You type a URL.</strong> Your browser needs the server's <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP address</span>. It asks <span class="vocab cursor-pointer" onclick="scrollToVocabulary('dns')">DNS</span> for <code class="text-brand-300 font-mono text-xs">google.com</code>.</div>
-            </div>
-            <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">2</span>
-            <div><strong class="text-theme"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dns')">DNS</span> returns the IP.</strong> Google's server IP is, for example, <code class="text-brand-300 font-mono text-xs">142.250.193.14</code>.</div>
-            </div>
-            <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">3</span>
-            <div><strong class="text-theme">Packet created.</strong> Your device creates a packet with: source IP (your device), destination IP (Google server), and the request data.</div>
-            </div>
-            <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">4</span>
-            <div><strong class="text-theme">Router reads destination.</strong> Your home router looks at the destination IP and forwards the packet to your ISP's gateway.</div>
-            </div>
-            <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">5</span>
-            <div><strong class="text-theme">Internet routing.</strong> Routers across the Internet examine the destination IP and forward the packet hop-by-hop toward Google's network.</div>
-            </div>
-            <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">6</span>
-            <div><strong class="text-theme">Google replies.</strong> The server sends back a response packet, using your source IP as the destination address — and the process repeats in reverse.</div>
-            </div>
-            </div>
-            </div>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction: Why Every Device Needs a Unique Address</h2>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              In the previous chapter, we learned that data is broken into packets. But how does each packet know exactly where to go? The answer lies in the <strong class="text-brand-200"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP address</span></strong> — a unique numeric label assigned to every device connected to the Internet.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              Without <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span>, packets would wander aimlessly like letters with no address on the envelope. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span> make it possible for routers to forward data across the globe with pinpoint accuracy.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              In this chapter, we will explore what <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span> look like, the difference between <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span> and <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span>, how devices get their addresses, and why the world is gradually transitioning to <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span>.
-            </p>
           </div>
         </section>
 <section class="ch-sec" id="how-it-works">
@@ -255,15 +215,47 @@
               </ul>
             </div>
             <h3 class="mt-8 text-xl font-display font-bold lg:text-2xl">Advanced</h3>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              At a deeper level, <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">ip addresses</span> involves rules and patterns that engineers use worldwide. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP Address</span> follows standards so different brands and devices can still work together. That is why your phone, school laptop, and game console can all connect to the same network or use the same apps.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span> does not happen in a straight line. Systems often use backup paths, error checking, and retries so information arrives correctly. When something fails, smart <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span> design helps the system recover instead of shutting down completely.
-            </p>
-            <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-              Scientists and engineers keep improving these systems every year — making them faster, safer, and more energy-efficient. The ideas you learn in this chapter are the same building blocks used in real data centers, robots, apps, and websites around the world.
-            </p></div>
+            </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to explore how IP addresses work.</p>
+            <a href="diagrams/diagram-06-ip-address/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <div class="mt-4 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-3">Step-by-Step Walkthrough</p>
+            <div class="space-y-4 text-sm text-theme-muted">
+            <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">1</span>
+            <div><strong class="text-theme">You type a URL.</strong> Your browser needs the server's <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP address</span>. It asks <span class="vocab cursor-pointer" onclick="scrollToVocabulary('dns')">DNS</span> for <code class="text-brand-300 font-mono text-xs">google.com</code>.</div>
+            </div>
+            <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">2</span>
+            <div><strong class="text-theme"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dns')">DNS</span> returns the IP.</strong> Google's server IP is, for example, <code class="text-brand-300 font-mono text-xs">142.250.193.14</code>.</div>
+            </div>
+            <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">3</span>
+            <div><strong class="text-theme">Packet created.</strong> Your device creates a packet with: source IP (your device), destination IP (Google server), and the request data.</div>
+            </div>
+            <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">4</span>
+            <div><strong class="text-theme">Router reads destination.</strong> Your home router looks at the destination IP and forwards the packet to your ISP's gateway.</div>
+            </div>
+            <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">5</span>
+            <div><strong class="text-theme">Internet routing.</strong> Routers across the Internet examine the destination IP and forward the packet hop-by-hop toward Google's network.</div>
+            </div>
+            <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-brand-500/20 text-brand-300 text-xs flex items-center justify-center flex-shrink-0 font-bold">6</span>
+            <div><strong class="text-theme">Google replies.</strong> The server sends back a response packet, using your source IP as the destination address — and the process repeats in reverse.</div>
+            </div>
+            </div>
+            </div>
+          </div>
         </section>
 <section class="ch-sec" id="vocabulary">
           <div class="glass-panel p-6 lg:p-8">
@@ -341,80 +333,99 @@
 <section class="ch-sec" id="knowledge-check">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
-            <p class="mt-2 text-sm text-theme-muted">Test your understanding of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span>.</p>
 
             <div class="mt-6 space-y-6">
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">1. What does IP stand for?</p>
+
+              <!-- MCQ 1 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">1. What does IP stand for?</p>
                 <div class="mt-2 space-y-2 text-sm text-theme-muted">
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Internet Protocol</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Internal Process</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Information Packet</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> <span>Integrated Path</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Internet Protocol</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Internal Process</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Information Packet</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq1" class="accent-brand-500"> Integrated Path</label>
                 </div>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">Internet Protocol.</p></details>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> Internet Protocol</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">2. How many bits are in an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span> address?</p>
+              <!-- MCQ 2 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">2. How many bits are in an IPv4 address?</p>
                 <div class="mt-2 space-y-2 text-sm text-theme-muted">
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>16 bits</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>32 bits</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>64 bits</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> <span>128 bits</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> 16 bits</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> 32 bits</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> 64 bits</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq2" class="accent-brand-500"> 128 bits</label>
                 </div>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">32 bits.</p></details>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> 32 bits</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">3. Which protocol automatically assigns <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span> to devices on a network?</p>
+              <!-- MCQ 3 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">3. Which protocol automatically assigns IP addresses to devices on a network?</p>
                 <div class="mt-2 space-y-2 text-sm text-theme-muted">
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dns')">DNS</span></span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span><span class="vocab cursor-pointer" onclick="scrollToVocabulary('nat')">NAT</span></span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dhcp')">DHCP</span></span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> <span>HTTP</span></label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> DNS</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> NAT</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> DHCP</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq3" class="accent-brand-500"> HTTP</label>
                 </div>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dhcp')">DHCP</span> (Dynamic Host Configuration Protocol).</p></details>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> DHCP (Dynamic Host Configuration Protocol).</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">4. True or False: <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span> was created because we ran out of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span> addresses.</p>
-                <div class="mt-2 flex gap-4 text-sm text-theme-muted">
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="tf1" class="accent-brand-500"> <span>True</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="tf1" class="accent-brand-500"> <span>False</span></label>
+              <!-- MCQ 4 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">4. True or False: IPv6 was created because we ran out of IPv4 addresses.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq4" class="accent-brand-500"> True</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq4" class="accent-brand-500"> False</label>
                 </div>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">True. The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span> address pool was exhausted in 2011.</p></details>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> True</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">5. True or False: The <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP address</span> 127.0.0.1 refers to your own computer.</p>
-                <div class="mt-2 flex gap-4 text-sm text-theme-muted">
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="tf2" class="accent-brand-500"> <span>True</span></label>
-                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="tf2" class="accent-brand-500"> <span>False</span></label>
+              <!-- MCQ 5 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">5. True or False: The IP address 127.0.0.1 refers to your own computer.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq5" class="accent-brand-500"> True</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq5" class="accent-brand-500"> False</label>
                 </div>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">True. 127.0.0.1 is the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('loopback')">loopback</span> address (localhost).</p></details>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> True</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">6. Matching: Connect each term to its description.</p>
-                <div class="mt-2 grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-theme-muted">
-                  <div class="glass-panel p-3"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv4')">IPv4</span></div>
-                  <div class="glass-panel p-3">32-bit address, e.g., 192.168.1.1</div>
-                  <div class="glass-panel p-3"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('ipv6')">IPv6</span></div>
-                  <div class="glass-panel p-3">128-bit address, e.g., 2001:db8::1</div>
-                  <div class="glass-panel p-3"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('nat')">NAT</span></div>
-                  <div class="glass-panel p-3">Maps private IPs to a <span class="vocab cursor-pointer" onclick="scrollToVocabulary('public-ip')">public IP</span></div>
+              <!-- MCQ 6 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">6. Matching: which term pairs correctly with its description?</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> IPv4 → 32-bit address, e.g. 192.168.1.1</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> IPv6 → Maps private IPs to a public IP</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> NAT → 128-bit address, e.g. 2001:db8::1</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq6" class="accent-brand-500"> NAT → 32-bit address, e.g. 192.168.1.1</label>
                 </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> IPv4 → 32-bit address, e.g. 192.168.1.1</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">7. Fill in the blank: A __________ mask separates the network and host parts of an <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP address</span>.</p>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1">Subnet.</p></details>
+              <!-- MCQ 7 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">7. Fill in the blank: A ______ mask separates the network and host parts of an IP address.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> subnet</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> network</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> host</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq7" class="accent-brand-500"> broadcast</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> subnet</p>
               </div>
 
-              <div class="glass-panel p-4">
-                <p class="font-display font-semibold text-brand-200 text-sm">8. Fill in the blank: __________ translates domain names like <code class="text-brand-300 font-mono text-xs">google.com</code> into <span class="vocab cursor-pointer" onclick="scrollToVocabulary('ip-address')">IP addresses</span>.</p>
-                <details class="mt-2"><summary class="text-xs text-brand-300 cursor-pointer hover:text-theme">Show answer</summary><p class="text-xs text-green-400 mt-1"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('dns')">DNS</span> (Domain Name System).</p></details>
+              <!-- MCQ 8 -->
+              <div class="kb-check">
+                <p class="text-sm font-semibold text-theme">8. Fill in the blank: ______ translates domain names like google.com into IP addresses.</p>
+                <div class="mt-2 space-y-2 text-sm text-theme-muted">
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> DNS (Domain Name System)</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> NAT</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> DHCP</label>
+                  <label class="flex items-center gap-2 cursor-pointer py-2"><input type="radio" name="mcq8" class="accent-brand-500"> HTTP</label>
+                </div>
+                <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> DNS (Domain Name System)</p>
               </div>
             </div>
           </div>
@@ -453,7 +464,7 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="teacher-notes">
+<section class="ch-sec ch-tn" id="teacher-notes"><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><details><summary>Teacher notes <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Teacher Notes</h2>
             <div class="space-y-4 mt-4 text-sm text-theme-muted">
@@ -487,7 +498,7 @@
               </div>
             </div>
           </div>
-        </section>
+        </details></details></details></details></section>
 <nav class="pager" aria-label="Previous and next">
   <a href="chapter-5-packets.html"><svg class="ic arr back" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Previous</small>Packets</span></a>
   <a href="chapter-7-dns.html" data-complete="m1c6"><span><small>Next</small>DNS</span><svg class="ic arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></nav>

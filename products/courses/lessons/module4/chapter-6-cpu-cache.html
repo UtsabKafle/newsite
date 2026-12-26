@@ -69,7 +69,7 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-a-cpu.html" data-ch="m4c1"><span>01</span>What Is a CPU?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-cpu-architecture.html" data-ch="m4c2"><span>02</span>CPU Architecture<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-the-control-unit.html" data-ch="m4c3"><span>03</span>The Control Unit<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-the-alu.html" data-ch="m4c4"><span>04</span>The ALU<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-registers.html" data-ch="m4c5"><span>05</span>Registers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-cpu-cache.html" aria-current="page" data-ch="m4c6"><span>06</span>CPU Cache<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-clock-speed.html" data-ch="m4c7"><span>07</span>Clock Speed &amp; Cycles<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-instruction-cycle.html" data-ch="m4c8"><span>08</span>The Instruction Cycle<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-pipelining.html" data-ch="m4c9"><span>09</span>Pipelining<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-cores-and-threads.html" data-ch="m4c10"><span>10</span>Cores &amp; Threads<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-instruction-sets.html" data-ch="m4c11"><span>11</span>Instruction Sets<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-cpu-performance.html" data-ch="m4c12"><span>12</span>CPU Performance<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-heat-and-power.html" data-ch="m4c13"><span>13</span>Heat, Power &amp; Cooling<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-future-of-cpus.html" data-ch="m4c14"><span>14</span>Future of CPUs<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m4c6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
@@ -124,6 +124,34 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">
               Some modern CPUs feature <span class="text-brand-200">hardware prefetching</span>, where the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cache')">cache</span> controller predicts future memory accesses and loads data before the CPU requests it. The prefetcher detects patterns like sequential access (streaming through arrays) or strided access (accessing every Nth element) and proactively fetches <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cache-line')">cache lines</span>. Prefetching can dramatically reduce <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cache-miss')">cache miss</span> rates but must be tuned carefully to avoid polluting the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('cache')">cache</span> with unused data.
             </p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Explore the L1, L2, and L3 cache hierarchy and see how data moves between cache levels.</p>
+            <a href="diagrams/diagram-06-cache/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>CPU Cache</strong>. It shows the cache hierarchy (L1, L2, L3) with data moving between cache levels and RAM.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click to request data; watch it travel from RAM through cache levels to the CPU; see the speed difference at each level</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>CPU cache is a small, ultra-fast memory that stores frequently accessed data to speed up processing — the closer to the CPU core, the faster</span>
+            </li>
+            </ul>
+            </div>
           </div>
         </section>
 <section class="ch-sec" id="vocabulary">
@@ -196,34 +224,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Explore the L1, L2, and L3 cache hierarchy and see how data moves between cache levels.</p>
-            <a href="diagrams/diagram-06-cache/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>CPU Cache</strong>. It shows the cache hierarchy (L1, L2, L3) with data moving between cache levels and RAM.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>click to request data; watch it travel from RAM through cache levels to the CPU; see the speed difference at each level</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>CPU cache is a small, ultra-fast memory that stores frequently accessed data to speed up processing — the closer to the CPU core, the faster</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
 <section class="ch-sec" id="knowledge-check">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Knowledge Check</h2>
@@ -264,29 +264,6 @@
               </div>
 
             </div>
-
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) {
-                      if (!a.classList.contains('revealed')) hidden = true;
-                    });
-                    answers.forEach(function(a) {
-                      a.classList.toggle('revealed', hidden);
-                    });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">

@@ -172,6 +172,14 @@
 .reader .kb-answer.revealed { display:block; }
 @media (max-width:480px) { .qbar { flex-wrap:wrap; border-radius:26px; } .qbar-meter { order:3; flex:1 0 calc(100% - 1.25rem); margin-bottom:8px; } }
 
+/* Teacher notes: collapsed by default and left out of the student index. */
+.reader .ch-tn > details > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:52px; padding:.75rem 1.25rem; border-radius:18px; background:var(--s1); font-weight:500; cursor:pointer; list-style:none; }
+.reader .ch-tn > details > summary::-webkit-details-marker { display:none; }
+.reader .ch-tn > details > summary .ic { flex:none; width:18px; height:18px; transition:rotate .3s var(--out); }
+.reader .ch-tn > details[open] > summary .ic { rotate:180deg; }
+.reader .ch-tn > details > .glass-panel { margin-top:1rem; padding:0!important; background:none!important; border:0!important; border-radius:0!important; }
+.reader .ch-tn > details > .glass-panel > h2 { margin:0 0 .75rem; font-size:var(--t-sub); font-weight:300; letter-spacing:-.02em; }
+
 /* A line with an icon and linked words reads as one line of text, not as columns. */
 .reader :is(li,p).flex:has(> .vocab) { display:block; position:relative; }
 .reader :is(li,p).flex:has(> .vocab):has(> svg:first-child) { padding-left:1.625rem; }

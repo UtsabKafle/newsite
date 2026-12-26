@@ -69,11 +69,19 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-a-robot.html" data-ch="m7c1"><span>01</span>What Is a Robot?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-types-of-robots.html" data-ch="m7c2"><span>02</span>Types of Robots<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-robot-components.html" data-ch="m7c3"><span>03</span>Robot Components<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-introduction-to-sensors.html" data-ch="m7c4"><span>04</span>Introduction to Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-touch-sensors.html" data-ch="m7c5"><span>05</span>Touch Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-light-sensors.html" aria-current="page" data-ch="m7c6"><span>06</span>Light Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-distance-sensors.html" data-ch="m7c7"><span>07</span>Distance Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-robot-controllers.html" data-ch="m7c8"><span>08</span>Robot Controllers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-robot-logic.html" data-ch="m7c9"><span>09</span>Robot Logic<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-motors-and-movement.html" data-ch="m7c10"><span>10</span>Motors and Movement<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-automation-basics.html" data-ch="m7c11"><span>11</span>Automation Basics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-robot-decision-making.html" data-ch="m7c12"><span>12</span>Robot Decision Making<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-real-world-robotics.html" data-ch="m7c13"><span>13</span>Real World Robotics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-design-your-own-robot.html" data-ch="m7c14"><span>14</span>Design Your Own Robot<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m7c6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m7c6">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Close your eyes and imagine a robot navigating a dark room. It cannot see, but it can still detect the difference between light and shadow. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> give robots the ability to detect brightness, measure ambient light levels, and even distinguish colors. They are one of the most versatile and widely used sensors in robotics.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> work by converting light energy into electrical energy. Different types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> use different physical effects. Photoresistors change resistance based on light intensity. Photodiodes generate a small current when exposed to light. Phototransistors amplify this current for easier measurement. Each type has strengths and weaknesses depending on the application.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will discover how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> work at the component level, how robots use them for tasks like line following and color detection, and how engineers choose the right light sensor for different environments and lighting conditions.</p>
+          </div>
+        </section>
 <section class="ch-sec" id="definition">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
@@ -152,41 +160,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
-            <a href="diagrams/diagram-06-light-sensors/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>Light Sensors</strong>. It shows a light sensor measuring ambient light levels, with output changing as light intensity varies.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>adjust the light level with a slider; watch the sensor reading change; see the robot react to light conditions</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>light sensors measure light intensity and help robots detect brightness levels, follow lines, or tell day from night</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Close your eyes and imagine a robot navigating a dark room. It cannot see, but it can still detect the difference between light and shadow. <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> give robots the ability to detect brightness, measure ambient light levels, and even distinguish colors. They are one of the most versatile and widely used sensors in robotics.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base"><span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> work by converting light energy into electrical energy. Different types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> use different physical effects. Photoresistors change resistance based on light intensity. Photodiodes generate a small current when exposed to light. Phototransistors amplify this current for easier measurement. Each type has strengths and weaknesses depending on the application.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will discover how <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> work at the component level, how robots use them for tasks like line following and color detection, and how engineers choose the right light sensor for different environments and lighting conditions.</p>
-          </div>
-        </section>
 <section class="ch-sec" id="how-it-works">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
@@ -212,6 +185,33 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Infrared (IR) sensors detect light wavelengths longer than visible red light. Humans cannot see IR light, but many robots use IR sensors as active distance detectors. An IR distance sensor emits a pulse of IR light and measures how much is reflected back. The amount of reflected light tells the robot how far away an object is. These sensors are commonly used for obstacle avoidance in mobile robots.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Ambient light rejection is an important consideration when using <span class="vocab cursor-pointer" onclick="scrollToVocabulary('light-sensors')">Light Sensors</span> outdoors. Sunlight contains all colors and is extremely bright, which can overwhelm sensors. Engineers use optical filters, modulated light sources, and differential measurements to help sensors distinguish between the signal they care about and background illumination. A modulated IR sensor sends pulses at a specific frequency and only looks for reflections at that frequency.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Quantum efficiency is the percentage of photons hitting a light sensor that actually produce a measurable electrical signal. High-quality photodiodes have quantum efficiencies exceeding 90%, meaning 9 out of every 10 photons are detected. Cheaper sensors might have efficiencies below 10%. This efficiency affects the sensor's sensitivity and minimum detectable light level.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-06-light-sensors/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Light Sensors</strong>. It shows a light sensor measuring ambient light levels, with output changing as light intensity varies.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>adjust the light level with a slider; watch the sensor reading change; see the robot react to light conditions</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>light sensors measure light intensity and help robots detect brightness levels, follow lines, or tell day from night</span>
+            </li>
+            </ul>
+            </div>
           </div>
         </section>
 <section class="ch-sec" id="vocabulary">
@@ -318,23 +318,6 @@
                 <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> A sensor</p>
               </div>
             </div>
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
-                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">

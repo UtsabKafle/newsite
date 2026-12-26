@@ -69,11 +69,19 @@
 </header>
 <div class="wrap read ch-read">
   <aside class="side" aria-label="Chapter tools">
-    <nav class="index" aria-label="On this page"><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#introduction">Introduction</a><a href="#how-it-works">How It Works</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
+    <nav class="index" aria-label="On this page"><a href="#introduction">Introduction</a><a href="#definition">Definition</a><a href="#real-life-example">Real-Life Example</a><a href="#how-it-works">How It Works</a><a href="#interactive-diagram">Interactive Diagram</a><a href="#vocabulary">Vocabulary Table</a><a href="#fun-facts">Fun Facts</a><a href="#misconceptions">Common Misconceptions</a><a href="#knowledge-check">Knowledge Check</a></nav>
     <details class="ch-all"><summary>All chapters <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol><li><a href="chapter-1-what-is-a-robot.html" data-ch="m7c1"><span>01</span>What Is a Robot?<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-2-types-of-robots.html" data-ch="m7c2"><span>02</span>Types of Robots<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-3-robot-components.html" data-ch="m7c3"><span>03</span>Robot Components<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-4-introduction-to-sensors.html" data-ch="m7c4"><span>04</span>Introduction to Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-5-touch-sensors.html" data-ch="m7c5"><span>05</span>Touch Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-6-light-sensors.html" data-ch="m7c6"><span>06</span>Light Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-7-distance-sensors.html" data-ch="m7c7"><span>07</span>Distance Sensors<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-8-robot-controllers.html" aria-current="page" data-ch="m7c8"><span>08</span>Robot Controllers<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-9-robot-logic.html" data-ch="m7c9"><span>09</span>Robot Logic<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-10-motors-and-movement.html" data-ch="m7c10"><span>10</span>Motors and Movement<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-11-automation-basics.html" data-ch="m7c11"><span>11</span>Automation Basics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-12-robot-decision-making.html" data-ch="m7c12"><span>12</span>Robot Decision Making<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-13-real-world-robotics.html" data-ch="m7c13"><span>13</span>Real World Robotics<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li><li><a href="chapter-14-design-your-own-robot.html" data-ch="m7c14"><span>14</span>Design Your Own Robot<i class="tick"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></i></a></li></ol></details>
     <button class="button quiet ch-done" type="button" data-mark="m7c8"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Mark complete</span></button>
   </aside>
   <article class="ch-body" data-chapter="m7c8">
+<section class="ch-sec" id="introduction">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">If sensors are the robot's senses and motors are its muscles, then the controller is its brain. The controller is the electronic component that processes sensor data, makes decisions, and sends commands to motors and other output devices. Without a controller, a robot is just a collection of parts — a controller brings it to life.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Controllers come in many forms, from simple circuit boards with basic chips to powerful single-board computers running full operating systems. The choice of controller depends on the robot's complexity, speed requirements, power constraints, and budget. A simple line-following robot might use a basic <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcontroller')">Microcontroller</span>, while a self-driving car needs multiple powerful computers working together.</p>
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will explore the different types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('robot-controllers')">Robot Controllers</span>, how they work at the hardware level, and how programmers write code that tells robots what to do. You will learn about <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcontroller')">Microcontroller</span>, single-board computers, and the input/output systems that connect controllers to the rest of the robot.</p>
+          </div>
+        </section>
 <section class="ch-sec" id="definition">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Definition</h2>
@@ -152,41 +160,6 @@
             </div>
           </div>
         </section>
-<section class="ch-sec" id="interactive-diagram">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
-            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
-            <a href="diagrams/diagram-08-robot-controllers/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
-              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          
-            <hr class="my-6 border-theme">
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
-            The interactive diagram for this chapter demonstrates <strong>Robot Controllers</strong>. It shows a microcontroller board (like Arduino or ESP32) with labeled pins, processor, and connections.
-            </p>
-            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
-            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
-            <ul class="space-y-2 text-sm text-theme-muted">
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>click each part of the controller to see its function; connect sensors and motors; watch code execute</span>
-            </li>
-            <li class="flex items-start gap-2">
-            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            <span>the controller is the robots brain — it reads sensor data, runs programmed logic, and sends commands to motors</span>
-            </li>
-            </ul>
-            </div>
-          </div>
-        </section>
-<section class="ch-sec" id="introduction">
-          <div class="glass-panel p-6 lg:p-8">
-            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Introduction</h2>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">If sensors are the robot's senses and motors are its muscles, then the controller is its brain. The controller is the electronic component that processes sensor data, makes decisions, and sends commands to motors and other output devices. Without a controller, a robot is just a collection of parts — a controller brings it to life.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">Controllers come in many forms, from simple circuit boards with basic chips to powerful single-board computers running full operating systems. The choice of controller depends on the robot's complexity, speed requirements, power constraints, and budget. A simple line-following robot might use a basic <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcontroller')">Microcontroller</span>, while a self-driving car needs multiple powerful computers working together.</p>
-            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">In this chapter, you will explore the different types of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('robot-controllers')">Robot Controllers</span>, how they work at the hardware level, and how programmers write code that tells robots what to do. You will learn about <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcontroller')">Microcontroller</span>, single-board computers, and the input/output systems that connect controllers to the rest of the robot.</p>
-          </div>
-        </section>
 <section class="ch-sec" id="how-it-works">
           <div class="glass-panel p-6 lg:p-8">
             <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">How It Works</h2>
@@ -212,6 +185,33 @@
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Interrupts are a powerful feature of <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcontroller')">Microcontroller</span> that allow the processor to respond immediately to important events. Instead of constantly checking whether a button has been pressed (polling), the programmer can configure an interrupt that fires automatically when the button changes state. The processor pauses its current task, handles the button press, and then resumes what it was doing. Interrupts enable real-time responsiveness.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">The clock speed of a controller determines how many instructions it can execute per second. A 16 MHz Arduino can execute about 16 million instructions per second. However, not all instructions are equal — some take multiple clock cycles. A complex floating-point division might take 100 cycles, while a simple addition might take just 1 cycle. Programmers optimize critical code paths to minimize cycle count.</p>
             <p class="mt-3 text-theme-muted leading-relaxed text-[14px] lg:text-base">Watchdog timers are safety features that protect against program crashes. A watchdog is a countdown timer that the program must periodically reset. If the program crashes or gets stuck in an infinite loop, it stops resetting the watchdog. When the watchdog reaches zero, it automatically resets the <span class="vocab cursor-pointer" onclick="scrollToVocabulary('microcontroller')">Microcontroller</span>, restarting the program. This ensures the robot never stays frozen if something goes wrong.</p>
+          </div>
+        </section>
+<section class="ch-sec" id="interactive-diagram">
+          <div class="glass-panel p-6 lg:p-8">
+            <h2 class="text-3xl font-display font-bold lg:text-3xl lesson-heading">Interactive Diagram</h2>
+            <p class="mt-4 text-theme-muted">Launch the interactive diagram to see this in action.</p>
+            <a href="diagrams/diagram-08-robot-controllers/index.html" class="btn-primary magnetic-btn inline-flex items-center gap-2 text-sm py-3 px-6 mt-4" aria-label="Open interactive diagram">
+              Open Interactive Diagram <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          
+            <hr class="my-6 border-theme">
+            <p class="mt-4 text-theme-muted leading-relaxed text-[14px] lg:text-base">
+            The interactive diagram for this chapter demonstrates <strong>Robot Controllers</strong>. It shows a microcontroller board (like Arduino or ESP32) with labeled pins, processor, and connections.
+            </p>
+            <div class="mt-5 p-5 rounded-xl bg-brand-500/[0.03] border border-brand-500/10">
+            <p class="text-sm font-semibold text-brand-200 mb-2">What to explore:</p>
+            <ul class="space-y-2 text-sm text-theme-muted">
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>click each part of the controller to see its function; connect sensors and motors; watch code execute</span>
+            </li>
+            <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 text-brand-300 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            <span>the controller is the robots brain — it reads sensor data, runs programmed logic, and sends commands to motors</span>
+            </li>
+            </ul>
+            </div>
           </div>
         </section>
 <section class="ch-sec" id="vocabulary">
@@ -318,23 +318,6 @@
                 <p class="mt-2 text-xs text-green-400 kb-answer"><strong>Answer:</strong> A sensor</p>
               </div>
             </div>
-            <div class="mt-6 text-center">
-              <button type="button" id="reveal-answers-btn" class="btn-primary magnetic-btn text-sm py-3 px-6">Show Answers</button>
-            </div>
-            <script>
-              (function() {
-                var btn = document.getElementById('reveal-answers-btn');
-                if (btn) {
-                  btn.addEventListener('click', function() {
-                    var answers = document.querySelectorAll('.kb-answer');
-                    var hidden = false;
-                    answers.forEach(function(a) { if (!a.classList.contains('revealed')) hidden = true; });
-                    answers.forEach(function(a) { a.classList.toggle('revealed', hidden); });
-                    btn.textContent = hidden ? 'Hide Answers' : 'Show Answers';
-                  });
-                }
-              })();
-            </script>
           </div>
         </section>
 <nav class="pager" aria-label="Previous and next">
