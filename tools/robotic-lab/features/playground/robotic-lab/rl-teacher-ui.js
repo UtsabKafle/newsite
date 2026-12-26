@@ -38,7 +38,7 @@
        never scrolls away. Open state persists through ui.openDetails. */
     function helpCard() {
       return '<details class="rlteacher-help" data-teacher-detail="custom-help"><summary>Want a custom lesson?</summary>' +
-        '<p>In Chat, ask <b>“Teach me to build [project] step by step.”</b> A plan opens here before anything is placed.</p></details>';
+        '<p>Use <b>Teach this project</b> for the circuit on your canvas, or pick an example below.</p></details>';
     }
     function choices() {
       var saved = T.saved(), ai = window.NXApp.aiActions;

@@ -2093,11 +2093,24 @@ function endWireDrag(e){
 function toggleTheme(){
   themeLight = !themeLight;
   document.body.classList.toggle('light-theme', themeLight);
+  try{ localStorage.setItem('consica-theme', themeLight ? 'light' : 'dark'); }catch(e){}
   const b = document.getElementById('theme-btn');
   if(b) b.textContent = themeLight ? '🌙 Dark' : '☀️ Light';
   render();                       /* re-render so the grid dots pick the theme */
   if(blocklyWorkspace && blocklyMode) Blockly.svgResize(blocklyWorkspace);
 }
+
+/* Follow the main site theme (consica-theme), and keep it in sync */
+try {
+  var savedTheme = localStorage.getItem('consica-theme');
+  if ((savedTheme === 'light' && !themeLight) || (savedTheme === 'dark' && themeLight)) toggleTheme();
+} catch(e) {}
+window.addEventListener('storage', function(e){
+  if (e.key === 'consica-theme') {
+    var wantLight = e.newValue === 'light';
+    if (wantLight !== themeLight) toggleTheme();
+  }
+});
 
 /* ============================================================================
    FEATURE: SAVE / LOAD PROJECT (.json)

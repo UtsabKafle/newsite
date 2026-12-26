@@ -59,7 +59,9 @@
     if (input.project) {
       var starter = (T.starters || []).find(function (p) { return p.projectId === input.project || p.projectName.toLowerCase() === String(input.project).toLowerCase(); });
       if (starter) return T.normalize(starter);
-      var ai = app.aiActions, found = ai.projectDefinitions.find(input.project);
+      var ai = app.aiActions;
+      if (!ai || !ai.projectDefinitions) throw new Error("Choose a known example or teach the current circuit.");
+      var found = ai.projectDefinitions.find(input.project);
       if (!found.ok) throw new Error(found.reason || "Choose a known example or teach the current circuit.");
       var planned = ai.projectPlanner.plan(found.definition);
       if (!planned.ok) throw new Error(planned.errors.join(" "));

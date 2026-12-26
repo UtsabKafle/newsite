@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Journey of a Webpage — Consica Academy</title>
   <meta name="description" content="Interactive animated diagram showing the full end-to-end journey of how a webpage loads when you visit consicaacademy.com.">
+  <script>try{var t=localStorage.getItem("consica-theme"); if(t==="light"||t==="dark")document.documentElement.dataset.theme=t; else if(window.matchMedia("(prefers-color-scheme: light)").matches)document.documentElement.dataset.theme="light";}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
 <!--lab:icons-->
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
@@ -92,6 +93,7 @@
   <div class="sr-only" aria-live="assertive" aria-atomic="true" id="ariaLive"></div>
 
   <script src="script.js"></script>
+  <script>window.addEventListener("storage",function(e){if(e.key==="consica-theme"&&(e.newValue==="light"||e.newValue==="dark"))document.documentElement.dataset.theme=e.newValue;});</script>
 <!--lab:home--><a class="tool-home" href="../../tools/index.html" aria-label="All tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tools</a><!--/lab:home-->
 </body>
 </html>

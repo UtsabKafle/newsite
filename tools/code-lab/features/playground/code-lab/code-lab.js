@@ -432,7 +432,7 @@
      and Chat live in the fixed right panel; Console, Input and Problems in
      the fixed bottom panel — each tab is revealed in its own strip. */
   function revealOutputPanel(root, name) {
-    var right = name === "preview" || name === "chat";
+    var right = name === "preview";
     var scope = root.querySelector(right ? "#cl-right" : "#cl-bottom");
     if (scope) {
       scope.classList.remove("is-collapsed");
@@ -1185,11 +1185,6 @@
         window.removeEventListener("offline",          net);
         document.removeEventListener("fullscreenchange", fsChange);
         document.removeEventListener("nx:navigate",    cleanup);
-        /* The embedded chat stays bound to this fragment's pane: release focus
-           so a torn-down composer cannot keep it, then drop the binding.
-           The thread itself persists on window.NXApp.codeChat and rebinds to
-           the fresh pane on the next visit. */
-        releaseChat();
         /* Both names point at the same object, so they are dropped
            together: a stale bridge from a screen that has been replaced
            must never be drivable. */
@@ -2087,61 +2082,8 @@
       });
     }
 
-    /* ================= Chat panel =================
-       The Ask button opens the Chat TAB — it must never open the floating
-       NEXORA AI popup. Code Lab owns an INDEPENDENT embedded chat instance
-       (pinned to the ide-ai engine; the model is shared with every surface,
-       the thread, composer and send state are this lab's own). */
-    var chatHost = root.querySelector("#cl-chat-host");
-    var labChat = (window.NXApp && window.NXApp.codeChat) || null;
-
-    /* Same chat across revisits: the lab fragment is rebuilt on every visit,
-       so a stored instance is rebound to the fresh pane instead of spawning
-       a second chat. */
-    function chatAPI() {
-      if (labChat && labChat.remountPanel && chatHost && !chatHost.firstElementChild) {
-        try { labChat = labChat.remountPanel(chatHost); } catch (e) { labChat = null; }
-      }
-      if (!labChat && window.NXApp && window.NXApp.plugins.aiDockPanel && chatHost) {
-        try {
-          labChat = window.NXApp.plugins.aiDockPanel(chatHost, "ide-ai");
-        } catch (e) { labChat = null; }
-      }
-      if (labChat && window.NXApp) {
-        try { window.NXApp.codeChat = labChat; } catch (e) {}
-      }
-      return labChat;
-    }
-
-    function hostChat() {
-      var ai = chatAPI();
-      if (!ai || !ai.open) return false;
-      try { ai.open(); } catch (e) { return false; }
-      return true;
-    }
-
-    /* Leaving Chat hides the pane with its tab; the embedded instance stays
-       put — thread, composer text and any in-flight loop persist for return.
-       There is nothing to portal back. */
-    function releaseChat() {
-      try {
-        if (document.activeElement && chatHost && chatHost.contains(document.activeElement)) {
-          document.activeElement.blur();
-        }
-      } catch (e) {}
-    }
-
     function setPanelTab(name) {
-      showWorkspaceView(name === "chat" || name === "preview" ? "right" : "panel");
-      if (name === "chat") {
-        if (!hostChat()) {
-          /* The dock script can lag a click by a frame. Retry once, then
-             give up quietly. */
-          setTimeout(hostChat, 300);
-        }
-      } else {
-        releaseChat();
-      }
+      showWorkspaceView(name === "preview" ? "right" : "panel");
     }
 
     /* Programmatic tab switch used by the menu bar and the Ask button. The
@@ -2156,8 +2098,8 @@
     }
 
     function showPanelTab(name) {
-      showWorkspaceView(name === "chat" || name === "preview" ? "right" : "panel");
-      var right = name === "preview" || name === "chat";
+      showWorkspaceView(name === "preview" ? "right" : "panel");
+      var right = name === "preview";
       if (!right) {
         var bot = root.querySelector("#cl-bottom");
         if (bot) bot.classList.remove("is-collapsed");
@@ -2168,17 +2110,6 @@
         if (tab) { tab.click(); return; }
       }
       setPanelTab(name);
-    }
-
-    var askBtn = root.querySelector("#cl-ask");
-    if (askBtn) {
-      /* `data-ai-inline` tells the global dock handler to skip this button;
-         the tab switch below is what opens the chat instead of the overlay. */
-      askBtn.addEventListener("click", function () {
-        showPanelTab("chat");
-        var ai = chatAPI();
-        if (ai && ai.showConversation) ai.showConversation();
-      });
     }
 
     /* Autosave dropdown: the state dot + text keep being written by
@@ -2277,8 +2208,6 @@
       ] },
       { label: "Window", items: [
         { label: "Preview", action: "tab-preview" },
-        { label: "Chat", action: "tab-chat" },
-        { sep: true },
         { label: "Console", action: "tab-console" },
         { label: "Queued Python input", action: "tab-input" },
         { label: "Problems", action: "tab-problems" },
@@ -2655,7 +2584,6 @@
       "Refresh web preview": "refresh",
       "Clear console": "trash",
       "Preview": "monitor-code",
-      "Chat": "message",
       "Console": "terminal",
       "Queued Python input": "terminal",
       "Problems": "circle-alert",
@@ -3143,7 +3071,6 @@
       if (action === "tab-console") { showPanelTab("console"); return; }
       if (action === "tab-input") { showPanelTab("input"); return; }
       if (action === "tab-problems") { showPanelTab("problems"); return; }
-      if (action === "tab-chat") { showPanelTab("chat"); return; }
       if (action === "undo") { showWorkspaceView("editor"); if (ed && ed.undo) { ed.undo(); ed.focus(); } return; }
       if (action === "redo") { showWorkspaceView("editor"); if (ed && ed.redo) { ed.redo(); ed.focus(); } return; }
       if (action === "shortcuts") {

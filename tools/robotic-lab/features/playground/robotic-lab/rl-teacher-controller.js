@@ -75,7 +75,7 @@
     var verifiedAt = resume && resume.verifiedAt || null;
     function workspaceGuard() {
       var ai = app.aiActions;
-      if ((ai.loop && ai.loop.active("ws:robotic-lab")) || (ai.operations && ai.operations.isUndoing("robotic-lab"))) throw new Error("The AI is working on this circuit. Wait for it to finish before continuing the lesson.");
+      if (ai && ((ai.loop && ai.loop.active("ws:robotic-lab")) || (ai.operations && ai.operations.isUndoing("robotic-lab")))) throw new Error("Another operation is working on this circuit. Wait for it to finish before continuing the lesson.");
     }
     function stopRuntime() { var sim = b.getSimulationState(); if (sim.running || sim.status === "running" || sim.status === "paused") a.stop(); }
     if (resume) {

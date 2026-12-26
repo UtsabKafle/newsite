@@ -722,3 +722,44 @@ body {
     display: none;
   }
 }
+
+/* --- Light theme (follows the main site theme) -------------------------- */
+html[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F6F6F8;
+  --bg-card: rgba(22, 18, 14, 0.04);
+  --bg-card-hover: rgba(22, 18, 14, 0.07);
+  --text: #16120E;
+  --text-muted: #484951;
+  --text-faint: #9AA0AA;
+  --border-subtle: rgba(22, 18, 14, 0.10);
+}
+html[data-theme="light"] .progress-track,
+html[data-theme="light"] .step-number,
+html[data-theme="light"] .modal-close {
+  background: rgba(22, 18, 14, 0.06);
+}
+html[data-theme="light"] .modal-close:hover {
+  background: rgba(22, 18, 14, 0.10);
+}
+html[data-theme="light"] .ctrl-btn:hover:not(:disabled) {
+  border-color: rgba(22, 18, 14, 0.18);
+}
+html[data-theme="light"] .arrow-path.state-pending {
+  stroke: rgba(22, 18, 14, 0.18);
+}
+html[data-theme="light"] #arrow-pending path {
+  fill: rgba(22, 18, 14, 0.18);
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(22, 18, 14, 0.18);
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 18, 14, 0.28);
+}
+
+/* The overlay's display:flex would otherwise override the hidden
+   attribute and leave an empty modal visible on page load. */
+.modal-overlay[hidden] {
+  display: none;
+}

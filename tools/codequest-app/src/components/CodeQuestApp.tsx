@@ -258,7 +258,17 @@ export function CodeQuestApp({ initialState }: { initialState: AppState }) {
     }
     const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener("fullscreenchange", onFs);
-    return () => document.removeEventListener("fullscreenchange", onFs);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "consica-theme" && (e.newValue === "light" || e.newValue === "dark")) {
+        setTheme(e.newValue);
+        document.documentElement.dataset.theme = e.newValue;
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      document.removeEventListener("fullscreenchange", onFs);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   const toggleFullscreen = useCallback(() => {

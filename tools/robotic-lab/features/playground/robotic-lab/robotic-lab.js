@@ -2220,7 +2220,7 @@
           var willOpen = list && list.hidden;
           closeLibFilter(root);
           if (list && btn && willOpen) {
-            closeMenus(); closeAskMenu();
+            closeMenus();
             list.hidden = false; btn.setAttribute("aria-expanded", "true");
             var selected = list.querySelector('[aria-selected="true"]') || list.querySelector('[role="option"]');
             if (selected) selected.focus();
@@ -3214,37 +3214,8 @@
        the student switches tabs, because the same node is moved rather than a
        second one created. The Steps button switches to Mentor, which
        hosts the full teacher UI inline in its own pane. */
-    var chatHost = root.querySelector("#rl-chat-host");
     var sideTabs = Array.prototype.slice.call(root.querySelectorAll(".rl-side-tab"));
     var SIDE_TAB_KEY = "nx.rl.sideTab";
-    /* Robotic Lab owns an INDEPENDENT embedded chat instance (pinned to the
-       robotic-ai engine; the model is shared with every surface, the thread,
-       composer and send state are this lab's own). It persists on
-       window.NXApp.robotChat and rebinds to the fresh pane on revisit. */
-    var labChat = (window.NXApp && window.NXApp.robotChat) || null;
-
-    function chatAPI() {
-      if (labChat && labChat.remountPanel && chatHost && !chatHost.firstElementChild) {
-        try { labChat = labChat.remountPanel(chatHost); } catch (e) { labChat = null; }
-      }
-      if (!labChat && window.NXApp && window.NXApp.plugins.aiDockPanel && chatHost) {
-        try {
-          labChat = window.NXApp.plugins.aiDockPanel(chatHost, "robotic-ai");
-        } catch (e) { labChat = null; }
-      }
-      if (labChat && window.NXApp) {
-        try { window.NXApp.robotChat = labChat; } catch (e) {}
-      }
-      return labChat;
-    }
-
-    function hostChat() {
-      var ai = chatAPI();
-      if (!ai || !ai.open) return false;
-      try { ai.open(); } catch (e) { return false; }
-      return true;
-    }
-
     function showWorkspaceView(name) {
       if (window.innerWidth > 900) return;
       root.setAttribute("data-view", name);
@@ -3254,7 +3225,7 @@
     }
 
     function setSideTab(which) {
-      if (which !== "inspector" && which !== "chat" && which !== "teacher") which = "inspector";
+      if (which !== "inspector" && which !== "teacher") which = "inspector";
       showWorkspaceView("details");
       sideTabs.forEach(function (t) {
         var on = t.getAttribute("data-side-tab") === which;
@@ -3264,21 +3235,8 @@
       var insp = root.querySelector("#rl-inspector");
       var teacherHost = root.querySelector("#rl-teacher-host");
       if (insp) insp.hidden = which !== "inspector";
-      if (chatHost) chatHost.hidden = which !== "chat";
       if (teacherHost) teacherHost.hidden = which !== "teacher";
 
-      if (which === "chat") {
-        if (!hostChat()) {
-          /* The dock script can lag a tab click by a frame. Retry once, then
-             give up quietly. */
-          setTimeout(hostChat, 300);
-        }
-      } else {
-        /* Leaving Chat hides the pane with its tab; the embedded instance
-           stays put — thread, composer text and any in-flight loop persist
-           for return. There is nothing to portal back. */
-        releaseChat();
-      }
       /* Let the Mentor pane render the first time its tab opens —
          its panel starts hidden until either the tab or the Steps button
          opens it, and this is the signal that carries the switch. */
@@ -3290,42 +3248,13 @@
       t.addEventListener("click", function () { setSideTab(t.getAttribute("data-side-tab")); });
     });
 
-    /* The toolbar's Ask button: switch to Chat instead of opening the overlay.
-       The global dock handler skips this button because it carries
-       `data-ai-inline` (see ai-dock.js) — a capture-phase listener at document
-       level cannot be stopped from here. */
-    var askBtn = root.querySelector("[data-ai-trigger]");
-    if (askBtn) {
-      askBtn.addEventListener("click", function () { openAction("ask-circuit"); });
-    }
-
     /* Default to Inspector on mount. Chat is not restored across reloads —
        the user explicitly asked for it not to appear automatically. The tab
        choice is still persisted for within-session switching. */
     setSideTab("inspector");
     showWorkspaceView("editor");
 
-    /* Release focus when the lab unmounts so a torn-down composer cannot keep
-       it. The embedded chat thread itself persists on window.NXApp.robotChat
-       and rebinds to the fresh pane on the next visit. */
-    function releaseChat() {
-      try {
-        if (document.activeElement && chatHost && chatHost.contains(document.activeElement)) {
-          document.activeElement.blur();
-        }
-      } catch (e) {}
-    }
-    /* Clean up when navigating away from Robotic Lab.
-       Uses nx:navigate (emitted after new content renders) instead of
-       hashchange with a contains() check, because hashchange fires before
-       the router replaces the old content — so the contains check always
-       passes and releaseChat() is never called. */
-    document.addEventListener("nx:navigate", function cleanup(ev) {
-      if (ev.detail.name !== "playground/robotic-lab") {
-        document.removeEventListener("nx:navigate", cleanup);
-        releaseChat();
-      }
-    });
+
 
     /* ---------- menu bar ----------
        A FRONT END over the controls that already exist. Every item dispatches
@@ -3389,7 +3318,6 @@
         { label: "Circuit canvas", action: "show-canvas" },
         { sep: true },
         { label: "Inspector", action: "tab-inspector" },
-        { label: "Chat", action: "tab-chat" },
         { label: "Mentor", action: "tab-teacher" },
         { sep: true },
         { label: "Sketch", target: '[data-tab="code"]' },
@@ -3896,20 +3824,6 @@
       return sheet;
     }
 
-    var askActionSequence = 0;
-    function runAskCommand(method, args) {
-      var sequence = ++askActionSequence;
-      setSideTab("chat");
-      function invoke(attempt) {
-        if (sequence !== askActionSequence || root.querySelector("#rl-chat-host") !== chatHost || chatHost.hidden) return;
-        var ai = chatAPI();
-        if (ai && typeof ai[method] === "function") { ai[method].apply(ai, args || []); return; }
-        if (attempt < 2) { setTimeout(function () { invoke(attempt + 1); }, 300); return; }
-        if (els.hint) els.hint.textContent = "Chat tools could not load. Refresh Robotic Lab and try again.";
-      }
-      invoke(0);
-    }
-
     function copyComponents() {
       clipboard = S.copySelection(S.state.selection);
       if (clipboard.components.length) els.hint.textContent = clipboard.components.length + " component(s) copied.";
@@ -3929,14 +3843,8 @@
       if (action === "run-simulation") { if (!runtime.running) root.querySelector("#rl-run").click(); return; }
       if (action === "show-library") { showWorkspaceView("side"); root.querySelector("#rl-search").focus(); return; }
       if (action === "show-canvas") { showWorkspaceView("editor"); els.canvas.focus(); return; }
-      if (action === "tab-chat") { runAskCommand("showConversation"); return; }
       if (action === "tab-inspector") { setSideTab("inspector"); return; }
       if (action === "tab-teacher") { setSideTab("teacher"); return; }
-      if (action === "ask-circuit") { runAskCommand("showConversation"); runAskCommand("preparePrompt", ["Explain this circuit"]); return; }
-      if (action === "new-chat") { runAskCommand("newChat"); runAskCommand("preparePrompt", ["Hello! "]); return; }
-      if (action === "chat-history") { runAskCommand("preparePrompt", ["Hello! "]); runAskCommand("history"); return; }
-      if (action === "suggest-prompt") { runAskCommand("suggestPrompt"); return; }
-      if (action === "build-circuit") { runAskCommand("preparePrompt", ["Build [project] ", 6, 15]); return; }
 
       if (action === "reset-faults") {
         if (sim && typeof sim.clearDamage === "function") sim.clearDamage();
@@ -4133,7 +4041,6 @@
 
         btn.addEventListener("click", function (e) {
           e.stopPropagation();
-          closeAskMenu();
           closeLibFilter(root);
           var wasOpen = openMenu && openMenu.btn === btn;
           closeMenus();
@@ -4258,56 +4165,6 @@
       });
       syncToolbarToggles();
     }
-    function closeAskMenu(restoreFocus) {
-      var menu = root.querySelector("#rl-ask-menu");
-      var chev = root.querySelector("#rl-ask-chevron");
-      if (menu) menu.hidden = true;
-      if (chev) chev.setAttribute("aria-expanded", "false");
-      if (restoreFocus && chev) chev.focus();
-    }
-    var askChevron = root.querySelector("#rl-ask-chevron");
-    var askMenu = root.querySelector("#rl-ask-menu");
-    if (askChevron && askMenu) {
-      askChevron.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var willOpen = askMenu.hidden;
-        closeMenus();
-        closeAskMenu();
-        askMenu.hidden = !willOpen;
-        askChevron.setAttribute("aria-expanded", String(willOpen));
-        if (willOpen) {
-          closeLibFilter(root);
-          askMenu.style.top = window.innerWidth <= 640 ? (askChevron.getBoundingClientRect().bottom + 6) + "px" : "";
-          askMenu.querySelector('[role="menuitem"]').focus();
-        }
-      });
-      askChevron.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
-        e.preventDefault(); e.stopPropagation();
-        if (askMenu.hidden) askChevron.click();
-        var items = askMenu.querySelectorAll('[role="menuitem"]');
-        items[e.key === "ArrowUp" ? items.length - 1 : 0].focus();
-      });
-      askMenu.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeAskMenu(true); return; }
-        if (e.key === "Tab") { closeAskMenu(true); return; }
-        if (["ArrowDown", "ArrowUp", "Home", "End"].indexOf(e.key) === -1) return;
-        e.preventDefault(); e.stopPropagation();
-        var items = Array.prototype.slice.call(askMenu.querySelectorAll('[role="menuitem"]'));
-        var index = items.indexOf(document.activeElement);
-        var next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : (index + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-        items[next].focus();
-      });
-      askMenu.addEventListener("click", function (e) {
-        var item = e.target.closest("[data-ask-target],[data-ask-action]");
-        if (!item) return;
-        closeAskMenu();
-        if (item.hasAttribute("data-ask-target")) dispatchItem({ target: item.getAttribute("data-ask-target") });
-        else openAction(item.getAttribute("data-ask-action"));
-      });
-      document.addEventListener("click", function () { closeAskMenu(); });
-    }
-
     /* ----- serial input (so a sketch can actually read) ----- */
     var serialInput = root.querySelector("#rl-serial-input");
     var serialSend = root.querySelector("#rl-serial-send");

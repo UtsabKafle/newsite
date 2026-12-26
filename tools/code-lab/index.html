@@ -236,10 +236,6 @@
       <nav class="rl-menubar" id="cl-menubar" aria-label="Code Lab menus"></nav>
       <span class="ws-spacer"></span>
 
-      <button class="ws-btn" id="cl-ask" data-ai-trigger data-ai-inline type="button" title="Ask NEXORA AI">
-        <img class="asset-icon" src="./assets/spark.svg" alt="" style="width:14px;height:14px" /> Ask AI
-      </button>
-
       <div class="rl-run-cluster">
         <button class="ws-btn primary" id="cl-run" type="button" title="Run (Ctrl/Cmd + Enter)">
           <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Run
@@ -253,7 +249,7 @@
     <button type="button" data-view-btn="side">Files</button>
     <button type="button" data-view-btn="editor" class="is-active">Editor</button>
     <button type="button" data-view-btn="panel">Output</button>
-    <button type="button" data-view-btn="right">Preview / Chat</button>
+    <button type="button" data-view-btn="right">Preview</button>
   </div>
 
   <div class="ws-body">
@@ -377,14 +373,10 @@
 
           <div class="ws-split" id="cl-split-right" aria-label="Resize side panel"></div>
 
-          <!-- Right panel (fixed): Preview and Chat as two tabs. -->
+          <!-- Right panel (fixed): Preview. -->
           <div class="cl-right" id="cl-right">
             <div class="ws-panel-tabs" id="cl-right-tabs">
               <button class="ws-ptab is-active" type="button" data-tab="preview"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span>Preview</span></button>
-              <!-- Chat lives in the right panel, not in a floating overlay. The
-                   Ask button switches to this tab, which shows Code Lab's own
-                   embedded AI chat — one conversation and no popup. -->
-              <button class="ws-ptab" type="button" data-tab="chat"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v6"/><rect x="2" y="10" width="14" height="9" rx="2.5"/><path d="M6 19v3.5L9.5 19"/></g></svg><span>Chat</span></button>
               <span class="ws-spacer"></span>
 
               <button class="ws-mini" id="cl-refresh" type="button" aria-label="Refresh preview" title="Refresh">
@@ -396,9 +388,6 @@
               <div class="ws-pane is-active" data-pane="preview">
                 <iframe id="cl-preview" class="cl-preview" title="Live preview"
                         sandbox="allow-scripts"></iframe>
-              </div>
-              <div class="ws-pane" data-pane="chat">
-                <div class="cl-chat-host" id="cl-chat-host"></div>
               </div>
             </div>
           </div>

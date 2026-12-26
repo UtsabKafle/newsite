@@ -9,6 +9,11 @@ export class NexoraBridge {
   constructor({ host = globalThis.NXApp, persistence } = {}) {
     this.host = host ?? null;
     this.events = new EventBus();
+    window.addEventListener("storage", (e) => {
+      if (e.key === "consica-theme" && (e.newValue === "light" || e.newValue === "dark") && e.newValue !== this.getTheme()) {
+        this.applyTheme(e.newValue);
+      }
+    });
     this.persistence = persistence ?? this.#resolvePersistence();
   }
 
