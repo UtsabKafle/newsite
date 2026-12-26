@@ -88,7 +88,7 @@ export const AI = 'https://ai.consicalabs.com/';
 export const AI_CARD = { name: 'Consica Labs AI', sum: 'Small models that speak, hear, read and write Nepali, and run on your own device.', art: 'telescope', tone: 'pink' };
 export const MODELS = [
   { name: 'Sakhiya TTS', kind: 'Text to speech', href: 'models/sakhiya', plate: 'songbird', tone: 'pink',
-    sum: 'Speaks Nepali aloud. Six sizes, the smallest a 58 KB file.' },
+    sum: 'Speaks Nepali and English aloud. Nine voices, the smallest a 55 KB file.' },
   { name: 'Shrota ASR', kind: 'Speech to text', href: 'models/shrota', plate: 'horn', tone: 'amber',
     sum: 'Turns spoken Nepali into captions as you talk, or from a recording.' },
   { name: 'Glyph OCR', kind: 'Image to text', href: 'models/glyph-ocr', plate: 'lens', tone: 'blue',
@@ -98,12 +98,15 @@ export const MODELS = [
 ];
 // [release, what it does, parameters, file]
 export const RELEASES = [
-  ['Sakhiya Studio Mini', 'Text to speech', '7.9M', '13.4 MB'],
   ['Sakhiya 2', 'Text to speech', '9.7M', '10.5 MB'],
-  ['Sakhiya Laya', 'Text to speech', '4.5M', '5.1 MB'],
-  ['Sakhiya 2 Lite', 'Text to speech', '1M', '1.12 MB'],
-  ['Sakhiya 2 Nano', 'Text to speech', '152K', '322 KB'],
-  ['Sakhiya 2 Femto', 'Text to speech', '38K', '58 KB'],
+  ['Sakhiya Laya v2', 'Text to speech', '4.5M', '4.8 MB'],
+  ['Sakhiya Laya Bilingual', 'Text to speech', '4.5M', '4.8 MB'],
+  ['Sakhiya Laya EN', 'Text to speech', '4.5M', '4.8 MB'],
+  ['Sakhiya Laya', 'Text to speech', '4.5M', '4.7 MB'],
+  ['Sakhiya 2 Lite', 'Text to speech', '991K', '1.1 MB'],
+  ['Sakhiya 2 Lite Bilingual', 'Text to speech', '997K', '1.1 MB'],
+  ['Sakhiya 2 Nano', 'Text to speech', '178K', '211 KB'],
+  ['Sakhiya 2 Femto', 'Text to speech', '36K', '55 KB'],
   ['Shrota Swara 1.1', 'Speech to text', '27.7M', '31.1 MB'],
   ['Shrota Tiny v9', 'Speech to text', '27.7M', '31.1 MB'],
   ['Glyph Core', 'Image to text', '6.1M', '8.93 MB'],
