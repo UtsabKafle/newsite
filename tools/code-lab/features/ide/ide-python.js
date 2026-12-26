@@ -19,18 +19,40 @@
   function cleanTraceback(msg) {
     if (!msg) return msg;
     var lines = msg.split("\n");
-    var useful = [];
-    for (var i = 0; i < lines.length; i++) {
-      var l = lines[i];
-      // Skip pyodide internal frames
-      if (l.indexOf("pyodide") !== -1 && l.indexOf("File") !== -1) continue;
-      if (l.indexOf("_pyodide") !== -1) continue;
-      if (l.indexOf("PythonError:") === 0) {
-        l = l.slice("PythonError: ".length);
-      }
-      useful.push(l);
+    var noise = /CodeRunner|_pyodide|loadPyodide/;
+    var cleanLine = function (line) {
+      return line.indexOf("PythonError:") === 0 ? line.slice("PythonError: ".length) : line;
+    };
+    var fileIdx = [];
+    lines.forEach(function (line, i) { if (/^\s*File\s+"/.test(line)) fileIdx.push(i); });
+    if (!fileIdx.length) {
+      return lines.filter(function (l) { return !noise.test(l); }).map(cleanLine).join("\n").trim();
     }
-    return useful.join("\n").trim();
+    /* The learner's own frame: Pyodide compiles user code as <string>
+       or <exec>; internal runner frames share those names, so take the
+       LAST such frame (the innermost user frame), or the last frame
+       overall when none match. Everything before it is machinery. */
+    var userFrames = fileIdx.filter(function (i) { return /<(?:string|exec)>/.test(lines[i]); });
+    var chosen = userFrames.length ? userFrames[userFrames.length - 1] : fileIdx[fileIdx.length - 1];
+    var segEnd = lines.length;
+    for (var si = chosen + 1; si < lines.length; si++) {
+      if (/^\s*File\s+"/.test(lines[si])) { segEnd = si; break; }
+    }
+    var lastFile = fileIdx[fileIdx.length - 1];
+    var lastSegEnd = lines.length;
+    for (var sj = lastFile + 1; sj < lines.length; sj++) {
+      /* the error line itself starts in column 0, after the last
+         frame's indented source/caret lines */
+      if (lines[sj].trim() && lines[sj].charAt(0) !== " " && lines[sj].charAt(0) !== "\t") { lastSegEnd = sj; break; }
+    }
+    var kept = [];
+    lines.forEach(function (line, i) {
+      var inHead = i < fileIdx[0];
+      var inChosen = i >= chosen && i < segEnd;
+      var inTail = i >= lastSegEnd;
+      if ((inHead || inChosen || inTail) && !noise.test(line)) kept.push(cleanLine(line));
+    });
+    return kept.join("\n").trim();
   }
 
   /* ── Status helpers ─────────────────────────────────────── */

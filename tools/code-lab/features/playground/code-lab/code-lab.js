@@ -100,8 +100,8 @@
       code: 'document.addEventListener("DOMContentLoaded", () => {\n  // your code here\n});\n' },
     { n: "Query + listen",   d: "Select & event",           lang: "js",
       code: 'document.querySelector("#btn").addEventListener("click", (e) => {\n  console.log("clicked", e.target);\n});\n' },
-    { n: "Fetch JSON",       d: "Async request",            lang: "js",
-      code: 'async function fetchData(url) {\n  const res = await fetch(url);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\n\nfetchData("https://api.example.com/data")\n  .then(data => console.log(data))\n  .catch(err => console.error(err));\n' },
+    { n: "Async data (local)", d: "Promise return value",     lang: "js",
+      code: 'async function getUser() {\n  const res = await Promise.resolve({ name: "Ada", score: 95 });\n  return res;\n}\n\ngetUser()\n  .then(user => console.log("user:", user.name, user.score))\n  .catch(err => console.error(err));\n' },
     { n: "Array methods",    d: "map / filter / reduce",    lang: "js",
       code: 'const numbers = [1, 2, 3, 4, 5, 6];\n\nconst evens  = numbers.filter(n => n % 2 === 0);\nconst doubled = evens.map(n => n * 2);\nconst total  = doubled.reduce((sum, n) => sum + n, 0);\n\nconsole.log(evens, doubled, total);\n' },
     { n: "ES6 Class",        d: "Class with constructor",   lang: "js",
@@ -647,7 +647,7 @@
             var prior = S.file(S.state.activeTab);
             var changed = !prior || prior.content !== v;
             S.setContent(S.state.activeTab, v);
-            if (changed) markSaved(root, false);
+            if (changed) { markSaved(root, false); scheduleAutosave(); }
             renderTabs(root);
           }
           if (ed && ed.cursor) {
@@ -693,6 +693,16 @@
     /* An AI edit is a real change to the project, so it is persisted at
        once — a change that silently vanished on reload would be worse
        than one the learner has to undo. */
+    var autosaveTimer = null;
+    function scheduleAutosave() {
+      if (autosaveTimer) clearTimeout(autosaveTimer);
+      autosaveTimer = setTimeout(function () { autosaveTimer = null; persist(); }, 500);
+    }
+    function flushAutosave() {
+      if (autosaveTimer) { clearTimeout(autosaveTimer); autosaveTimer = null; }
+      if (S && S.hasUncommittedSave && S.hasUncommittedSave()) persist();
+    }
+
     function persist() {
       var saved = saveProject(root);
       renderTabs(root);
@@ -1084,6 +1094,7 @@
       term.info("Console ready · console.log() from JS · print() from Python");
     }
 
+
     /* ── JS iframe console bridge ── */
     msgHandler = function (e) {
       var preview = root.querySelector("#cl-preview");
@@ -1099,6 +1110,8 @@
       else term.log(e.data.text);
     };
     window.addEventListener("message", msgHandler);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) flushAutosave(); });
+    window.addEventListener("pagehide", flushAutosave);
 
     /* ── Learn lesson hand-off ── */
     try {
@@ -1180,6 +1193,7 @@
     /* Clean up ALL listeners when navigating away */
     document.addEventListener("nx:navigate", function cleanup(ev) {
       if (ev.detail.name !== "playground/code-lab") {
+        flushAutosave();
         window.removeEventListener("message",          msgHandler);
         window.removeEventListener("online",           net);
         window.removeEventListener("offline",          net);
@@ -1343,24 +1357,42 @@
       var next;
 
       if (lang === "python") {
-        /* Basic Python indentation normalizer */
+        /* Basic Python indentation normalizer. Lines inside a
+           triple-quoted string are left byte-for-byte alone: their
+           leading whitespace is string content, not indentation. */
         var lines = ed.getValue().split("\n");
         var depth = 0;
+        var inTriple = null;
         next = lines.map(function (ln) {
+          if (inTriple) {
+            if (ln.indexOf(inTriple) !== -1) inTriple = null;
+            return ln;
+          }
           var trimmed = ln.trim();
           if (!trimmed) return "";
-          if (/^(else|elif|except|finally|except\b)/.test(trimmed)) depth = Math.max(0, depth - 1);
+          if (/^(else|elif|except|finally)/.test(trimmed)) depth = Math.max(0, depth - 1);
           var result = "    ".repeat(depth) + trimmed;
-          if (/:\s*$/.test(trimmed) && !/^(#|"""|\'\'\')/.test(trimmed)) depth++;
+          if (!/^#/.test(trimmed)) {
+            var openTriple = /"""|'''/.exec(trimmed.slice(1));
+            if (openTriple && trimmed.indexOf(openTriple[0], trimmed.indexOf(openTriple[0]) + 3) === -1) {
+              inTriple = openTriple[0];
+            } else if (/:\s*(#.*)?$/.test(trimmed)) {
+              depth++;
+            }
+          }
           return result;
         }).join("\n");
       } else {
         var dpt = 0;
         next = ed.getValue().split("\n").map(function (ln) {
           var t = ln.trim();
-          if (/^[}\])]/.test(t) || /^<\//.test(t)) dpt = Math.max(0, dpt - 1);
+          var isComment = t.slice(0, 2) === "//";
+          if (!isComment && (/^[}\])]/.test(t) || /^<\//.test(t))) dpt = Math.max(0, dpt - 1);
           var res = "  ".repeat(dpt) + t;
-          if (/[{([]$/.test(t) || /^<[a-zA-Z][^>]*[^/]>$/.test(t)) dpt++;
+          var tagMatch = /^<([a-zA-Z][\w-]*)/.exec(t);
+          var VOID_TAGS = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
+          var opensTag = !!tagMatch && !VOID_TAGS[tagMatch[1].toLowerCase()] && /^<[a-zA-Z][^>]*[^/]>$/.test(t) && t.indexOf("</") === -1;
+          if (!isComment && (/[{([]$/.test(t) || opensTag)) dpt++;
           return res;
         }).join("\n");
       }
@@ -3382,6 +3414,10 @@
     var firstFile = S.file(S.state.activeTab);
     if (firstFile && langOf(firstFile.name) !== "python") {
       run(root);
+    }
+    /* Printed after the auto-run above, which clears the Console. */
+    if (term && S.loadRecoveredCorrupt && S.loadRecoveredCorrupt()) {
+      term.warn("Saved projects could not be read. A backup was kept under the “nexora-codelab-v1.bak” storage key and a fresh project was started.");
     }
     showWorkspaceView("editor");
   };

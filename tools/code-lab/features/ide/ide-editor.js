@@ -100,7 +100,7 @@
       ta.value = st.v;
       ta.selectionStart = st.s;
       ta.selectionEnd = st.e;
-      paint();
+      paintNow();
     }
 
     function undo() {
@@ -130,7 +130,7 @@
     }
 
     /* ── Highlight + repaint ───────────────────────────── */
-    function paint() {
+    function paintNow() {
       var v    = ta.value;
       var HL   = window.NXApp.IDEHighlight;
       var html = HL ? HL.highlight(v, lang) : v;
@@ -195,6 +195,17 @@
         acc += len;
       }
       return false;
+    }
+
+    /* Coalesce repaints to one per animation frame: typing fires paint()
+       per keystroke, and a full re-highlight of a large file per keystroke
+       is the editor's main lag source. Callers that need a synchronous
+       repaint (setValue/restore) use paintNow() directly. */
+    var paintPending = false;
+    function paint() {
+      if (paintPending) return;
+      paintPending = true;
+      requestAnimationFrame(function () { paintPending = false; paintNow(); });
     }
 
     function matchBracket() {
@@ -554,12 +565,12 @@
         historyRevision += 1;
         undoStack = [snapshot()];
         redoStack = [];
-        paint();
+        paintNow();
       },
 
       setLanguage: function (l) {
         lang = l;
-        paint();
+        paintNow();
       },
 
       setProblems: function (lines) {

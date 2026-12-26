@@ -31,7 +31,7 @@
       "var CDN=" + JSON.stringify(CDN) + ",py=null,loading=null;" +
       "function send(type,data){var row={__nxPython:1,type:type};if(data)Object.keys(data).forEach(function(k){row[k]=data[k]});self.postMessage(row)}" +
       "function installInput(lines){var values=Array.isArray(lines)?lines.map(function(line){return String(line)}):[];" +
-        "var code=\"import builtins as _b\\n_nx_stdin_values = \"+JSON.stringify(values)+\"\\ndef _nx_input(prompt=''):\\n    if _nx_stdin_values:\\n        return _nx_stdin_values.pop(0)\\n    raise EOFError('No queued Code Lab input remains.')\\n_b.input = _nx_input\\ndel _nx_input, _b\\n\";return py.runPythonAsync(code)}" +
+        "var code=\"import builtins as _b\\nimport sys as _s\\n_nx_stdin_values = \"+JSON.stringify(values)+\"\\ndef _nx_input(prompt='', _write=_s.stdout.write):\\n    _write(str(prompt))\\n    if _nx_stdin_values:\\n        return _nx_stdin_values.pop(0)\\n    raise EOFError('No queued Code Lab input remains.')\\n_b.input = _nx_input\\ndel _nx_input, _s, _b\\n\";return py.runPythonAsync(code)}" +
       "function init(){if(py)return Promise.resolve(py);if(loading)return loading;" +
         "send('status',{text:'Downloading the isolated Python runtime (first run only)…'});" +
         "loading=Promise.resolve().then(function(){importScripts(CDN+'pyodide.js');send('status',{text:'Starting isolated CPython…'});return self.loadPyodide({indexURL:CDN})})" +
@@ -39,7 +39,8 @@
         ".catch(function(err){loading=null;send('error',{phase:'init',message:String((err&&err.message)||err)});throw err});return loading}" +
       "function run(msg){init().then(function(instance){var buffer=[];" +
           "instance.setStdout({batched:function(s){buffer.push(s)}});instance.setStderr({batched:function(s){buffer.push(s)}});" +
-          "return installInput(msg.stdin).then(function(){return instance.runPythonAsync(String(msg.source||''))}).then(function(result){var out=buffer.join('\\n');" +
+          "var src=String(msg.source||'');var pkgs=[];var seenPkgs={};var PKGMAP={numpy:'numpy',pandas:'pandas',matplotlib:'matplotlib',scipy:'scipy',sklearn:'scikit-learn',PIL:'Pillow'};var rePk=/^(?:\\s*)(?:import|from)\\s+([A-Za-z_]\\w*)/gm;var mm2;while((mm2=rePk.exec(src))!==null){var pn=PKGMAP[mm2[1]];if(pn&&!seenPkgs[pn]){seenPkgs[pn]=1;pkgs.push(pn);}}" +
+          "var ready=(pkgs.length&&instance.loadPackage)?instance.loadPackage(pkgs).catch(function(){return null;}):Promise.resolve(null);return ready.then(function(){return installInput(msg.stdin);}).then(function(){return instance.runPythonAsync(src);}).then(function(result){var out=buffer.join('\\n');" +
             "if(result!==undefined&&result!==null&&String(result)!=='undefined')out+=(out?'\\n':'')+String(result);" +
             "send('result',{id:msg.id,out:out,error:null})},function(err){send('result',{id:msg.id,out:buffer.join('\\n'),error:String((err&&err.message)||err)})})" +
         "}).catch(function(){})}" +

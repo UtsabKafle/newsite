@@ -515,6 +515,7 @@
 
 </main>
   <script src="./app/js/state.js" defer></script>
+  <script src="./app/pwa/offline-store.js" defer></script>
   <script src="./app/js/state/robotic-lab-state.js" defer></script>
   <script src="./app/js/state/learn-state.js" defer></script>
   <script src="./features/learn/data/curriculum.js" defer></script>
@@ -567,7 +568,7 @@
   <script src="./features/playground/robotic-lab/rl-teacher-ui.js" defer></script>
   <script src="./features/playground/robotic-lab/rl-teacher-integration.js" defer></script>
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", async function () {
       try {
         window.addEventListener("storage", function (e) {
           if (e.key === "consica-theme" && (e.newValue === "light" || e.newValue === "dark")) {
@@ -575,6 +576,9 @@
           }
         });
       } catch (e) {}
+      if (window.NXOfflineStore && window.NXOfflineStore.ready) {
+        try { await window.NXOfflineStore.ready(); } catch (e) {}
+      }
       if (window.NXApp && NXApp.screens && NXApp.screens.roboticLab) {
         NXApp.screens.roboticLab(document.getElementById("app-content"));
       }

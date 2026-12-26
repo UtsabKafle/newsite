@@ -162,15 +162,28 @@
     }, function () { return false; });
   }
 
+  var loadRecovered = false;
+  function backupCorrupt(text) {
+    try { localStorage.setItem(KEY + ".bak", text); loadRecovered = true; } catch (e) {}
+  }
+
   function load() {
     var parsed = null;
+    var rawText = null;
+    try { rawText = localStorage.getItem(KEY); } catch (e) {}
     if (window.NXOfflineStore && typeof window.NXOfflineStore.readSync === "function") {
       parsed = window.NXOfflineStore.readSync(KEY);
+      if (!parsed && rawText) {
+        try { JSON.parse(rawText); } catch (e) { backupCorrupt(rawText); }
+      }
     } else {
       try {
-        var raw = localStorage.getItem(KEY);
-        parsed = raw ? JSON.parse(raw) : null;
-      } catch (e) {}
+        parsed = rawText ? JSON.parse(rawText) : null;
+      } catch (e) { if (rawText) backupCorrupt(rawText); parsed = null; }
+    }
+    if (parsed && parsed.projects !== undefined && !Array.isArray(parsed.projects)) {
+      backupCorrupt(rawText || JSON.stringify(parsed));
+      parsed = null;
     }
     if (parsed) {
       try {
@@ -518,6 +531,7 @@
     validateFilePath: function (name, folder, exceptId) { return filePathCheck(name, folder, exceptId); },
     // Structural/autosave failures also require saving, even with no dirty file.
     hasUncommittedSave: function () { return pendingSaves > 0 || lastSaveFailed; },
+    loadRecoveredCorrupt: function () { return !!loadRecovered; },
 
     openTab: function (id) {
       if (state.openTabs.indexOf(id) === -1) state.openTabs.push(id);
@@ -611,11 +625,11 @@
       }
 
       var bridge =
-        "<script>(function(){var post=function(k,a){parent.postMessage({__nx:1,kind:k," +
-        "text:Array.prototype.map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x)}" +
-        "catch(e){return String(x)}}).join(' ')},'*')};" +
-        "['log','info','warn','error'].forEach(function(m){var o=console[m].bind(console);" +
-        "console[m]=function(){post(m,arguments);o.apply(null,arguments)}});" +
+        "<script>(function(){var fmt=function(a){if(typeof a[0]!=='string')return a;var s=a[0];var out='';var ai=1;for(var i=0;i<s.length;i++){if(s.charCodeAt(i)===37&&i+1<s.length){var c=s.charCodeAt(i+1);if(c===99){ai++;i++;continue;}if(c===115||c===100||c===105||c===102){var v=ai<a.length?a[ai++]:'';out+=c===115?String(v):String(Number(v));i++;continue;}if(c===37){out+='%';i++;continue;}}out+=s[i];}var rest=[];for(var j=ai;j<a.length;j++)rest.push(a[j]);return [out].concat(rest);};" +
+        "var post=function(k,a){var parts=Array.prototype.map.call(fmt(a),function(x){try{return typeof x==='object'?JSON.stringify(x):String(x)}" +
+        "catch(e){return String(x)}});parent.postMessage({__nx:1,kind:k,text:parts.join(' ')},'*')};" +
+        "['log','info','warn','error','count','dir','table'].forEach(function(m){if(typeof console[m]!=='function')return;var o=console[m].bind(console);" +
+        "console[m]=function(){post((m==='count'||m==='dir'||m==='table')?'log':m,arguments);o.apply(null,arguments)}});" +
         "window.onerror=function(m,s,l){post('error',[m+' (line '+l+')']);return false};" +
         "window.addEventListener('unhandledrejection',function(e){post('error',['Unhandled promise: '+e.reason]);});" +
         "})();<\/script>";
