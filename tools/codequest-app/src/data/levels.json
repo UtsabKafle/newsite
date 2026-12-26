@@ -1,0 +1,3849 @@
+[
+  {
+    "id": "free-world",
+    "name": "Free World",
+    "chapter": "Sandbox",
+    "emoji": "🌐",
+    "grid": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "No goal, no rules! Experiment with blocks and watch your robot explore.",
+    "hints": [
+      "No goal, no rules. Try the blocks and watch what the robot does.",
+      "Until at ⭐ needs a star. In Free World, use Repeat instead.",
+      "Try Repeat 4 with Move Right inside, then Repeat 4 with Move Down."
+    ],
+    "concept": "Open play & experimentation",
+    "parMoves": 0,
+    "parBlocks": 0,
+    "isSandbox": true,
+    "sampleSolution": [
+      {
+        "id": "sol-2",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-1",
+            "type": "move",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "id": "sol-4",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-3",
+            "type": "move",
+            "direction": "down"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "straight-line",
+    "name": "Straight Line",
+    "chapter": "Chapter 1 · First Steps",
+    "emoji": "➡️",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Help the robot zoom across the top row to the ⭐. Can you do it with just 2 blocks?",
+    "hints": [
+      "Count the squares between the robot and the star.",
+      "Move Right walks one square. One block can repeat that move for you.",
+      "Use Repeat with count 7 and put Move Right inside it."
+    ],
+    "lesson": {
+      "title": "Repeat saves typing",
+      "body": "A Repeat block runs the blocks inside it many times. Move Right 7 times needs 7 blocks. Repeat 7 with Move Right inside needs only 2 blocks.",
+      "check": {
+        "question": "You put Move Right inside Repeat 4. How many moves does the robot make?",
+        "options": [
+          "4",
+          "1",
+          "5"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "Sequencing & Repeat loops",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-6",
+        "type": "repeat",
+        "count": 7,
+        "children": [
+          {
+            "id": "sol-5",
+            "type": "move",
+            "direction": "right"
+          }
+        ]
+      }
+    ],
+    "parMoves": 7,
+    "parBlocks": 2
+  },
+  {
+    "id": "stairs",
+    "name": "Stairs",
+    "chapter": "Chapter 1 · First Steps",
+    "emoji": "🪜",
+    "grid": [
+      [
+        3,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Climb the brick staircase to the ⭐. Look for a tiny pattern that repeats!",
+    "hints": [
+      "Watch the shape of the path: one step right, one step down, again and again.",
+      "Find the small piece that repeats. Put that piece inside a Repeat.",
+      "Repeat 5 times: Move Right, Move Down. Then add Move Right twice."
+    ],
+    "concept": "Patterns & repeated sequences",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-9",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-7",
+            "type": "move",
+            "direction": "right"
+          },
+          {
+            "id": "sol-8",
+            "type": "move",
+            "direction": "down"
+          }
+        ]
+      },
+      {
+        "id": "sol-10",
+        "type": "move",
+        "direction": "right"
+      },
+      {
+        "id": "sol-11",
+        "type": "move",
+        "direction": "right"
+      }
+    ],
+    "parMoves": 12,
+    "parBlocks": 5
+  },
+  {
+    "id": "corner-turn",
+    "name": "Corner Turn",
+    "chapter": "Chapter 1 · First Steps",
+    "emoji": "↩️",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-13",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-12",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-14",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-16",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-15",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Meet Turn Left and Move Forward! Walk to the corner, turn, then reach the ⭐.",
+    "hints": [
+      "Look where the path turns. The robot must face a new way at the corner.",
+      "Walk to the corner first. Then turn to face the star side.",
+      "Repeat 5 times Move Forward. Turn Left. Repeat 5 times Move Forward."
+    ],
+    "lesson": {
+      "title": "Turn, then move forward",
+      "body": "Move Forward walks one square the way the robot faces. Turn Left and Turn Right change the way it faces but do not move it. Turn first, then walk.",
+      "check": {
+        "question": "The robot faces right. You run Turn Left once. Which way does it face now?",
+        "options": [
+          "Up",
+          "Down",
+          "Right"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "Facing direction & turns",
+    "lessonLink": {
+      "label": "Module 8 · Motion blocks",
+      "href": "../../products/courses/lessons/module8/chapter-4-motion-blocks.html"
+    },
+    "parMoves": 10,
+    "parBlocks": 5
+  },
+  {
+    "id": "zigzag-loop",
+    "name": "Zigzag Loop",
+    "chapter": "Chapter 1 · First Steps",
+    "emoji": "⚡",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Hop down the diagonal in big 2 by 2 steps. Put a pattern inside a repeat!",
+    "hints": [
+      "Look at the 2 by 2 step pattern.",
+      "Inside Repeat 3, put Right, Right, Down, Down.",
+      "Repeat 3 times: Move Right, Move Right, Move Down, Move Down. Then add Move Right and Move Down."
+    ],
+    "concept": "Nested patterns with Repeat",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-21",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-17",
+            "type": "move",
+            "direction": "right"
+          },
+          {
+            "id": "sol-18",
+            "type": "move",
+            "direction": "right"
+          },
+          {
+            "id": "sol-19",
+            "type": "move",
+            "direction": "down"
+          },
+          {
+            "id": "sol-20",
+            "type": "move",
+            "direction": "down"
+          }
+        ]
+      },
+      {
+        "id": "sol-22",
+        "type": "move",
+        "direction": "right"
+      },
+      {
+        "id": "sol-23",
+        "type": "move",
+        "direction": "down"
+      }
+    ],
+    "parMoves": 14,
+    "parBlocks": 7
+  },
+  {
+    "id": "turn-and-go",
+    "name": "Turn & Go",
+    "chapter": "Chapter 2 · Loops",
+    "emoji": "↪️",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "The robot walks only the way it faces. Steer around the corner to the ⭐.",
+    "hints": [
+      "The robot can walk forward only the way it faces.",
+      "Reach the corner, turn left, then walk forward again.",
+      "Repeat 5 times Move Right. Turn Left. Repeat 5 times Move Forward."
+    ],
+    "concept": "Facing direction & turns",
+    "lessonLink": {
+      "label": "Module 8 · Motion blocks",
+      "href": "../../products/courses/lessons/module8/chapter-4-motion-blocks.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-25",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-24",
+            "type": "move",
+            "direction": "right"
+          }
+        ]
+      },
+      {
+        "id": "sol-26",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-28",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-27",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "parMoves": 10,
+    "parBlocks": 5
+  },
+  {
+    "id": "the-maze",
+    "name": "The Maze",
+    "chapter": "Chapter 2 · Loops",
+    "emoji": "🌀",
+    "grid": [
+      [
+        3,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Wind through all four corridors to reach the ⭐ at the top right.",
+    "hints": [
+      "The path is a long snake. Count the steps in each straight run.",
+      "Wrap the whole path in Until at ⭐ so the loop stops on the star.",
+      "Until at ⭐: Move Down ×6, Move Right ×2, Move Up ×6, Move Right ×3, Move Down ×6, Move Right ×2, Move Up ×6."
+    ],
+    "lesson": {
+      "title": "Repeat until you reach the star",
+      "body": "Until at ⭐ runs the blocks inside it again and again. It stops when the robot stands on the star. Put the path inside and the loop stops by itself.",
+      "check": {
+        "question": "What stops the Until at ⭐ loop?",
+        "options": [
+          "The robot reaches the star",
+          "The robot turns once",
+          "The blocks run out"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "While loops & decomposition",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-43",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-30",
+            "type": "repeat",
+            "count": 6,
+            "children": [
+              {
+                "id": "sol-29",
+                "type": "move",
+                "direction": "down"
+              }
+            ]
+          },
+          {
+            "id": "sol-32",
+            "type": "repeat",
+            "count": 2,
+            "children": [
+              {
+                "id": "sol-31",
+                "type": "move",
+                "direction": "right"
+              }
+            ]
+          },
+          {
+            "id": "sol-34",
+            "type": "repeat",
+            "count": 6,
+            "children": [
+              {
+                "id": "sol-33",
+                "type": "move",
+                "direction": "up"
+              }
+            ]
+          },
+          {
+            "id": "sol-36",
+            "type": "repeat",
+            "count": 3,
+            "children": [
+              {
+                "id": "sol-35",
+                "type": "move",
+                "direction": "right"
+              }
+            ]
+          },
+          {
+            "id": "sol-38",
+            "type": "repeat",
+            "count": 6,
+            "children": [
+              {
+                "id": "sol-37",
+                "type": "move",
+                "direction": "down"
+              }
+            ]
+          },
+          {
+            "id": "sol-40",
+            "type": "repeat",
+            "count": 2,
+            "children": [
+              {
+                "id": "sol-39",
+                "type": "move",
+                "direction": "right"
+              }
+            ]
+          },
+          {
+            "id": "sol-42",
+            "type": "repeat",
+            "count": 6,
+            "children": [
+              {
+                "id": "sol-41",
+                "type": "move",
+                "direction": "up"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "parMoves": 31,
+    "parBlocks": 15
+  },
+  {
+    "id": "snake-run",
+    "name": "Snake Run",
+    "chapter": "Chapter 2 · Loops",
+    "emoji": "🐍",
+    "grid": [
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-45",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-44",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-46",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-48",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-47",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-49",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-51",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-50",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-52",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-54",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-53",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-55",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-57",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-56",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Slither down three rows. Turn the robot to face each new row and repeat the long runs.",
+    "hints": [
+      "Walk along each row and watch for the small connector between rows.",
+      "Turn the robot to face each new row, then use a Repeat for the straight run.",
+      "Repeat 4 Forward. Turn Right. Repeat 2 Forward. Turn Right. Repeat 4 Forward. Turn Left. Repeat 2 Forward. Turn Left. Repeat 4 Forward."
+    ],
+    "concept": "Repeat with turns",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "parMoves": 16,
+    "parBlocks": 14
+  },
+  {
+    "id": "spire",
+    "name": "Spire",
+    "chapter": "Chapter 2 · Loops",
+    "emoji": "🌀",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-59",
+        "type": "repeat",
+        "count": 6,
+        "children": [
+          {
+            "id": "sol-58",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-60",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-62",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-61",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-63",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-65",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-64",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-66",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-68",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-67",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-69",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-71",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-70",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Circle inward along the spiral. Short repeats keep your script tidy.",
+    "hints": [
+      "Follow the spiral. Each straight run gets shorter.",
+      "Turn the robot to face each new side, then repeat the forward moves.",
+      "Repeat 6 Forward. Turn Right. Repeat 5 Forward. Turn Right. Repeat 5 Forward. Turn Right. Repeat 3 Forward. Turn Right. Repeat 3 Forward."
+    ],
+    "concept": "Loops with right turns",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "parMoves": 22,
+    "parBlocks": 14
+  },
+  {
+    "id": "double-back",
+    "name": "Double Back",
+    "chapter": "Chapter 2 · Loops",
+    "emoji": "↔️",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-73",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-72",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-74",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-76",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-75",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-77",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-79",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-78",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-80",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-82",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-81",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-83",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-85",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-84",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-86",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-88",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-87",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-89",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-91",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-90",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Four rows, three turns, one long snake. Keep every row in its own Repeat.",
+    "hints": [
+      "The path goes right, left, right, left. Watch the robot face each new row.",
+      "Use Repeat for each long straight run, and Turn Left or Turn Right between them.",
+      "Repeat 5 Forward. Turn Right. Repeat 2 Forward. Turn Right. Repeat 5 Forward. Turn Left. Repeat 2 Forward. Turn Left. Repeat 5 Forward. Turn Right. Repeat 2 Forward. Turn Right. Repeat 5 Forward."
+    ],
+    "concept": "Longer loops & turns",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "parMoves": 26,
+    "parBlocks": 20
+  },
+  {
+    "id": "smart-detour",
+    "name": "Smart Detour",
+    "chapter": "Chapter 3 · Decisions",
+    "emoji": "🧭",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Let the robot think! Use conditions so it turns only when the path calls for it.",
+    "hints": [
+      "The robot should only turn when the path needs it.",
+      "Test the way ahead and the way to the right before each move.",
+      "Until at ⭐: If path clear (Right) → Turn Right; If wall ahead → Turn Left; then Move Forward."
+    ],
+    "lesson": {
+      "title": "Let the robot test the path",
+      "body": "If path clear runs its blocks only when the next square is open. If wall ahead runs its blocks only when a wall blocks the front. The robot decides while it moves.",
+      "check": {
+        "question": "The robot faces right and a wall is ahead. Does the block inside If path clear (Right) run?",
+        "options": [
+          "No",
+          "Yes",
+          "Only on the star"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "Conditions & wall detection",
+    "lessonLink": {
+      "label": "Module 7 · Robot decision making",
+      "href": "../../products/courses/lessons/module7/chapter-12-robot-decision-making.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-97",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-93",
+            "type": "ifClear",
+            "direction": "right",
+            "children": [
+              {
+                "id": "sol-92",
+                "type": "turn",
+                "turn": "right"
+              }
+            ]
+          },
+          {
+            "id": "sol-95",
+            "type": "ifWallAhead",
+            "children": [
+              {
+                "id": "sol-94",
+                "type": "turn",
+                "turn": "left"
+              }
+            ]
+          },
+          {
+            "id": "sol-96",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "parMoves": 11,
+    "parBlocks": 6
+  },
+  {
+    "id": "wall-runner",
+    "name": "Wall Runner",
+    "chapter": "Chapter 3 · Decisions",
+    "emoji": "🚧",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-99",
+        "type": "untilWallAhead",
+        "children": [
+          {
+            "id": "sol-98",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Walk straight and stop by yourself. No counting needed with the right loop.",
+    "hints": [
+      "The robot walks straight until a wall blocks it.",
+      "The loop should repeat Move Forward, and stop on its own.",
+      "Use Until wall ahead with one Move Forward inside."
+    ],
+    "lesson": {
+      "title": "Repeat until a wall is ahead",
+      "body": "Until wall ahead repeats its blocks while the square in front is open. When the robot faces a wall, the loop stops by itself.",
+      "check": {
+        "question": "The robot faces a wall. Does Until wall ahead run its blocks once?",
+        "options": [
+          "No, it stops at once",
+          "Yes, once",
+          "Yes, forever"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "Until wall ahead loop",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 5,
+    "parBlocks": 2
+  },
+  {
+    "id": "branch-choice",
+    "name": "Branch Choice",
+    "chapter": "Chapter 3 · Decisions",
+    "emoji": "🔀",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-103",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-102",
+            "type": "ifElse",
+            "check": "ahead",
+            "children": [
+              {
+                "id": "sol-100",
+                "type": "forward"
+              }
+            ],
+            "elseChildren": [
+              {
+                "id": "sol-101",
+                "type": "turn",
+                "turn": "right"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "objective": "You can turn a long spiral into 4 blocks. Use one If / Else test in a loop.",
+    "hints": [
+      "You solved a spiral like this with many blocks. Now use one rule.",
+      "Test the space ahead. If it is open, go forward. If not, turn right.",
+      "Until at ⭐: If / Else (Ahead). Then: Move Forward. Else: Turn Right."
+    ],
+    "lesson": {
+      "title": "If and Else: two paths, one choice",
+      "body": "If / Else checks one thing. If the path is clear, the Then blocks run. If not, the Else blocks run. Only one side runs each time.",
+      "check": {
+        "question": "If path clear (Ahead) is true, which blocks run: Then or Else?",
+        "options": [
+          "Then",
+          "Else",
+          "Both"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "If / Else decisions",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 22,
+    "parBlocks": 4
+  },
+  {
+    "id": "fork-in-the-road",
+    "name": "Fork in the Road",
+    "chapter": "Chapter 3 · Decisions",
+    "emoji": "🔃",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-107",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-106",
+            "type": "ifElse",
+            "check": "ahead",
+            "children": [
+              {
+                "id": "sol-104",
+                "type": "forward"
+              }
+            ],
+            "elseChildren": [
+              {
+                "id": "sol-105",
+                "type": "turn",
+                "turn": "left"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "objective": "This spiral turns the other way. Which turn should the Else branch make?",
+    "hints": [
+      "This spiral turns the other way.",
+      "Test the space ahead. If it is open, go forward. If not, turn left.",
+      "Until at ⭐: If / Else (Ahead). Then: Move Forward. Else: Turn Left."
+    ],
+    "concept": "If / Else with left turns",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 21,
+    "parBlocks": 4
+  },
+  {
+    "id": "twin-turns",
+    "name": "Twin Turns",
+    "chapter": "Chapter 3 · Decisions",
+    "emoji": "🚦",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-111",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-109",
+            "type": "untilWallAhead",
+            "children": [
+              {
+                "id": "sol-108",
+                "type": "forward"
+              }
+            ]
+          },
+          {
+            "id": "sol-110",
+            "type": "turn",
+            "turn": "right"
+          }
+        ]
+      },
+      {
+        "id": "sol-113",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-112",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Two straight runs both end at a wall. Repeat the loop and the turn twice.",
+    "hints": [
+      "The path has two straight runs that both end at a wall.",
+      "Make one straight run with Until wall ahead, then turn right. Do that twice.",
+      "Repeat 2 times: Until wall ahead (Move Forward), Turn Right. Then Repeat 3 times Move Forward."
+    ],
+    "concept": "Loops with sensors",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 11,
+    "parBlocks": 6
+  },
+  {
+    "id": "tower-of-loops",
+    "name": "Tower of Loops",
+    "chapter": "Chapter 4 · Mastery",
+    "emoji": "🏗️",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Two identical snake bends! Build a Repeat inside a Repeat to keep your code short.",
+    "hints": [
+      "Two bends look the same. Find one bend.",
+      "One bend is: Right ×4, Down ×2, Left ×4, Down ×2.",
+      "Repeat 2 times: Right ×4, Down ×2, Left ×4, Down ×2. Then add Right ×4."
+    ],
+    "lesson": {
+      "title": "Loops inside loops",
+      "body": "A Repeat can hold another Repeat. The inner loop finishes all its rounds for each one round of the outer loop. Small parts make a big pattern.",
+      "check": {
+        "question": "Outer Repeat 2 holds Inner Repeat 3. How many times does the block inside the inner loop run?",
+        "options": [
+          "6",
+          "5",
+          "2"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "Nested loops & abstraction",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-122",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-115",
+            "type": "repeat",
+            "count": 4,
+            "children": [
+              {
+                "id": "sol-114",
+                "type": "move",
+                "direction": "right"
+              }
+            ]
+          },
+          {
+            "id": "sol-117",
+            "type": "repeat",
+            "count": 2,
+            "children": [
+              {
+                "id": "sol-116",
+                "type": "move",
+                "direction": "down"
+              }
+            ]
+          },
+          {
+            "id": "sol-119",
+            "type": "repeat",
+            "count": 4,
+            "children": [
+              {
+                "id": "sol-118",
+                "type": "move",
+                "direction": "left"
+              }
+            ]
+          },
+          {
+            "id": "sol-121",
+            "type": "repeat",
+            "count": 2,
+            "children": [
+              {
+                "id": "sol-120",
+                "type": "move",
+                "direction": "down"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sol-124",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-123",
+            "type": "move",
+            "direction": "right"
+          }
+        ]
+      }
+    ],
+    "parMoves": 22,
+    "parBlocks": 11
+  },
+  {
+    "id": "watchtower",
+    "name": "Watchtower",
+    "chapter": "Chapter 4 · Mastery",
+    "emoji": "🗼",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-128",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-127",
+            "type": "ifElse",
+            "check": "ahead",
+            "children": [
+              {
+                "id": "sol-125",
+                "type": "forward"
+              }
+            ],
+            "elseChildren": [
+              {
+                "id": "sol-126",
+                "type": "turn",
+                "turn": "right"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "objective": "Every turn on this path goes right. Find one rule that drives the robot to the star.",
+    "hints": [
+      "Follow the path. Every turn is to the right.",
+      "Use one rule inside Until at ⭐: if the path ahead is clear, go forward. Else turn right.",
+      "Until at ⭐: If / Else (Ahead). Then: Move Forward. Else: Turn Right."
+    ],
+    "lesson": {
+      "title": "One rule can solve a maze",
+      "body": "A rule that always works is called an algorithm. Here the robot uses one rule again and again: if the way ahead is clear, go forward. If not, turn right. Small code, big result.",
+      "check": {
+        "question": "The robot faces down and the path ahead is blocked. It turns right. Which way does it face now?",
+        "options": [
+          "Left",
+          "Right",
+          "Up"
+        ],
+        "answer": 0
+      }
+    },
+    "concept": "Algorithms & rules",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 21,
+    "parBlocks": 4
+  },
+  {
+    "id": "cross-stitch",
+    "name": "Cross Stitch",
+    "chapter": "Chapter 4 · Mastery",
+    "emoji": "🪡",
+    "grid": [
+      [
+        3,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-131",
+        "type": "repeat",
+        "count": 6,
+        "children": [
+          {
+            "id": "sol-129",
+            "type": "move",
+            "direction": "right"
+          },
+          {
+            "id": "sol-130",
+            "type": "move",
+            "direction": "down"
+          }
+        ]
+      },
+      {
+        "id": "sol-132",
+        "type": "move",
+        "direction": "right"
+      }
+    ],
+    "objective": "A diagonal staircase of threads. Put the small step inside a Repeat.",
+    "hints": [
+      "Look at the staircase: each step goes right, then down.",
+      "Put Move Right and Move Down inside a Repeat.",
+      "Repeat 6 times: Move Right, Move Down. Then add one Move Right."
+    ],
+    "concept": "Repeated step patterns",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "parMoves": 13,
+    "parBlocks": 4
+  },
+  {
+    "id": "the-gauntlet",
+    "name": "The Gauntlet",
+    "chapter": "Chapter 4 · Mastery",
+    "emoji": "🏆",
+    "grid": [
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "objective": "Everything you learned: turns, forward motion, loops, and a long winding maze!",
+    "hints": [
+      "Turn the robot once and let Move Forward do the walking.",
+      "Each straight stretch ends at a turn. Count each stretch.",
+      "Forward ×5, Turn Left, Forward ×4, Turn Left, Forward ×3, Turn Right, Forward ×3, Turn Right, Forward ×5."
+    ],
+    "concept": "Full curriculum synthesis",
+    "lessonLink": {
+      "label": "Module 8 · Simple game logic",
+      "href": "../../products/courses/lessons/module8/chapter-12-simple-game-logic.html"
+    },
+    "sampleSolution": [
+      {
+        "id": "sol-134",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-133",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-135",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-137",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-136",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-138",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-140",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-139",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-141",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-143",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-142",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-144",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-146",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-145",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "parMoves": 20,
+    "parBlocks": 14
+  },
+  {
+    "id": "the-comb",
+    "name": "The Comb",
+    "chapter": "Chapter 4 · Mastery",
+    "emoji": "🪮",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-148",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-147",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-149",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-151",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-150",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-152",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-154",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-153",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-155",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-157",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-156",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-158",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-160",
+        "type": "repeat",
+        "count": 5,
+        "children": [
+          {
+            "id": "sol-159",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Three long teeth and two short gaps. Steer through with clean loops and turns.",
+    "hints": [
+      "The path goes right, left, right. Watch the robot turn at each gap.",
+      "Repeat each long straight run, and turn the robot at each connector.",
+      "Repeat 5 Forward. Turn Right. Repeat 2 Forward. Turn Right. Repeat 5 Forward. Turn Left. Repeat 2 Forward. Turn Left. Repeat 5 Forward."
+    ],
+    "concept": "Loops & turns in a longer maze",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "parMoves": 19,
+    "parBlocks": 14
+  },
+  {
+    "id": "grand-labyrinth",
+    "name": "Grand Labyrinth",
+    "chapter": "Chapter 5 · Grand Finale",
+    "emoji": "🧩",
+    "grid": [
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-164",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-163",
+            "type": "ifElse",
+            "check": "ahead",
+            "children": [
+              {
+                "id": "sol-161",
+                "type": "forward"
+              }
+            ],
+            "elseChildren": [
+              {
+                "id": "sol-162",
+                "type": "turn",
+                "turn": "right"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "objective": "A long winding spiral. One smart loop beats a long list of blocks.",
+    "hints": [
+      "Follow the path and look at each turn. They all go the same way.",
+      "One rule inside Until at ⭐ can drive the whole path.",
+      "Until at ⭐: If / Else (Ahead). Then: Move Forward. Else: Turn Right."
+    ],
+    "concept": "Rules in a long maze",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 22,
+    "parBlocks": 4
+  },
+  {
+    "id": "zigzag-river",
+    "name": "Zigzag River",
+    "chapter": "Chapter 5 · Grand Finale",
+    "emoji": "🌊",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-169",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-165",
+            "type": "move",
+            "direction": "right"
+          },
+          {
+            "id": "sol-166",
+            "type": "move",
+            "direction": "right"
+          },
+          {
+            "id": "sol-167",
+            "type": "move",
+            "direction": "down"
+          },
+          {
+            "id": "sol-168",
+            "type": "move",
+            "direction": "down"
+          }
+        ]
+      }
+    ],
+    "objective": "Three big 2 by 2 steps down the river. Find the piece that repeats.",
+    "hints": [
+      "Look for a 2 by 2 step that repeats.",
+      "Put Right, Right, Down, Down inside a Repeat.",
+      "Repeat 3 times: Move Right, Move Right, Move Down, Move Down."
+    ],
+    "concept": "Repeated patterns",
+    "lessonLink": {
+      "label": "Module 8 · Loops",
+      "href": "../../products/courses/lessons/module8/chapter-8-loops.html"
+    },
+    "parMoves": 12,
+    "parBlocks": 5
+  },
+  {
+    "id": "pinwheel",
+    "name": "Pinwheel",
+    "chapter": "Chapter 5 · Grand Finale",
+    "emoji": "🎡",
+    "grid": [
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-171",
+        "type": "repeat",
+        "count": 4,
+        "children": [
+          {
+            "id": "sol-170",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-172",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-174",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-173",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-175",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-177",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-176",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-178",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-180",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-179",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-181",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-183",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-182",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-184",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-186",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-185",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-187",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-189",
+        "type": "repeat",
+        "count": 2,
+        "children": [
+          {
+            "id": "sol-188",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "Blades turn left and right. Keep your turns and repeats in the right order.",
+    "hints": [
+      "Follow the blades of the pinwheel. Some turns go left, some go right.",
+      "The long runs are forward moves. Turn the robot at each corner.",
+      "Repeat 4 Forward. Turn Right. Repeat 2 Forward. Turn Right. Repeat 3 Forward. Turn Left. Repeat 2 Forward. Turn Left. Repeat 2 Forward. Turn Right. Repeat 2 Forward. Turn Left. Repeat 2 Forward."
+    ],
+    "concept": "Mixed turns in a pattern",
+    "lessonLink": {
+      "label": "Module 8 · Motion blocks",
+      "href": "../../products/courses/lessons/module8/chapter-4-motion-blocks.html"
+    },
+    "parMoves": 17,
+    "parBlocks": 20
+  },
+  {
+    "id": "final-run",
+    "name": "Final Run",
+    "chapter": "Chapter 5 · Grand Finale",
+    "emoji": "🏁",
+    "grid": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        3,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-193",
+        "type": "whileNotGoal",
+        "children": [
+          {
+            "id": "sol-192",
+            "type": "ifElse",
+            "check": "ahead",
+            "children": [
+              {
+                "id": "sol-190",
+                "type": "forward"
+              }
+            ],
+            "elseChildren": [
+              {
+                "id": "sol-191",
+                "type": "turn",
+                "turn": "right"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "objective": "A square loop with a short finish. One rule can still do it all.",
+    "hints": [
+      "Follow the path. Each turn goes to the right.",
+      "Use one test and one turn inside Until at ⭐.",
+      "Until at ⭐: If / Else (Ahead). Then: Move Forward. Else: Turn Right."
+    ],
+    "concept": "One rule, many turns",
+    "lessonLink": {
+      "label": "Module 8 · Conditions",
+      "href": "../../products/courses/lessons/module8/chapter-9-conditions.html"
+    },
+    "parMoves": 15,
+    "parBlocks": 4
+  },
+  {
+    "id": "final-hook",
+    "name": "Final Hook",
+    "chapter": "Chapter 5 · Grand Finale",
+    "emoji": "🪝",
+    "grid": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "startFacing": "right",
+    "sampleSolution": [
+      {
+        "id": "sol-195",
+        "type": "repeat",
+        "count": 7,
+        "children": [
+          {
+            "id": "sol-194",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-196",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-198",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-197",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-199",
+        "type": "turn",
+        "turn": "right"
+      },
+      {
+        "id": "sol-201",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-200",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-202",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-204",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-203",
+            "type": "forward"
+          }
+        ]
+      },
+      {
+        "id": "sol-205",
+        "type": "turn",
+        "turn": "left"
+      },
+      {
+        "id": "sol-207",
+        "type": "repeat",
+        "count": 3,
+        "children": [
+          {
+            "id": "sol-206",
+            "type": "forward"
+          }
+        ]
+      }
+    ],
+    "objective": "The last test: long runs, short runs, and turns in both directions. Good luck!",
+    "hints": [
+      "Plan the whole path before you start. Count each straight run.",
+      "First go long to the right. Then turn right twice, then turn left twice.",
+      "Repeat 7 Forward. Turn Right. Repeat 3 Forward. Turn Right. Repeat 3 Forward. Turn Left. Repeat 3 Forward. Turn Left. Repeat 3 Forward."
+    ],
+    "concept": "Full Code Quest mastery",
+    "lessonLink": {
+      "label": "Module 8 · Simple game logic",
+      "href": "../../products/courses/lessons/module8/chapter-12-simple-game-logic.html"
+    },
+    "parMoves": 19,
+    "parBlocks": 14
+  }
+]

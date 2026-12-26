@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const SKIP = new Set(['node_modules', 'old', '.git', 'temp', 'scratch', 'contents']);
+const SKIP = new Set(['node_modules', 'old', '.git', 'temp', 'scratch', 'contents', '.next', 'out']);
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (SKIP.has(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const files = walk(ROOT).filter((f) => f.endsWith('.html'));
 let bad = 0, checked = 0;

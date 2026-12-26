@@ -129,7 +129,7 @@ export const ACADEMY = {
     ['builder-pack', 'Builder Pack', 'Class 8 to 10', 'Intermediate', '7 Modules', 'Write real code, build hardware, work with AI tools, and ship applications.', 'toolbox', 'blue'],
   ],
   tools: [
-    ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'Play'],
+    ['Code Quest', 'Game', 'Drag blocks, turn the robot, and solve coding quests with loops, sensors and stars.', 'tools/codequest/index.html', 'Play'],
     ['Visual Programming', 'Playground', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'Start building'],
     ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'Start coding'],
     ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'Start building'],
@@ -215,7 +215,7 @@ export const NAV = {
 };
 
 export const TOOLS = [
-  ['CodeQuest Kids', 'Game', 'Guide a character through puzzle levels by writing commands.', 'tools/codequest.html', 'academy', 'amber'],
+  ['Code Quest', 'Game', 'Drag blocks, turn the robot, and solve coding quests with loops, sensors and stars.', 'tools/codequest/index.html', 'academy', 'amber'],
   ['Visual Programming', 'Playground', 'Drag blocks together, run them, and see the real HTML, CSS, JavaScript and Python they generate.', 'tools/visual-programming/index.html', 'browser', 'blue'],
   ['Python Simulator', 'Playground', 'Run Python in the browser. Loops, functions and variables, no installs.', 'tools/python.html', 'snake', 'green'],
   ['WebBuilder Kids', 'Game', 'Build web pages by dragging and dropping elements.', 'tools/webpage.html', 'blocks', 'pink'],

@@ -53,7 +53,7 @@ for (const file of walk(LESSONS).filter((f) => { const p = f.split(path.sep).joi
 }
 
 // ---- standalone tools: icons, fonts, inks and the way back ----
-for (const f of ['tools/codequest.html', 'tools/visual-programming/index.html', 'tools/psim.html', 'tools/sim.html', 'tools/python.html', 'tools/webpage.html', 'tools/journey-of-a-webpage/index.html']) {
+for (const f of ['tools/visual-programming/index.html', 'tools/psim.html', 'tools/sim.html', 'tools/python.html', 'tools/webpage.html', 'tools/journey-of-a-webpage/index.html']) {
   const file = path.join(ROOT, f);
   let s = fs.readFileSync(file, 'utf8');
   const root = rootOf(file);

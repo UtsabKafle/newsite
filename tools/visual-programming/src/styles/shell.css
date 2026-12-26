@@ -85,7 +85,7 @@
 
 /* Brand button */
 
-.nx-dock-btn--brand {
+.nx-dock-btn.nx-dock-btn--brand {
   display: grid;
   place-items: center;
   width: 32px;
@@ -93,15 +93,21 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
-  background: var(--gradient-brand);
-  color: var(--n-0);
+  background: transparent;
+  color: var(--text-1);
   cursor: pointer;
   flex-shrink: 0;
-  transition: filter var(--dur-fast), transform var(--dur-fast);
+  transition: background var(--dur-fast), transform var(--dur-fast);
 }
 
 .nx-dock-btn--brand:hover:not(:disabled) {
-  filter: brightness(1.1);
+  background: var(--hover-fill);
+}
+
+.nx-brand-mark {
+  width: 21px;
+  height: 21px;
+  display: block;
 }
 
 .nx-dock-btn--brand:active:not(:disabled) {
