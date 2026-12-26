@@ -460,30 +460,69 @@
   Circuit.prototype.solveVoltages = function (sources) {
     var self = this;
     var nodes = Object.keys(this.parent);
+
+    /* Fixed nodes: grounds always win, so a wired-together 5V/GND short
+       cannot drag the whole ground reference up to 5 V (the diagnostics
+       pass reports the conflicting sources separately). Other conflicts
+       keep the legacy highest-rail behaviour. */
     var fixed = {};
+    var groundLocked = {};
     (sources || []).forEach(function (src) {
       if (!src || src.node === undefined) return;
       var node = self.find(src.node);
-      var value = src.ground || src.v <= 0 ? 0 : +src.v;
+      if (src.ground || src.v <= 0) groundLocked[node] = true;
+    });
+    (sources || []).forEach(function (src) {
+      if (!src || src.node === undefined) return;
+      var node = self.find(src.node);
+      if (groundLocked[node]) { fixed[node] = 0; return; }
+      var value = +src.v;
       if (!isFinite(value)) return;
-      /* Preserve the legacy highest-rail behaviour for an ideal short; the
-         diagnostics pass reports the conflicting sources separately. */
       if (fixed[node] === undefined || value > fixed[node]) fixed[node] = value;
     });
+    Object.keys(groundLocked).forEach(function (n) { fixed[n] = 0; });
 
-    var unknown = nodes.filter(function (n) { return fixed[n] === undefined; });
+    /* Conducting diodes become branches (a vf drop across rOn) instead
+       of plain resistors, so node voltages at diode terminals stay
+       honest — an LED anode reads ~vf, not I*rOn. The same edges still
+       exist for the shortest-path maps. */
+    var branches = [];
+    this.edges.forEach(function (e) { if (e && e.kind === "diode-on") branches.push(e); });
+
+    /* Only nodes reachable from a fixed source can have a solved
+       voltage; floating islands are excluded from the matrix instead
+       of inflating the elimination with singular rows. */
+    var adj = {};
+    this.edges.forEach(function (e) {
+      if (!e || e.a === e.b) return;
+      (adj[e.a] = adj[e.a] || []).push(e.b);
+      (adj[e.b] = adj[e.b] || []).push(e.a);
+    });
+    var reachable = {};
+    var stack = Object.keys(fixed);
+    stack.forEach(function (n) { reachable[n] = true; });
+    while (stack.length) {
+      var curNode = stack.pop();
+      var list = adj[curNode] || [];
+      for (var li = 0; li < list.length; li++) {
+        if (!reachable[list[li]]) { reachable[list[li]] = true; stack.push(list[li]); }
+      }
+    }
+
+    var unknown = nodes.filter(function (n) { return fixed[n] === undefined && reachable[n]; });
     var index = {};
     unknown.forEach(function (n, i) { index[n] = i; });
     var N = unknown.length;
+    var M = N + branches.length;
     var A = [], b = [];
-    for (var row = 0; row < N; row++) {
+    for (var row = 0; row < M; row++) {
       A[row] = [];
-      for (var col = 0; col < N; col++) A[row][col] = 0;
+      for (var col = 0; col < M; col++) A[row][col] = 0;
       b[row] = 0;
     }
 
     this.edges.forEach(function (edge) {
-      if (!edge || edge.a === edge.b || !isFinite(edge.r)) return;
+      if (!edge || edge.a === edge.b || edge.kind === "diode-on" || !isFinite(edge.r)) return;
       var conductance = 1 / Math.max(0.000001, +edge.r);
       var ia = index[edge.a], ib = index[edge.b];
       if (ia !== undefined) A[ia][ia] += conductance;
@@ -498,11 +537,29 @@
       }
     });
 
+    branches.forEach(function (e, bi) {
+      var rIdx = N + bi;
+      var m = e.breakdown ? -1 : 1;
+      var drop = e.breakdown ? (+e.zener || 0) : (+e.vf || 0.7);
+      function stamp(node, coeff) {
+        if (node === undefined) return;
+        var idx = index[node];
+        if (idx !== undefined) A[rIdx][idx] += coeff;
+        else if (fixed[node] !== undefined) b[rIdx] -= coeff * fixed[node];
+      }
+      stamp(e.a, m);
+      stamp(e.k, -m);
+      A[rIdx][rIdx] += -m * (+e.r || 0);
+      b[rIdx] += drop;
+      if (index[e.a] !== undefined) A[index[e.a]][rIdx] += 1;
+      if (index[e.k] !== undefined) A[index[e.k]][rIdx] -= 1;
+    });
+
     /* Gaussian elimination with partial pivoting. Singular rows are
        floating islands and are intentionally left unresolved. */
-    for (var k = 0; k < N; k++) {
+    for (var k = 0; k < M; k++) {
       var pivot = k;
-      for (var p = k + 1; p < N; p++) {
+      for (var p = k + 1; p < M; p++) {
         if (Math.abs(A[p][k]) > Math.abs(A[pivot][k])) pivot = p;
       }
       if (Math.abs(A[pivot][k]) < 1e-12) continue;
@@ -510,28 +567,33 @@
         var tr = A[k]; A[k] = A[pivot]; A[pivot] = tr;
         var tb = b[k]; b[k] = b[pivot]; b[pivot] = tb;
       }
-      for (var r = k + 1; r < N; r++) {
+      for (var r = k + 1; r < M; r++) {
         var factor = A[r][k] / A[k][k];
         if (Math.abs(factor) < 1e-15) continue;
-        for (var c = k; c < N; c++) A[r][c] -= factor * A[k][c];
+        for (var c = k; c < M; c++) A[r][c] -= factor * A[k][c];
         b[r] -= factor * b[k];
       }
     }
 
-    var solved = {};
-    Object.keys(fixed).forEach(function (n) { solved[n] = fixed[n]; });
-    for (var x = N - 1; x >= 0; x--) {
+    var vals = new Array(M);
+    for (var x = M - 1; x >= 0; x--) {
       if (Math.abs(A[x][x]) < 1e-12) continue;
       var sum = b[x];
-      for (var y = x + 1; y < N; y++) {
-        sum -= A[x][y] * (solved[unknown[y]] === undefined ? 0 : solved[unknown[y]]);
+      for (var y = x + 1; y < M; y++) {
+        sum -= A[x][y] * (vals[y] === undefined ? 0 : vals[y]);
       }
       var value2 = sum / A[x][x];
-      if (isFinite(value2)) solved[unknown[x]] = value2;
+      if (isFinite(value2)) vals[x] = value2;
     }
+
+    var solved = {};
+    Object.keys(fixed).forEach(function (n) { solved[n] = fixed[n]; });
+    unknown.forEach(function (n, i) { if (vals[i] !== undefined) solved[n] = vals[i]; });
+    branches.forEach(function (e, bi) {
+      e.current = vals[N + bi] === undefined ? undefined : vals[N + bi];
+    });
     return solved;
   };
-
   /* Kept for callers that mutate edges directly */
   Circuit.prototype.buildAdj = function () {
     this._adj = null;

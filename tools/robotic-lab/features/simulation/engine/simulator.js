@@ -64,14 +64,21 @@
   Simulator.prototype.attach = function (components, wires) {
     this.components = components || [];
     this.wires = wires || [];
+    this.circuit = null;      /* drop the previous circuit: node lookups
+                                 must never resolve against a stale graph */
+    this.nodeVoltage = {};
 
     /* any board with role "mcu" can be the controller, not just the Uno */
     var found = null;
+    var boardCount = 0;
     for (var i = 0; i < this.components.length; i++) {
       var d = lib().get(this.components[i].type);
-      if (d && d.sim && d.sim.role === "mcu") { found = this.components[i]; break; }
+      if (d && d.sim && d.sim.role === "mcu") { boardCount++; if (!found) found = this.components[i]; }
     }
     this.mcu = found;
+    if (boardCount > 1) {
+      this.runtimeWarning("multi-mcu", "Multiple boards on the canvas — sketches drive only the first board (" + (((found && lib().get(found.type)) || {}).name || "the first board") + "); other boards provide power rails only.");
+    }
     this.mcuDef = found ? lib().get(found.type) : null;
 
     var spec = (this.mcuDef && this.mcuDef.sim && this.mcuDef.sim.mcu) || {};
@@ -533,7 +540,7 @@
       d.breakdown = breakdown;
       if (!d.conducting) return;
 
-      d.edge = { a: d.a, b: d.k, r: d.rOn, comp: d.comp, kind: "diode-on" };
+      d.edge = { a: d.a, b: d.k, r: d.rOn, comp: d.comp, kind: "diode-on", vf: d.vf, zener: d.zener, breakdown: !!d.breakdown };
       C.edges.push(d.edge);
       diodeChanged = true;
     });
@@ -549,7 +556,7 @@
       var g = self.rGnd[d.k];
       if (!p || g === undefined) { d.forwardCurrent = 0; return; }
       var offset = d.breakdown ? d.zener : d.vf;
-      d.forwardCurrent = Math.max(0, (p.v - offset) / Math.max(0.5, p.r + g + d.rOn));
+      d.forwardCurrent = (d.edge && isFinite(d.edge.current)) ? Math.abs(d.edge.current) : Math.max(0, (p.v - offset) / Math.max(0.5, p.r + g + d.rOn));
     });
 
     return C;
@@ -661,15 +668,15 @@
         return;
       }
 
-      var rTotal = vA.r + gK;
+      var rExt = vA.r + gK;
       var drive = vA.v - d.vf;
       if (drive <= 0) {
         setLed(comp, d, 0, false);
         return;
       }
 
-      var current = drive / Math.max(rTotal, 0.5); /* amps */
-      if (rTotal < 20) {
+      var current = (d.edge && isFinite(d.edge.current)) ? Math.abs(d.edge.current) : drive / Math.max(rExt + d.rOn, 0.5); /* amps */
+      if (rExt < 20) {
         warn(d.comp, "This " + (d.kind === "rgb" ? "RGB channel" : "LED") +
           " has no current-limiting resistor — on " + vA.v.toFixed(1) + " V it would draw ≈" +
           Math.round(current * 1000) + " mA and burn out. Add ~220 Ω in series.", "error");
@@ -1120,6 +1127,39 @@
           }
           if (self.circuit.node(comp.id, sp.step) === pinNode) comp.state.__stepHigh = !!level;
         });
+
+        /* HC-SR04: remember a rising edge on TRIG so pulseIn() can only
+           answer a real trigger pulse (see io.pulseIn). */
+        self.modulesOf("ultrasonic", [pin]).forEach(function (comp) {
+          comp.state = comp.state || {};
+          if (self.circuit.node(comp.id, "TRIG") === pinNode) {
+            if (level && !comp.state.__trigHigh) comp.state.__trigged = true;
+            comp.state.__trigHigh = !!level;
+          }
+        });
+
+        /* 74HC595 bit-banging: shift the data level in on each clock
+           rising edge, stage Q0 first — the same convention shiftOut()
+           and the latch copy below already use. */
+        self.modulesOf("shift-register", [pin]).forEach(function (comp) {
+          var d = lib().get(comp.type);
+          var sd = (d && d.sim) || {};
+          comp.state = comp.state || {};
+          comp.state._stages = comp.state._stages || [0, 0, 0, 0, 0, 0, 0, 0];
+          if (self.circuit.node(comp.id, sd.dataPin || "DS") === pinNode) {
+            comp.state.__dataLevel = level ? 1 : 0;
+          }
+          if (self.circuit.node(comp.id, sd.clockPin || "SHCP") === pinNode) {
+            if (level && !comp.state.__clockHigh) {
+              for (var si = 7; si > 0; si--) comp.state._stages[si] = comp.state._stages[si - 1];
+              comp.state._stages[0] = comp.state.__dataLevel || 0;
+              var packed = 0;
+              for (var sj = 0; sj < 8; sj++) packed |= (comp.state._stages[sj] & 1) << (7 - sj);
+              comp.state.shift = packed;
+            }
+            comp.state.__clockHigh = !!level;
+          }
+        });
       }
 
       var latches = self.modulesOf("shift-register", self.circuit ? [pin] : []);
@@ -1206,6 +1246,8 @@
           if (c.type !== "ultrasonic") return;
           if (!c.state || !c.state.powered) return;
           if (self.circuit.node(c.id, "ECHO") !== node) return;
+          if (!c.state.__trigged) return;
+          c.state.__trigged = false;
           c.state.active = true;
           found = Math.round((+c.props.distance || 25) * 58);
         });
@@ -1219,6 +1261,7 @@
           comp.state = comp.state || {};
           comp.state.shift = byte;
           comp.state.shiftOrder = bitOrder === "LSBFIRST" ? "LSB" : "MSB";
+          comp.state._stages = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return (byte >> (7 - i)) & 1; });
         });
       },
       servoWrite: function (p, angle) {

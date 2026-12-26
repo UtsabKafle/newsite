@@ -274,6 +274,56 @@
     var lit = protectLiterals(String(src == null ? "" : src));
     var code = lit.code;
 
+    /* ---- conditional compilation (#if/#ifdef/#else/#endif) ----
+       Evaluated in order against object-like #defines seen so far.
+       Inactive lines are dropped; an unparseable condition counts as
+       true so tutorial guards degrade to keeping the first branch. */
+    var macroValues = {};
+    var condStack = [];
+    var condActive = function () {
+      for (var ci = 0; ci < condStack.length; ci++) if (!condStack[ci].active) return false;
+      return true;
+    };
+    var evalCond = function (expr) {
+      var e = String(expr || "1")
+        .replace(/defined\s*\(\s*([A-Za-z_]\w*)\s*\)/g, function (m, n) { return macroValues[n] !== undefined ? "1" : "0"; })
+        .replace(/defined\s+([A-Za-z_]\w*)/g, function (m, n) { return macroValues[n] !== undefined ? "1" : "0"; })
+        .replace(/\b[A-Za-z_]\w*\b/g, function (w) { return macroValues[w] !== undefined ? "(" + macroValues[w] + ")" : "0"; });
+      try { return !!Function("return (" + e + ")")(); } catch (err) { return true; }
+    };
+    var condLines = code.split("\n");
+    var keptLines = [];
+    for (var li = 0; li < condLines.length; li++) {
+      var line = condLines[li];
+      var dm = /^\s*#\s*(ifdef|ifndef|if|elif|else|endif)\b\s*(.*)$/.exec(line);
+      if (dm) {
+        var kind = dm[1], rest = dm[2] || "";
+        if (kind === "ifdef" || kind === "ifndef") {
+          var on = macroValues[rest.trim()] !== undefined;
+          if (kind === "ifndef") on = !on;
+          condStack.push({ active: on, taken: on });
+        } else if (kind === "if") {
+          var onIf = evalCond(rest);
+          condStack.push({ active: onIf, taken: onIf });
+        } else if (kind === "elif" && condStack.length) {
+          var topE = condStack[condStack.length - 1];
+          var onElif = !topE.taken && evalCond(rest);
+          topE.active = onElif; if (onElif) topE.taken = true;
+        } else if (kind === "else" && condStack.length) {
+          var topX = condStack[condStack.length - 1];
+          topX.active = !topX.taken; topX.taken = true;
+        } else if (kind === "endif" && condStack.length) {
+          condStack.pop();
+        }
+        continue;
+      }
+      if (!condActive()) continue;
+      var defm = /^\s*#define\s+([A-Za-z_]\w*)(?:[ \t]+(.*))?$/.exec(line);
+      if (defm) macroValues[defm[1]] = (defm[2] || "1").trim() || "1";
+      keptLines.push(line);
+    }
+    code = keptLines.join("\n");
+
     /* ---- preprocessor (safe: no comments, no literals present) ---- */
     code = code.replace(/^[ \t]*#include[^\n]*$/gm, "");
     code = code.replace(/^[ \t]*#pragma[^\n]*$/gm, "");
@@ -330,7 +380,7 @@
     /* ---- function definitions → generators ---- */
     var fnNames = [];
     code = code.replace(
-      /\b(?:(?:static|const|volatile)\s+)*(?:(?:unsigned|signed)\s+)?(?:void|long\s+long(?:\s+int)?|long\s+(?:int|double)|short(?:\s+int)?|int|long|float|double|char|byte|bool|boolean|String)\s+(\w+)\s*\(([^)]*)\)\s*\{/g,
+      /\b(?:(?:static|const|volatile)\s+)*(?:(?:unsigned|signed)\s+)?(?:void|long\s+long(?:\s+int)?|long\s+(?:int|double)|short(?:\s+int)?|int|long|float|double|char|byte|bool|boolean|uint8_t|int8_t|uint16_t|int16_t|uint32_t|int32_t|uint64_t|int64_t|size_t|auto|String)\s+(\w+)\s*\(([^)]*)\)\s*\{/g,
       function (m, name, params) {
         fnNames.push(name);
         var p = params
@@ -349,7 +399,7 @@
 
     /* ---- variable declarations → let (pointer stars are dropped) ---- */
     code = code.replace(
-      /\b(?:(?:const|static|volatile)\s+)*(?:(?:unsigned|signed)\s+)?(?:long\s+long(?:\s+int)?|long\s+(?:int|double)|short(?:\s+int)?|int|long|float|double|char|byte|boolean|bool|word|String|File)\b\s*(?:\*+\s*)?(?=[A-Za-z_]\w*)/g,
+      /\b(?:(?:const|static|volatile)\s+)*(?:(?:unsigned|signed)\s+)?(?:long\s+long(?:\s+int)?|long\s+(?:int|double)|short(?:\s+int)?|int|long|float|double|char|byte|boolean|bool|word|uint8_t|int8_t|uint16_t|int16_t|uint32_t|int32_t|uint64_t|int64_t|size_t|auto|String|File)\b\s*(?:\*+\s*)?(?=[A-Za-z_]\w*)/g,
       "let "
     );
 
