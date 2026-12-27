@@ -1,109 +1,548 @@
-(function(){
-'use strict';
-var $=function(s,c){return(c||document).querySelector(s)};
-var $$=function(s,c){return Array.from((c||document).querySelectorAll(s))};
-var ce=function(t,a,c){var e=document.createElement(t);if(a)Object.entries(a).forEach(function(kv){var k=kv[0],v=kv[1];if(k==='className')e.className=v;else if(k==='style'&&typeof v==='object')Object.assign(e.style,v);else if(k==='dataset')Object.assign(e.dataset,v);else e.setAttribute(k,v)});if(c)c.forEach(function(x){if(typeof x==='string')e.appendChild(document.createTextNode(x));else if(x)e.appendChild(x)});return e};
-// ALU nodes
-var nodes=[{id:'add',name:'Adder',color:'#3b82f6',desc:'Performs addition using carry-lookahead logic. Addition is the foundation of most ALU operations.',analogy:'Like a basic adding machine.',detail:'Full adder takes A, B, carry-in → sum, carry-out. Carry-lookahead computes all carries in parallel. 64-bit adders chain these units. Addition takes 1 cycle.'},{id:'sub',name:'Subtractor',color:'#f43f5e',desc:'Performs subtraction via two\'s complement: A - B = A + (~B + 1). Reuses adder hardware.',analogy:'Like adding a negative number instead of subtracting.',detail:'The carry-in is set to 1 for subtraction. Control unit sets subtract mode flag. Overflow detection checks sign mismatch.'},{id:'mul',name:'Multiplier',color:'#eab308',desc:'Performs multiplication via Booth\'s algorithm and Wallace trees for efficient partial product addition.',analogy:'Like calculating 5×3 by adding 5 three times, but at hardware speed.',detail:'Booth\'s algorithm processes bit pairs to reduce partial products. Wallace trees add in parallel. Multiply takes 3-5 cycles.'},{id:'barrel',name:'Barrel Shifter',color:'#10b981',desc:'Shifts/rotates bits by any amount in one cycle using a logarithmic multiplexer network.',analogy:'Like moving items on a conveyor belt simultaneously.',detail:'A 64-bit barrel shifter uses 384 multiplexers. Supports logical, arithmetic, and rotate shifts. Also extracts bit fields.'},{id:'cmp',name:'Comparator',color:'#a855f7',desc:'Compares values and sets status flags (Zero, Carry, Overflow, Sign) for conditional branching.',analogy:'Like a balance scale.',detail:'Comparison is done by subtracting operands and discarding result. Flags: ZF (equal), CF (unsigned <), SF (negative), OF (overflow).'},{id:'flags',name:'Status Flags',color:'#06b6d4',desc:'Stores condition codes: Zero (Z), Carry (C), Overflow (O), Sign (S). Checked by conditional jumps.',analogy:'Like indicator lights on a dashboard.',detail:'x86 has 18 status/control flags. Most arithmetic instructions update flags. Flags are preserved across function calls by convention.'}];
-var quizData={questions:[{q:'What is the foundation of most ALU arithmetic operations?',options:['Multiplication','Addition','Division','Bit shifting'],answer:1},{q:'How does a subtractor reuse adder hardware?',options:['By inverting inputs','Using two\'s complement','With a separate circuit','By dividing'],answer:1},{q:'What algorithm do modern multipliers use?',options:['Euclidean','Booth\'s algorithm','Newton-Raphson','Quick sort'],answer:1},{q:'How many multiplexers does a 64-bit barrel shifter require?',options:['64','128','384','512'],answer:2},{q:'Which flag indicates two values are equal after comparison?',options:['Carry Flag','Overflow Flag','Zero Flag','Sign Flag'],answer:2},{q:'How many status and control flags does x86 have?',options:['8','12','18','32'],answer:2}],maxAttempts:2};
-var state={speed:1,rafId:null,t:0,selectedId:null,challengeDone:false,challengeIdx:0,quizResults:[]};
-function getTheme(){return localStorage.getItem('consica-theme')||'dark'}
-function setTheme(t){localStorage.setItem('consica-theme',t);document.documentElement.setAttribute('data-theme',t==='light'?'light':'')}
-var dom={};
-function initDOM(){dom={loading:$('#loading-skeleton'),error:$('#error-boundary'),container:$('#diagram-container'),viz:$('#visualization'),info:$('#info-panel'),infoTitle:$('#info-title'),infoDesc:$('#info-desc'),infoAnalogy:$('#info-analogy'),infoDetail:$('#info-detail'),infoClose:$('#info-close'),speed:$('#speed-slider'),speedLabel:$('#speed-label'),theme:$('#theme-toggle'),help:$('#help-btn'),challenge:$('#challenge-container'),completion:$('#completion-overlay'),completionMsg:$('#completion-msg'),completionReset:$('#completion-reset'),errMsg:$('#error-message')}}
-function showError(m){if(dom.error){dom.error.hidden=false;if(dom.errMsg)dom.errMsg.textContent=m}if(dom.container)dom.container.hidden=true;if(dom.loading)dom.loading.hidden=true}
-function showInfo(data){if(!dom.info)return;dom.infoTitle.textContent=data.name||'';dom.infoDesc.textContent=data.desc||'';dom.infoAnalogy.textContent=data.analogy?'💡 '+data.analogy:'';dom.infoDetail.textContent=data.detail||'';dom.info.hidden=false;state.selectedId=data.id||null}
-function renderChallenge(){
-  if(!dom.challenge||!quizData)return;
-  if(state.challengeDone&&state.challengeIdx>=quizData.questions.length){showCompletion('All complete!');return}
-  var qs=quizData.questions,idx=state.challengeIdx,total=qs.length,attempts=0,answered=false;
-  var progress=ce('div',{className:'challenge-progress'});
-  for(var i=0;i<total;i++){var dot=ce('div',{className:'challenge-dot'+(i===idx?' active':'')+(state.quizResults[i]===true?' done':'')+(state.quizResults[i]===false?' wrong':'')},[''+(i+1)]);progress.appendChild(dot)}
-  var card=ce('div',{className:'quiz-card'});
-  var qData=qs[idx];
-  card.appendChild(ce('div',{className:'q-text'},[qData.q]));
-  var opts=ce('div',{className:'quiz-options'});
-  var resDiv=ce('div',{className:'challenge-result'});
-  qData.options.forEach(function(opt,oi){
-    var optEl=ce('div',{className:'quiz-option'},[ce('span',{className:'indicator'}),ce('span',{},[opt])]);
-    optEl.addEventListener('click',function(){
-      if(answered)return;answered=true;attempts++;
-      var correct=oi===qData.answer;state.quizResults[idx]=correct;
-      optEl.classList.add(correct?'correct':'wrong');
-      optEl.querySelector('.indicator').textContent=correct?'✓':'✗';
-      $$('.quiz-option',opts).forEach(function(o){o.style.pointerEvents='none'});
-      if(correct){resDiv.className='challenge-result correct';resDiv.textContent='✓ Correct!'}
-      else{resDiv.className='challenge-result wrong';resDiv.textContent=attempts<quizData.maxAttempts?'✗ Try again.':'✗ The answer was: '+qData.options[qData.answer]}
-      opts.appendChild(resDiv);
-      setTimeout(function(){
-        if(correct||attempts>=quizData.maxAttempts){
-          state.challengeIdx++;
-          if(state.challengeIdx>=total){state.challengeDone=true;showCompletion('You completed all '+total+' questions!')}
-          else renderChallenge()
-        }else{answered=false;
-          $$('.quiz-option',opts).forEach(function(o){o.style.pointerEvents='auto';o.classList.remove('wrong','correct');o.querySelector('.indicator').textContent=''});
-          resDiv.className='challenge-result';resDiv.textContent=''}
-      },correct?800:2000)
-    });opts.appendChild(optEl)});
-  card.appendChild(opts);dom.challenge.innerHTML='';dom.challenge.appendChild(progress);dom.challenge.appendChild(card)}
-function showCompletion(msg){if(dom.completionMsg)dom.completionMsg.textContent=msg||'Mastered!';if(dom.completion)dom.completion.hidden=false}
+(function () {
+  'use strict';
+  var D = {"slug":"diagram-04-alu","title":"The ALU","desc":"Arithmetic Logic Unit — the calculator","chapterKey":"m4c4","layout":"","nodes":[{"id":"add","name":"Adder","role":"Performs addition using carry-lookahead logic.","how":"Performs addition using carry-lookahead logic. Addition is the foundation of most ALU operations. Full adder takes A, B, carry-in → sum, carry-out. Carry-lookahead computes all carries in parallel. 64-bit adders chain these units. Addition takes 1 cycle.","analogy":"Like a basic adding machine.","fact":"","mistake":""},{"id":"sub","name":"Subtractor","role":"Performs subtraction via two's complement: A - B = A + (~B + 1).","how":"Performs subtraction via two's complement: A - B = A + (~B + 1). Reuses adder hardware. The carry-in is set to 1 for subtraction. Control unit sets subtract mode flag. Overflow detection checks sign mismatch.","analogy":"Like adding a negative number instead of subtracting.","fact":"","mistake":""},{"id":"mul","name":"Multiplier","role":"Performs multiplication via Booth's algorithm and Wallace trees for efficient partial prod","how":"Performs multiplication via Booth's algorithm and Wallace trees for efficient partial product addition. Booth's algorithm processes bit pairs to reduce partial products. Wallace trees add in parallel. Multiply takes 3-5 cycles.","analogy":"Like calculating 5×3 by adding 5 three times, but at hardware speed.","fact":"","mistake":""},{"id":"barrel","name":"Barrel Shifter","role":"Shifts/rotates bits by any amount in one cycle using a logarithmic multiplexer network.","how":"Shifts/rotates bits by any amount in one cycle using a logarithmic multiplexer network. A 64-bit barrel shifter uses 384 multiplexers. Supports logical, arithmetic, and rotate shifts. Also extracts bit fields.","analogy":"Like moving items on a conveyor belt simultaneously.","fact":"","mistake":""},{"id":"cmp","name":"Comparator","role":"Compares values and sets status flags (Zero, Carry, Overflow, Sign) for conditional branch","how":"Compares values and sets status flags (Zero, Carry, Overflow, Sign) for conditional branching. Comparison is done by subtracting operands and discarding result. Flags: ZF (equal), CF (unsigned <), SF (negative), OF (overflow).","analogy":"Like a balance scale.","fact":"","mistake":""},{"id":"flags","name":"Status Flags","role":"Stores condition codes: Zero (Z), Carry (C), Overflow (O), Sign (S).","how":"Stores condition codes: Zero (Z), Carry (C), Overflow (O), Sign (S). Checked by conditional jumps. x86 has 18 status/control flags. Most arithmetic instructions update flags. Flags are preserved across function calls by convention.","analogy":"Like indicator lights on a dashboard.","fact":"","mistake":""}],"conns":[["add","sub"],["sub","mul"],["mul","barrel"],["barrel","cmp"],["cmp","flags"]],"quiz":[{"q":"What is the foundation of most ALU arithmetic operations?","opts":["Multiplication","Addition","Division","Bit shifting"],"a":1,"why":"The correct answer is \"Addition\"."},{"q":"How does a subtractor reuse adder hardware?","opts":["By inverting inputs","Using two's complement","With a separate circuit","By dividing"],"a":1,"why":"The correct answer is \"Using two's complement\"."},{"q":"What algorithm do modern multipliers use?","opts":["Euclidean","Booth's algorithm","Newton-Raphson","Quick sort"],"a":1,"why":"The correct answer is \"Booth's algorithm\"."},{"q":"How many multiplexers does a 64-bit barrel shifter require?","opts":["64","128","384","512"],"a":2,"why":"The correct answer is \"384\"."},{"q":"Which flag indicates two values are equal after comparison?","opts":["Carry Flag","Overflow Flag","Zero Flag","Sign Flag"],"a":2,"why":"The correct answer is \"Zero Flag\"."},{"q":"How many status and control flags does x86 have?","opts":["8","12","18","32"],"a":2,"why":"The correct answer is \"18\"."}]};
 
-// Draw ALU logic gate schematic
-function drawViz(container){
-  container.innerHTML='';
-  var svg=ce('svg',{className:'viz-svg',viewBox:'0 0 800 500',preserveAspectRatio:'xMidYMid meet'});
-  var defs=ce('defs',{});
-  defs.innerHTML='<linearGradient id="alBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f1729"/><stop offset="100%" stop-color="#0a0e17"/></linearGradient>';
-  svg.appendChild(defs);
-  svg.appendChild(ce('rect',{x:0,y:0,width:800,height:500,fill:'url(#alBg)'}));
-  // ALU central box
-  svg.appendChild(ce('rect',{x:300,y:120,width:200,height:260,rx:4,fill:'rgba(59,130,246,0.05)',stroke:'#3b82f6','stroke-width':1,'stroke-dasharray':'4 4'}));
-  svg.appendChild(ce('text',{x:400,y:255,'text-anchor':'middle',fill:'#3b82f6','font-size':'18','font-weight':'700','font-family':'Inter,sans-serif',opacity:0.3},['ALU']));
-  // Components arranged around ALU
-  var positions=[
-    {x:130,y:150},{x:130,y:240},{x:130,y:330},
-    {x:550,y:150},{x:550,y:240},{x:550,y:330}];
-  nodes.forEach(function(n,i){
-    var g=ce('g',{className:'node',dataset:{id:n.id}});
-    var px=positions[i].x,py=positions[i].y;
-    g.appendChild(ce('rect',{className:'node-bg',x:px,y:py,width:130,height:60,rx:8,fill:'rgba(255,255,255,0.02)',stroke:n.color,'stroke-width':1.5}));
-    g.appendChild(ce('text',{className:'node-label',x:px+65,y:py+35,'text-anchor':'middle',fill:n.color,'font-size':'12','font-weight':'600','font-family':'Inter,sans-serif'},[n.name]));
-    // Connection to ALU center
-    var ex=px<300?px+130:px,ey=py+30,ex2=px<300?300:500,ey2=py+30;
-    svg.insertBefore(ce('line',{x1:ex,y1:ey,x2:ex2,y2:ey2,stroke:n.color,'stroke-width':1,opacity:0.3}),svg.querySelector('.node'));
-    if(px<300){
-      svg.insertBefore(ce('polygon',{points:(ex2-8)+','+(ey2-4)+' '+ex2+','+ey2+' '+(ex2-8)+','+(ey2+4),fill:n.color,opacity:0.3}),svg.querySelector('.node'));
-    } else {
-      svg.insertBefore(ce('polygon',{points:(ex+8)+','+(ey-4)+' '+ex+','+ey+' '+(ex+8)+','+(ey+4),fill:n.color,opacity:0.3}),svg.querySelector('.node'));
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var state = {
+    playing: false, speed: 1, t: 0, step: 0, selected: null,
+    explored: {}, answered: 0, correct: 0,
+    zoom: 1, panX: 0, panY: 0,
+    pos: {}, edges: [], words: [], raf: 0, last: 0, stepClock: 0,
+    suppressClick: false
+  };
+  var els = {};
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+
+  function wrapText(str, max, maxLines) {
+    str = String(str || '').replace(/\s+/g, ' ').trim();
+    if (!str) return [];
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length > max) {
+        if (cur) { lines.push(cur); cur = ''; }
+        while (w.length > max) { lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+        cur = w;
+        continue;
+      }
+      if (!cur) cur = w;
+      else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
     }
-    g.addEventListener('click',function(){showInfo(n)});
-    svg.appendChild(g)});
-  // Input/output labels
-  svg.appendChild(ce('text',{x:100,y:100,'text-anchor':'middle',fill:'#64748b','font-size':'10','font-family':'Inter,sans-serif'},['INPUT OPERANDS']));
-  svg.appendChild(ce('text',{x:700,y:100,'text-anchor':'middle',fill:'#64748b','font-size':'10','font-family':'Inter,sans-serif'},['OUTPUT / FLAGS']));
-  container.appendChild(svg)}
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.length >= max ? last.slice(0, max - 2) + '…' : last + '…';
+    }
+    return lines;
+  }
 
-function animateNodes(t){
-  var idx=Math.floor(t*0.35)%nodes.length;
-  $$('.node .node-bg').forEach(function(el,i){
-    var n=nodes[i];
-    if(i===idx){el.setAttribute('stroke-width','2.5');el.setAttribute('fill',n.color+'20')}
-    else{el.setAttribute('stroke-width','1.5');el.setAttribute('fill','rgba(255,255,255,0.02)')}})}
+  function isChain(nodes, conns) {
+    if (!conns || conns.length !== nodes.length - 1) return false;
+    for (var i = 0; i < conns.length; i++) {
+      if (conns[i][0] !== nodes[i].id || conns[i][1] !== nodes[i + 1].id) return false;
+    }
+    return true;
+  }
 
-function init(){
-  initDOM();setTheme(getTheme());
-  if(dom.theme)dom.theme.addEventListener('click',function(){setTheme(getTheme()==='light'?'dark':'light')});
-  if(dom.speed)dom.speed.addEventListener('input',function(){state.speed=parseFloat(this.value);if(dom.speedLabel)dom.speedLabel.textContent=state.speed.toFixed(2)+'×'});
-  if(dom.infoClose)dom.infoClose.addEventListener('click',function(){dom.info.hidden=true;state.selectedId=null});
-  if(dom.completionReset)dom.completionReset.addEventListener('click',function(){dom.completion.hidden=true;state.challengeDone=false;state.challengeIdx=0;state.quizResults=[];renderChallenge()});
-  if(dom.help)dom.help.addEventListener('click',function(){showInfo({name:'How to use',desc:'Explore the ALU logic circuit diagram. Components connect to the central ALU engine. Click each circuit type to learn about binary operations.',analogy:'',detail:''})});
-  setTimeout(function(){
-    if(dom.loading)dom.loading.hidden=true;
-    if(dom.container)dom.container.hidden=false;
-    drawViz(dom.viz);renderChallenge();
-    var last=0;
-    function frame(ts){if(!last)last=ts;var dt=(ts-last)/1000;last=ts;state.t+=dt*state.speed;animateNodes(state.t);state.rafId=requestAnimationFrame(frame)}
-    state.rafId=requestAnimationFrame(frame)
-  },800)}
-init();
+  function computePositions() {
+    var nodes = D.nodes, conns = D.conns || [], pos = {}, kind = D.layout || '';
+    if (!kind) {
+      if (isChain(nodes, conns)) kind = nodes.length > 5 ? 'grid' : 'flow';
+      else if (nodes.length > 5) kind = 'grid';
+      else {
+        var out = {};
+        conns.forEach(function (c) { out[c[0]] = (out[c[0]] || 0) + 1; });
+        var maxOut = 0;
+        Object.keys(out).forEach(function (k) { if (out[k] > maxOut) maxOut = out[k]; });
+        kind = maxOut >= Math.max(2, nodes.length - 2) ? 'hub' : 'flow';
+      }
+    }
+    var w = 170, h = 86, n = nodes.length;
+    if (kind === 'hub' && n >= 4) {
+      pos[nodes[0].id] = { x: 500, y: 280, w: 190, h: 94, index: 0 };
+      var rest = nodes.slice(1), rx = 330, ry = 165;
+      rest.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / rest.length;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * rx, y: 280 + Math.sin(ang) * ry, w: w, h: h, index: i + 1 };
+      });
+    } else if (kind === 'cycle' && n >= 3) {
+      nodes.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * 330, y: 280 + Math.sin(ang) * 160, w: w, h: h, index: i };
+      });
+    } else if ((kind === 'grid' || n > 5) && n >= 4) {
+      var cols = n <= 4 ? 2 : Math.ceil(n / 2);
+      var row1 = nodes.slice(0, cols), row2 = nodes.slice(cols);
+      function rowXs(count, snakeRightToLeft) {
+        var xs = [], margin = 150, span = 700;
+        if (count === 1) return [500];
+        for (var j = 0; j < count; j++) xs.push(margin + j * span / (count - 1));
+        if (snakeRightToLeft) xs.reverse();
+        return xs;
+      }
+      var xs1 = rowXs(row1.length, false), xs2 = rowXs(row2.length, true);
+      row1.forEach(function (nd, i) { pos[nd.id] = { x: xs1[i], y: 170, w: w, h: h, index: i }; });
+      row2.forEach(function (nd, i) { pos[nd.id] = { x: xs2[i], y: 390, w: w, h: h, index: cols + i }; });
+    } else {
+      var spacing = n <= 4 ? 245 : 198;
+      nodes.forEach(function (nd, i) {
+        pos[nd.id] = { x: 500 + (i - (n - 1) / 2) * spacing, y: 280, w: w, h: h, index: i };
+      });
+    }
+    return pos;
+  }
+
+  function boundaryPoint(from, to) {
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var hw = from.w / 2 + 4, hh = from.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 0.0001);
+    return { x: from.x + dx * scale, y: from.y + dy * scale };
+  }
+
+  function edgePath(a, b) {
+    var s = boundaryPoint(a, b), e = boundaryPoint(b, a);
+    var dx = e.x - s.x, dy = e.y - s.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (s.x + e.x) / 2, my = (s.y + e.y) / 2;
+    var bend = Math.min(46, len * 0.16);
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    return 'M' + s.x.toFixed(1) + ',' + s.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1);
+  }
+
+  function buildDiagram() {
+    var vp = els.viewport;
+    while (vp.firstChild) vp.removeChild(vp.firstChild);
+    state.pos = computePositions();
+    state.edges = [];
+    var conns = D.conns && D.conns.length ? D.conns : D.nodes.slice(1).map(function (n, i) { return [D.nodes[i].id, n.id]; });
+    conns.forEach(function (pair) {
+      var a = state.pos[pair[0]], b = state.pos[pair[1]];
+      if (!a || !b) return;
+      var path = svgEl('path', { d: edgePath(a, b), class: 'ed-edge', 'marker-end': 'url(#ed-arrow)' });
+      vp.appendChild(path);
+      var dot = svgEl('circle', { r: 4.5, class: 'ed-dot', cx: 0, cy: 0 });
+      vp.appendChild(dot);
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      state.edges.push({ from: pair[0], to: pair[1], path: path, dot: dot, len: len });
+    });
+    D.nodes.forEach(function (nd, i) {
+      var p = state.pos[nd.id];
+      if (!p) return;
+      var g = svgEl('g', { class: 'ed-node', 'data-id': nd.id, tabindex: '0', role: 'button', 'aria-label': nd.name + ': ' + nd.role });
+      g.appendChild(svgEl('rect', { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 16 }));
+      var bx = p.x - p.w / 2 + 23;
+      g.appendChild(svgEl('circle', { cx: bx, cy: p.y, r: 12, class: 'ed-badge-bg' }));
+      var num = svgEl('text', { x: bx, y: p.y + 4, 'text-anchor': 'middle', 'font-size': '11', class: 'ed-badge-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      var tx = p.x - p.w / 2 + 42;
+      var nameLines = wrapText(nd.name, 15, 2);
+      var roleLines = wrapText(nd.role, 22, 2);
+      var lhName = 17, lhRole = 13.5;
+      var total = nameLines.length * lhName + (roleLines.length ? 4 + roleLines.length * lhRole : 0);
+      var startY = p.y - total / 2 + 12.5;
+      var nameEl = svgEl('text', { x: tx, 'text-anchor': 'start', class: 'ed-name', 'font-size': '14' });
+      nameLines.forEach(function (line, li) {
+        var ts = svgEl('tspan', { x: tx, y: startY + li * lhName });
+        ts.textContent = line;
+        nameEl.appendChild(ts);
+      });
+      g.appendChild(nameEl);
+      roleLines.forEach(function (line, li) {
+        var rt = svgEl('text', { x: tx, y: startY + nameLines.length * lhName + 2 + li * lhRole, 'text-anchor': 'start', class: 'ed-role', 'font-size': '10.5' });
+        rt.textContent = line;
+        g.appendChild(rt);
+      });
+      g.addEventListener('click', function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        selectNode(nd.id, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(nd.id, false); }
+      });
+      vp.appendChild(g);
+    });
+    applyView();
+  }
+
+  function applyView() {
+    var cx = 500, cy = 280;
+    els.viewport.setAttribute('transform', 'translate(' + (cx + state.panX).toFixed(1) + ' ' + (cy + state.panY).toFixed(1) + ') scale(' + state.zoom.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    els.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+  }
+
+  function zoomAt(factor, mx, my) {
+    var nz = Math.max(0.6, Math.min(2.6, state.zoom * factor));
+    if (Math.abs(nz - state.zoom) < 0.001) return;
+    var cx = 500, cy = 280, ratio = nz / state.zoom;
+    state.panX = (mx - cx) - (mx - cx - state.panX) * ratio;
+    state.panY = (my - cy) - (my - cy - state.panY) * ratio;
+    state.zoom = nz;
+    applyView();
+  }
+
+  function setupZoomPan() {
+    els.zoomIn.addEventListener('click', function () { zoomAt(1.22, 500, 280); });
+    els.zoomOut.addEventListener('click', function () { zoomAt(0.82, 500, 280); });
+    els.zoomReset.addEventListener('click', function () { state.zoom = 1; state.panX = 0; state.panY = 0; applyView(); });
+    els.svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = els.svg.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) / rect.width * 1000;
+      var my = (e.clientY - rect.top) / rect.height * 560;
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, mx, my);
+    }, { passive: false });
+    var drag = null;
+    els.svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.ed-node')) return;
+      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+      els.svg.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var rect = els.svg.getBoundingClientRect();
+      state.panX = drag.panX + (e.clientX - drag.x) * (1000 / rect.width);
+      state.panY = drag.panY + (e.clientY - drag.y) * (560 / rect.height);
+      applyView();
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      els.svg.classList.remove('is-dragging');
+    });
+  }
+
+  function renderInfo(nd) {
+    var box = els.info;
+    box.innerHTML = '';
+    var h = document.createElement('h2');
+    h.textContent = nd.name;
+    box.appendChild(h);
+    if (nd.role) {
+      var role = document.createElement('p');
+      role.className = 'ed-role';
+      role.textContent = nd.role;
+      box.appendChild(role);
+    }
+    var rows = [
+      ['How it works', nd.how],
+      ['Analogy', nd.analogy],
+      ['Did you know', nd.fact],
+      ['Common mistake', nd.mistake]
+    ].filter(function (r) { return r[1] && String(r[1]).trim(); });
+    if (!rows.length) return;
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) {
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    box.appendChild(dl);
+  }
+
+  function updateExplore() {
+    var n = D.nodes.length;
+    var ex = Object.keys(state.explored).filter(function (k) { return state.explored[k]; }).length;
+    els.exploreCount.textContent = 'Explored ' + ex + ' of ' + n + ' parts';
+    els.exploreMeter.style.width = Math.round(ex / n * 100) + '%';
+  }
+
+  function selectNode(id, fromStep) {
+    var idx = -1;
+    D.nodes.forEach(function (n, i) { if (n.id === id) idx = i; });
+    if (idx < 0) return;
+    state.selected = id;
+    state.step = idx;
+    state.explored[id] = true;
+    state.stepClock = 0;
+    $$('.ed-node', els.viewport).forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-id') === id);
+    });
+    state.edges.forEach(function (edge) {
+      edge.path.classList.toggle('is-hot', edge.from === id || edge.to === id);
+    });
+    renderInfo(D.nodes[idx]);
+    updateExplore();
+    if (!fromStep) updateStepUI();
+  }
+
+  function updateStepUI() {
+    var n = D.nodes.length, nd = D.nodes[state.step];
+    els.stepCount.textContent = (state.step + 1) + ' / ' + n;
+    els.prev.disabled = state.step === 0;
+    els.next.disabled = state.step === n - 1;
+    $$('button', els.steps).forEach(function (b, i) { b.classList.toggle('is-active', i === state.step); });
+    els.caption.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = (state.step + 1) + '. ' + nd.name;
+    els.caption.appendChild(strong);
+    els.caption.appendChild(document.createTextNode(' — ' + nd.role));
+  }
+
+  function setStep(i) {
+    if (state.playing) pause();
+    var n = D.nodes.length;
+    var next = Math.max(0, Math.min(n - 1, i));
+    selectNode(D.nodes[next].id, true);
+    updateStepUI();
+  }
+
+  function hideDots() {
+    state.edges.forEach(function (edge) { edge.dot.style.opacity = '0'; });
+  }
+
+  function pause() {
+    state.playing = false;
+    els.play.textContent = 'Play';
+    els.play.setAttribute('aria-pressed', 'false');
+    hideDots();
+    updateStepUI();
+  }
+
+  function frame(ts) {
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = Math.min((ts - state.last) / 1000, 0.08);
+    state.last = ts;
+    state.t += dt * state.speed;
+    state.stepClock += dt * state.speed;
+    if (state.stepClock > 2.4) {
+      state.stepClock = 0;
+      var next = (state.step + 1) % D.nodes.length;
+      selectNode(D.nodes[next].id, true);
+      updateStepUI();
+    }
+    state.edges.forEach(function (edge, i) {
+      if (!edge.len) return;
+      var p = (state.t * 0.33 + i * 0.17) % 1;
+      var pt = edge.path.getPointAtLength(p * edge.len);
+      edge.dot.setAttribute('cx', pt.x.toFixed(1));
+      edge.dot.setAttribute('cy', pt.y.toFixed(1));
+      edge.dot.style.opacity = '1';
+    });
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function togglePlay() {
+    if (state.playing) { pause(); return; }
+    state.playing = true;
+    state.last = 0;
+    state.stepClock = 0;
+    els.play.textContent = 'Pause';
+    els.play.setAttribute('aria-pressed', 'true');
+    updateStepUI();
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function setupTour() {
+    els.steps.innerHTML = '';
+    D.nodes.forEach(function (nd, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = nd.name;
+      b.addEventListener('click', function () { setStep(i); });
+      li.appendChild(b);
+      els.steps.appendChild(li);
+    });
+    els.play.addEventListener('click', togglePlay);
+    els.prev.addEventListener('click', function () { setStep(state.step - 1); });
+    els.next.addEventListener('click', function () { setStep(state.step + 1); });
+    els.speed.addEventListener('input', function () {
+      state.speed = parseFloat(this.value) || 1;
+      els.speedVal.textContent = (state.speed === Math.floor(state.speed) ? state.speed.toFixed(0) : state.speed.toFixed(2).replace(/0$/, '')) + '×';
+    });
+    updateStepUI();
+  }
+
+  function markChapter() {
+    if (!D.chapterKey) return false;
+    try {
+      var prog = JSON.parse(localStorage.getItem('consica-progress') || '{}') || {};
+      if (!prog[D.chapterKey]) {
+        prog[D.chapterKey] = 1;
+        localStorage.setItem('consica-progress', JSON.stringify(prog));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateQuizUI() {
+    var total = D.quiz.length;
+    els.quizScore.textContent = state.correct + ' of ' + total + ' correct';
+    els.quizMeter.style.width = Math.round(state.answered / total * 100) + '%';
+    if (state.answered >= total) showQuizResult();
+  }
+
+  function showQuizResult() {
+    var total = D.quiz.length, allRight = state.correct === total;
+    var saved = markChapter();
+    els.result.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = allRight ? 'Challenge complete: ' + total + ' of ' + total : 'You scored ' + state.correct + ' of ' + total;
+    var p = document.createElement('p');
+    p.textContent = allRight
+      ? 'You explored the diagram and answered every question correctly.' + (saved ? ' This chapter is marked complete.' : '')
+      : 'Review the tour above, then try again to improve your score.' + (saved ? ' This chapter is marked complete.' : '');
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'ed-btn ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', resetQuiz);
+    acts.appendChild(retry);
+    els.result.appendChild(h);
+    els.result.appendChild(p);
+    els.result.appendChild(acts);
+    els.result.hidden = false;
+  }
+
+  function resetQuiz() {
+    state.answered = 0;
+    state.correct = 0;
+    els.result.hidden = true;
+    $$('.ed-q', els.quiz).forEach(function (qEl) {
+      qEl.classList.remove('is-locked');
+      $$('label', qEl).forEach(function (l) {
+        l.classList.remove('is-right', 'is-wrong');
+        var input = $('input', l);
+        if (input) input.disabled = false;
+      });
+      var why = $('.why', qEl);
+      if (why) { why.hidden = true; why.textContent = ''; }
+    });
+    updateQuizUI();
+  }
+
+  function setupQuiz() {
+    if (!D.quiz || !D.quiz.length) { els.quizWrap.hidden = true; return; }
+    els.quiz.innerHTML = '';
+    D.quiz.forEach(function (q, qi) {
+      var qEl = document.createElement('div');
+      qEl.className = 'ed-q';
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.id = 'ed-q-' + qi;
+      p.textContent = (qi + 1) + '. ' + q.q;
+      qEl.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-labelledby', p.id);
+      var labels = [];
+      q.opts.forEach(function (opt, oi) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'ed-q-' + qi;
+        input.value = String(oi);
+        var span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        input.addEventListener('change', function () {
+          if (qEl.classList.contains('is-locked')) return;
+          qEl.classList.add('is-locked');
+          labels.forEach(function (l, li) {
+            var inp = $('input', l);
+            if (inp) inp.disabled = true;
+            if (li === q.a) l.classList.add('is-right');
+            if (li === oi && oi !== q.a) l.classList.add('is-wrong');
+          });
+          var why = $('.why', qEl);
+          why.hidden = false;
+          why.textContent = (oi === q.a ? 'Correct. ' : 'Not quite. The answer is “' + q.opts[q.a] + '”. ') + (q.why || '');
+          state.answered += 1;
+          if (oi === q.a) state.correct += 1;
+          updateQuizUI();
+        });
+        labels.push(label);
+        opts.appendChild(label);
+      });
+      qEl.appendChild(opts);
+      var why = document.createElement('p');
+      why.className = 'why';
+      why.hidden = true;
+      qEl.appendChild(why);
+      els.quiz.appendChild(qEl);
+    });
+    updateQuizUI();
+  }
+
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem('consica-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+    }
+    return t;
+  }
+
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    els.theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    els.theme.setAttribute('title', t === 'dark' ? 'Light theme' : 'Dark theme');
+    if (save) { try { localStorage.setItem('consica-theme', t); } catch (e) {} }
+  }
+
+  function setup() {
+    els = {
+      svg: $('#diagram'), viewport: $('#viewport'), theme: $('#theme-toggle'),
+      play: $('#play'), prev: $('#prev'), next: $('#next'), stepCount: $('#step-count'),
+      speed: $('#speed'), speedVal: $('#speed-val'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'),
+      zoomReset: $('#zoom-reset'), zoomVal: $('#zoom-val'), caption: $('#caption'),
+      info: $('#info'), steps: $('#steps'), exploreCount: $('#explore-count'), exploreMeter: $('#explore-meter'),
+      quizWrap: $('#quiz-section'), quiz: $('#quiz'), quizScore: $('#quiz-score'), quizMeter: $('#quiz-meter'),
+      result: $('#quiz-result'), splash: $('#splash'), error: $('#error'), errorText: $('#error-text')
+    };
+    applyTheme(loadTheme(), false);
+    els.theme.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+    });
+    setupZoomPan();
+    buildDiagram();
+    setupTour();
+    setupQuiz();
+    selectNode(D.nodes[0].id, false);
+    updateStepUI();
+    els.splash.hidden = true;
+    if (reduceMotion) els.speed.value = '1';
+  }
+
+  function showError(e) {
+    if (els.splash) els.splash.hidden = true;
+    if (els.error) {
+      els.error.hidden = false;
+      els.errorText.textContent = 'The diagram could not start. Reload the page to try again.';
+    }
+    try { console.error('Diagram error:', e); } catch (err) {}
+  }
+
+  function init() {
+    try { setup(); } catch (e) { showError(e); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

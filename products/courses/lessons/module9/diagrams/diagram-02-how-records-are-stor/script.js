@@ -1,74 +1,548 @@
-(function(){'use strict';
-var theme=localStorage.getItem('consica-theme')||'dark';
-document.documentElement.setAttribute('data-theme',theme);
-var app,container,skeleton,errorBoundary,errorMsg,svgContainer,infoTitle,infoDesc,stepsList,playBtn,resetBtn,speedSlider,speedVal,themeBtn,challengeOverlay,challengeBody,challengeClose,completionOverlay,completionScore,completionClose,challengeBtn,rafId,animating=false,t=0,activeNode=null,nodes=[],connections=[],flowDots=[],speed=1,challengeState={questions:[],current:0,answers:{},submitted:false};
+(function () {
+  'use strict';
+  var D = {"slug":"diagram-02-how-records-are-stor","title":"What Is Blockchain?","desc":"Follow how a blockchain stores records in linked blocks copied across many computers.","chapterKey":"m9c2","layout":"flow","nodes":[{"id":"block","name":"Block","role":"A bundle of records with a header","how":"A block collects a set of recent transactions and stores its own hash and the previous block hash.","analogy":"A sealed page in a shared notebook.","fact":"One block can hold many individual transactions.","mistake":"A block cannot be edited without changing its hash."},{"id":"chain","name":"Chain Link","role":"Each block stores the previous block hash","how":"Linking each block to its predecessor forms an ordered history called a chain.","analogy":"Pages joined so removing one breaks the sequence.","fact":"The genesis block is the first block in the chain.","mistake":"Changing an old block breaks every link after it."},{"id":"network","name":"Distributed Network","role":"Many computers keep copies of the chain","how":"Nodes around the world store and sync the same ledger.","analogy":"A shared document copied to every member of a club.","fact":"Nodes can join and leave without stopping the network.","mistake":"If the copies disagree, consensus rules decide which history wins."},{"id":"rules","name":"Consensus Rules","role":"Everyone checks new blocks by the same rules","how":"Nodes reject blocks with invalid signatures, bad hashes or double spends.","analogy":"Referees applying the same rulebook to every match.","fact":"Public blockchains reward honest validators for following rules.","mistake":"Rules are enforced by software, not by one central manager."}],"conns":[["block","chain"],["chain","network"],["network","rules"]],"quiz":[{"q":"What does a block collect?","opts":["A set of transactions and header data","Only one password","A single image","A backup of a website"],"a":0,"why":"A block bundles recent transactions together with its header information."},{"q":"What links a block to the one before it?","opts":["The previous block hash","The colour of the block","The first transaction amount","The user password"],"a":0,"why":"Each block stores the hash of the previous block, forming the chain."},{"q":"Who keeps copies of a public blockchain?","opts":["Many independent nodes","Only one bank","Only the sender","A single web browser"],"a":0,"why":"Nodes all over the world store and synchronise copies of the ledger."},{"q":"What decides which block is accepted when nodes disagree?","opts":["Consensus rules enforced by the network software","The oldest node always wins","The sender of the largest transaction","A random coin flip"],"a":0,"why":"Nodes follow shared consensus rules to agree on valid history."}]};
 
-var components=[
-{id:'data',name:'Data Collection',sublabel:'Raw input gathering',desc:'The foundation of any ML project - collecting high-quality, relevant data from various sources.',purpose:'Provide raw material for learning',how:'Gather data from databases, APIs, sensors, or manual labeling',why:'ML models are only as good as their training data',analogy:'Gathering ingredients before cooking a meal',funFact:'ML models need 10x more data than most people expect for good performance',takeaway:'Quality data matters more than quantity',mistake:'Biased data leads to biased models'},
-{id:'prep',name:'Data Preparation',sublabel:'Cleaning and transforming',desc:'Raw data must be cleaned, normalized, and structured before training can begin.',purpose:'Make data usable for algorithms',how:'Remove duplicates, handle missing values, normalize scales, encode categories',why:'Real-world data is messy and inconsistent',analogy:'Washing and chopping vegetables before cooking',funFact:'Data scientists spend 80% of their time cleaning data, not building models',takeaway:'Clean data prevents garbage-in-garbage-out',mistake:'Skipping data cleaning causes model failure in production'},
-{id:'train',name:'Model Training',sublabel:'Learning from data',desc:'Training feeds prepared data through an algorithm that adjusts internal parameters to minimize prediction error.',purpose:'Create a predictive model',how:'Iteratively adjust weights using optimization algorithms like gradient descent',why:'This is where the actual learning happens',analogy:'Practicing a sport - repeated attempts with corrections',funFact:'Training a large model can cost millions of dollars in compute',takeaway:'Training is the most compute-intensive step',mistake:'Overfitting happens when a model memorizes instead of generalizes'},
-{id:'eval',name:'Model Evaluation',sublabel:'Testing accuracy',desc:'Evaluating model performance on unseen data to verify it generalizes beyond its training set.',purpose:'Validate model quality before deployment',how:'Split data into train/test sets, measure accuracy, precision, recall, F1 score',why:'A model that only works on training data is useless',analogy:'Taking a final exam after studying practice problems',funFact:'The test set should never be seen during training, not even for peeking',takeaway:'Cross-validation gives reliable performance estimates',mistake:'Data leakage inflates test scores unrealistically'},
-{id:'deploy',name:'Deployment',sublabel:'Putting ML to work',desc:'Deployment integrates the trained model into a production environment where it can make predictions on new data.',purpose:'Deliver value from ML in real applications',how:'Package model as API, edge device, or batch pipeline with monitoring',why:'A model in a notebook has zero business value',analogy:'Launching a rocket after years of testing on the ground',funFact:'ML models in production need constant monitoring - data drift can degrade performance',takeaway:'Deployment is where ML creates measurable impact',mistake:'Models degrade over time without retraining'},
-{id:'feedback',name:'Feedback Loop',sublabel:'Continuous improvement',desc:'Production models generate predictions that can be used as new training data, creating a cycle of improvement.',purpose:'Keep models accurate over time',how:'Collect predictions plus outcomes, retrain periodically with fresh data',why:'The world changes - models must adapt',analogy:'A chef tasting and adjusting the recipe with each batch',funFact:'Netflix retrains its recommendation model every few hours',takeaway:'ML is never done - it requires ongoing maintenance',mistake:'Ignoring feedback loops leads to model decay'}
-];
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-var connectionsData=[{from:'data',to:'prep'},{from:'prep',to:'train'},{from:'train',to:'eval'},{from:'eval',to:'deploy'},{from:'deploy',to:'feedback'}];
+  var state = {
+    playing: false, speed: 1, t: 0, step: 0, selected: null,
+    explored: {}, answered: 0, correct: 0,
+    zoom: 1, panX: 0, panY: 0,
+    pos: {}, edges: [], words: [], raf: 0, last: 0, stepClock: 0,
+    suppressClick: false
+  };
+  var els = {};
 
-var stepsData=[
-{id:'data',label:'Data Collection - gather raw data from multiple sources'},
-{id:'prep',label:'Data Preparation - clean, normalize, structure the data'},
-{id:'train',label:'Model Training - algorithm learns patterns from data'},
-{id:'eval',label:'Model Evaluation - test accuracy on unseen data'},
-{id:'deploy',label:'Deployment - put the model into production'},
-{id:'feedback',label:'Feedback Loop - collect results and retrain'}
-];
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, attrs[k]); });
+    return el;
+  }
 
-var challenges=[
-{q:'What is the most time-consuming part of ML for data scientists?',o:['Model training','Data preparation and cleaning','Deployment','Choosing algorithms'],a:1},
-{q:'Why do we split data into training and test sets?',o:['To make training faster','To evaluate generalization to unseen data','To reduce storage costs','To satisfy regulations'],a:1},
-{q:'What happens when a model memorizes training data instead of learning patterns?',o:['Underfitting','Overfitting','Convergence','Regularization'],a:1},
-{q:'Why do ML models need monitoring after deployment?',o:['Because they expire after 30 days','Because data drift can degrade performance','To track user logins','For billing purposes'],a:1},
-{q:'What does garbage in, garbage out mean in ML?',o:['Models only work with premium data','Poor quality data produces poor quality models','Trash cans should be emptied','Garbage collection is important'],a:1},
-{q:'How often should production ML models be retrained?',o:['Never - train once','Only when errors occur','Periodically based on data drift monitoring','Every 24 hours'],a:2}
-];
+  function wrapText(str, max, maxLines) {
+    str = String(str || '').replace(/\s+/g, ' ').trim();
+    if (!str) return [];
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length > max) {
+        if (cur) { lines.push(cur); cur = ''; }
+        while (w.length > max) { lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+        cur = w;
+        continue;
+      }
+      if (!cur) cur = w;
+      else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.length >= max ? last.slice(0, max - 2) + '…' : last + '…';
+    }
+    return lines;
+  }
 
-function init(){app=document.getElementById('app');container=document.getElementById('diagram-container');skeleton=document.getElementById('loading-skeleton');errorBoundary=document.getElementById('error-boundary');errorMsg=document.getElementById('error-message');svgContainer=document.getElementById('svg-container');infoTitle=document.getElementById('info-title');infoDesc=document.getElementById('info-desc');stepsList=document.getElementById('steps-list');playBtn=document.getElementById('play-btn');resetBtn=document.getElementById('reset-btn');speedSlider=document.getElementById('speed-slider');speedVal=document.getElementById('speed-value');themeBtn=document.getElementById('theme-toggle');challengeOverlay=document.getElementById('challenge-overlay');challengeBody=document.getElementById('challenge-body');challengeClose=document.getElementById('challenge-close');completionOverlay=document.getElementById('completion-overlay');completionScore=document.getElementById('completion-score');completionClose=document.getElementById('completion-close');challengeBtn=document.getElementById('challenge-btn');
-try{buildDiagram();setupControls();setupChallenge();showContainer();}catch(e){showError(e.message||'Failed to build diagram');}}
-function showContainer(){skeleton.classList.add('hidden');container.classList.remove('hidden');}
-function showError(msg){skeleton.classList.add('hidden');errorBoundary.classList.remove('hidden');errorMsg.textContent=msg;}
+  function isChain(nodes, conns) {
+    if (!conns || conns.length !== nodes.length - 1) return false;
+    for (var i = 0; i < conns.length; i++) {
+      if (conns[i][0] !== nodes[i].id || conns[i][1] !== nodes[i + 1].id) return false;
+    }
+    return true;
+  }
 
-function buildDiagram(){
-var W=860,H=340,pad=40;
-var svg=svgCreate('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'ML workflow pipeline: Data Collection to Feedback Loop'});
-svgContainer.appendChild(svg);
-var defs=svgCreate('defs');
-svg.appendChild(defs);
-defs.innerHTML='<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--conn-stroke)"/></marker><marker id="arrowLight" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker>';
-var positions={data:{x:70,y:130},prep:{x:220,y:130},train:{x:370,y:130},eval:{x:520,y:130},deploy:{x:670,y:130},feedback:{x:430,y:260}};
-connectionsData.forEach(function(c){var f=positions[c.from],t=positions[c.to];var line;if(c.to==='feedback'){line=svgCreate('path',{d:'M'+f.x+','+f.y+' Q'+((f.x+t.x)/2)+','+((f.y+t.y)/2+30)+' '+t.x+','+t.y,class:'connection-line',fill:'none','marker-end':theme==='light'?'url(#arrowLight)':'url(#arrow)'});}else{line=svgCreate('line',{x1:f.x+70,y1:f.y,x2:t.x-70,y2:t.y,class:'connection-line','marker-end':theme==='light'?'url(#arrowLight)':'url(#arrow)'});}svg.appendChild(line);var fd=svgCreate('circle',{class:'flow-dot',cx:0,cy:0,r:0,fill:'var(--accent)'});svg.appendChild(fd);var sx=c.to==='feedback'?f.x+70:f.x+70;var sy=f.y;var ex=t.x-70;var ey=t.y;flowDots.push({el:fd,sx:sx,sy:sy,ex:ex,ey:ey});});
-components.forEach(function(cp){var p=positions[cp.id];var g=svgCreate('g',{class:'node-g',tabIndex:0,role:'button','aria-label':cp.name+': '+cp.sublabel});g.dataset.id=cp.id;var rx=svgCreate('rect',{x:p.x-70,y:p.y-26,width:140,height:52,rx:10,class:'node-rect'});g.appendChild(rx);var lbl=svgCreate('text',{x:p.x,y:p.y-4,class:'node-label'});lbl.textContent=cp.name;g.appendChild(lbl);var slbl=svgCreate('text',{x:p.x,y:p.y+14,class:'node-sublabel'});slbl.textContent=cp.sublabel;g.appendChild(slbl);g.addEventListener('click',function(){selectNode(cp.id);});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(cp.id);}});svg.appendChild(g);nodes.push({el:g,data:cp,pos:p});});
-var arrow=svgCreate('path',{d:'M400,260 L420,260 L410,250 M400,260 L420,260 L410,270',stroke:'var(--accent2)',fill:'none',strokeWidth:2});svg.appendChild(arrow);
-var selected=false;components.forEach(function(c){if(!selected){selectNode(c.id);selected=true;}});
-renderSteps();}
+  function computePositions() {
+    var nodes = D.nodes, conns = D.conns || [], pos = {}, kind = D.layout || '';
+    if (!kind) {
+      if (isChain(nodes, conns)) kind = nodes.length > 5 ? 'grid' : 'flow';
+      else if (nodes.length > 5) kind = 'grid';
+      else {
+        var out = {};
+        conns.forEach(function (c) { out[c[0]] = (out[c[0]] || 0) + 1; });
+        var maxOut = 0;
+        Object.keys(out).forEach(function (k) { if (out[k] > maxOut) maxOut = out[k]; });
+        kind = maxOut >= Math.max(2, nodes.length - 2) ? 'hub' : 'flow';
+      }
+    }
+    var w = 170, h = 86, n = nodes.length;
+    if (kind === 'hub' && n >= 4) {
+      pos[nodes[0].id] = { x: 500, y: 280, w: 190, h: 94, index: 0 };
+      var rest = nodes.slice(1), rx = 330, ry = 165;
+      rest.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / rest.length;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * rx, y: 280 + Math.sin(ang) * ry, w: w, h: h, index: i + 1 };
+      });
+    } else if (kind === 'cycle' && n >= 3) {
+      nodes.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * 330, y: 280 + Math.sin(ang) * 160, w: w, h: h, index: i };
+      });
+    } else if ((kind === 'grid' || n > 5) && n >= 4) {
+      var cols = n <= 4 ? 2 : Math.ceil(n / 2);
+      var row1 = nodes.slice(0, cols), row2 = nodes.slice(cols);
+      function rowXs(count, snakeRightToLeft) {
+        var xs = [], margin = 150, span = 700;
+        if (count === 1) return [500];
+        for (var j = 0; j < count; j++) xs.push(margin + j * span / (count - 1));
+        if (snakeRightToLeft) xs.reverse();
+        return xs;
+      }
+      var xs1 = rowXs(row1.length, false), xs2 = rowXs(row2.length, true);
+      row1.forEach(function (nd, i) { pos[nd.id] = { x: xs1[i], y: 170, w: w, h: h, index: i }; });
+      row2.forEach(function (nd, i) { pos[nd.id] = { x: xs2[i], y: 390, w: w, h: h, index: cols + i }; });
+    } else {
+      var spacing = n <= 4 ? 245 : 198;
+      nodes.forEach(function (nd, i) {
+        pos[nd.id] = { x: 500 + (i - (n - 1) / 2) * spacing, y: 280, w: w, h: h, index: i };
+      });
+    }
+    return pos;
+  }
 
-function svgCreate(tag,attrs){var el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in attrs)el.setAttribute(k,attrs[k]);return el;}
+  function boundaryPoint(from, to) {
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var hw = from.w / 2 + 4, hh = from.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 0.0001);
+    return { x: from.x + dx * scale, y: from.y + dy * scale };
+  }
 
-function selectNode(id){activeNode=id;var cp=getComp(id);if(!cp)return;nodes.forEach(function(n){var r=n.el.querySelector('.node-rect');if(r)r.classList.toggle('active',n.data.id===id);});infoTitle.textContent=cp.name+' - '+cp.sublabel;infoDesc.innerHTML='<strong>Purpose:</strong> '+cp.purpose+'<br><br><strong>How it works:</strong> '+cp.how+'<br><br><strong>Why it matters:</strong> '+cp.why+'<br><br><strong>Analogy:</strong> '+cp.analogy+(cp.funFact?'<br><br><strong>Fun fact:</strong> '+cp.funFact:'')+'<br><br><strong>Key takeaway:</strong> '+cp.takeaway+'<br><br><strong>Common mistake:</strong> '+cp.mistake;var items=stepsList.querySelectorAll('li');items.forEach(function(li){li.classList.toggle('active',li.dataset.id===id);});}
-function getComp(id){for(var i=0;i<components.length;i++){if(components[i].id===id)return components[i];}return null;}
-function renderSteps(){stepsList.innerHTML='';components.forEach(function(c){var li=document.createElement('li');li.dataset.id=c.id;li.textContent=c.name+' - '+c.sublabel;li.tabIndex=0;li.addEventListener('click',function(){selectNode(c.id);});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();selectNode(c.id);}});stepsList.appendChild(li);});}
+  function edgePath(a, b) {
+    var s = boundaryPoint(a, b), e = boundaryPoint(b, a);
+    var dx = e.x - s.x, dy = e.y - s.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (s.x + e.x) / 2, my = (s.y + e.y) / 2;
+    var bend = Math.min(46, len * 0.16);
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    return 'M' + s.x.toFixed(1) + ',' + s.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1);
+  }
 
-function animateDiagram(){var start=performance.now();function frame(now){if(!animating){rafId=null;return;}var dt=(now-start)/1000*speed;t=(t+dt)%1;flowDots.forEach(function(d){d.el.setAttribute('cx',d.sx+(d.ex-d.sx)*t);d.el.setAttribute('cy',d.sy+(d.ey-d.sy)*t);d.el.setAttribute('r',4);});rafId=requestAnimationFrame(frame);}rafId=requestAnimationFrame(frame);}
+  function buildDiagram() {
+    var vp = els.viewport;
+    while (vp.firstChild) vp.removeChild(vp.firstChild);
+    state.pos = computePositions();
+    state.edges = [];
+    var conns = D.conns && D.conns.length ? D.conns : D.nodes.slice(1).map(function (n, i) { return [D.nodes[i].id, n.id]; });
+    conns.forEach(function (pair) {
+      var a = state.pos[pair[0]], b = state.pos[pair[1]];
+      if (!a || !b) return;
+      var path = svgEl('path', { d: edgePath(a, b), class: 'ed-edge', 'marker-end': 'url(#ed-arrow)' });
+      vp.appendChild(path);
+      var dot = svgEl('circle', { r: 4.5, class: 'ed-dot', cx: 0, cy: 0 });
+      vp.appendChild(dot);
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      state.edges.push({ from: pair[0], to: pair[1], path: path, dot: dot, len: len });
+    });
+    D.nodes.forEach(function (nd, i) {
+      var p = state.pos[nd.id];
+      if (!p) return;
+      var g = svgEl('g', { class: 'ed-node', 'data-id': nd.id, tabindex: '0', role: 'button', 'aria-label': nd.name + ': ' + nd.role });
+      g.appendChild(svgEl('rect', { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 16 }));
+      var bx = p.x - p.w / 2 + 23;
+      g.appendChild(svgEl('circle', { cx: bx, cy: p.y, r: 12, class: 'ed-badge-bg' }));
+      var num = svgEl('text', { x: bx, y: p.y + 4, 'text-anchor': 'middle', 'font-size': '11', class: 'ed-badge-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      var tx = p.x - p.w / 2 + 42;
+      var nameLines = wrapText(nd.name, 15, 2);
+      var roleLines = wrapText(nd.role, 22, 2);
+      var lhName = 17, lhRole = 13.5;
+      var total = nameLines.length * lhName + (roleLines.length ? 4 + roleLines.length * lhRole : 0);
+      var startY = p.y - total / 2 + 12.5;
+      var nameEl = svgEl('text', { x: tx, 'text-anchor': 'start', class: 'ed-name', 'font-size': '14' });
+      nameLines.forEach(function (line, li) {
+        var ts = svgEl('tspan', { x: tx, y: startY + li * lhName });
+        ts.textContent = line;
+        nameEl.appendChild(ts);
+      });
+      g.appendChild(nameEl);
+      roleLines.forEach(function (line, li) {
+        var rt = svgEl('text', { x: tx, y: startY + nameLines.length * lhName + 2 + li * lhRole, 'text-anchor': 'start', class: 'ed-role', 'font-size': '10.5' });
+        rt.textContent = line;
+        g.appendChild(rt);
+      });
+      g.addEventListener('click', function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        selectNode(nd.id, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(nd.id, false); }
+      });
+      vp.appendChild(g);
+    });
+    applyView();
+  }
 
-function setupControls(){themeBtn.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);localStorage.setItem('consica-theme',theme);});playBtn.addEventListener('click',function(){animating=!animating;if(animating){playBtn.innerHTML='&#9646;&#9646;';animateDiagram();}else{playBtn.innerHTML='&#9654;';if(rafId){cancelAnimationFrame(rafId);rafId=null;}}});resetBtn.addEventListener('click',function(){t=0;flowDots.forEach(function(d){d.el.setAttribute('r',0);});if(animating){animating=false;playBtn.innerHTML='&#9654;';if(rafId){cancelAnimationFrame(rafId);rafId=null;}}});speedSlider.addEventListener('input',function(){speed=parseFloat(this.value);speedVal.textContent=speed+'x';});document.addEventListener('keydown',function(e){if(e.key==='Escape'){challengeOverlay.classList.add('hidden');completionOverlay.classList.add('hidden');}});}
+  function applyView() {
+    var cx = 500, cy = 280;
+    els.viewport.setAttribute('transform', 'translate(' + (cx + state.panX).toFixed(1) + ' ' + (cy + state.panY).toFixed(1) + ') scale(' + state.zoom.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    els.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+  }
 
-function setupChallenge(){challengeBtn.addEventListener('click',function(){openChallenge();});challengeClose.addEventListener('click',function(){challengeOverlay.classList.add('hidden');});completionClose.addEventListener('click',function(){completionOverlay.classList.add('hidden');challengeOverlay.classList.add('hidden');});}
-function openChallenge(){challengeState.questions=challenges.slice().sort(function(){return Math.random()-0.5;}).slice(0,5);challengeState.current=0;challengeState.answers={};challengeState.submitted=false;challengeOverlay.classList.remove('hidden');renderQuestion();}
-function renderQuestion(){var q=challengeState.questions[challengeState.current];if(!q){finishChallenge();return;}var html='<div class="question"><div class="question-text">'+(challengeState.current+1)+'. '+q.q+'</div><div class="options">';q.o.forEach(function(opt,i){var sel=challengeState.answers[challengeState.current]===i?' selected':'';var cls=challengeState.submitted?(i===q.a?' correct':(challengeState.answers[challengeState.current]===i?' wrong':'')):'';html+='<label class="option-label'+sel+cls+'"><input type="radio" name="q'+challengeState.current+'" value="'+i+'"'+(challengeState.submitted?' disabled':'')+(sel?' checked':'')+' onchange="('+selectOption.toString()+')('+challengeState.current+','+i+')">'+opt+'</label>';});html+='</div></div>';html+='<div class="challenge-actions">';if(!challengeState.submitted){html+='<button class="btn-primary" onclick="('+submitChallenge.toString()+')()">Submit Answer</button>';}else{if(challengeState.current<challengeState.questions.length-1){html+='<button class="btn-primary" onclick="('+nextQuestion.toString()+')()">Next Question</button>';}else{html+='<button class="btn-primary" onclick="('+finishChallenge.toString()+')()">See Results</button>';}}html+='</div>';challengeBody.innerHTML=html;}
-function selectOption(qIdx,optIdx){if(challengeState.submitted)return;challengeState.answers[qIdx]=optIdx;renderQuestion();}
-function submitChallenge(){challengeState.submitted=true;renderQuestion();}
-function nextQuestion(){challengeState.current++;challengeState.submitted=false;renderQuestion();}
-function finishChallenge(){var correct=0,total=challengeState.questions.length;challengeState.questions.forEach(function(q,i){if(challengeState.answers[i]===q.a)correct++;});completionScore.textContent='You scored '+correct+'/'+total;completionOverlay.classList.remove('hidden');}
+  function zoomAt(factor, mx, my) {
+    var nz = Math.max(0.6, Math.min(2.6, state.zoom * factor));
+    if (Math.abs(nz - state.zoom) < 0.001) return;
+    var cx = 500, cy = 280, ratio = nz / state.zoom;
+    state.panX = (mx - cx) - (mx - cx - state.panX) * ratio;
+    state.panY = (my - cy) - (my - cy - state.panY) * ratio;
+    state.zoom = nz;
+    applyView();
+  }
 
-document.addEventListener('DOMContentLoaded',init);
-if(document.readyState==='complete'||document.readyState==='interactive')init();
+  function setupZoomPan() {
+    els.zoomIn.addEventListener('click', function () { zoomAt(1.22, 500, 280); });
+    els.zoomOut.addEventListener('click', function () { zoomAt(0.82, 500, 280); });
+    els.zoomReset.addEventListener('click', function () { state.zoom = 1; state.panX = 0; state.panY = 0; applyView(); });
+    els.svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = els.svg.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) / rect.width * 1000;
+      var my = (e.clientY - rect.top) / rect.height * 560;
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, mx, my);
+    }, { passive: false });
+    var drag = null;
+    els.svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.ed-node')) return;
+      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+      els.svg.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var rect = els.svg.getBoundingClientRect();
+      state.panX = drag.panX + (e.clientX - drag.x) * (1000 / rect.width);
+      state.panY = drag.panY + (e.clientY - drag.y) * (560 / rect.height);
+      applyView();
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      els.svg.classList.remove('is-dragging');
+    });
+  }
+
+  function renderInfo(nd) {
+    var box = els.info;
+    box.innerHTML = '';
+    var h = document.createElement('h2');
+    h.textContent = nd.name;
+    box.appendChild(h);
+    if (nd.role) {
+      var role = document.createElement('p');
+      role.className = 'ed-role';
+      role.textContent = nd.role;
+      box.appendChild(role);
+    }
+    var rows = [
+      ['How it works', nd.how],
+      ['Analogy', nd.analogy],
+      ['Did you know', nd.fact],
+      ['Common mistake', nd.mistake]
+    ].filter(function (r) { return r[1] && String(r[1]).trim(); });
+    if (!rows.length) return;
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) {
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    box.appendChild(dl);
+  }
+
+  function updateExplore() {
+    var n = D.nodes.length;
+    var ex = Object.keys(state.explored).filter(function (k) { return state.explored[k]; }).length;
+    els.exploreCount.textContent = 'Explored ' + ex + ' of ' + n + ' parts';
+    els.exploreMeter.style.width = Math.round(ex / n * 100) + '%';
+  }
+
+  function selectNode(id, fromStep) {
+    var idx = -1;
+    D.nodes.forEach(function (n, i) { if (n.id === id) idx = i; });
+    if (idx < 0) return;
+    state.selected = id;
+    state.step = idx;
+    state.explored[id] = true;
+    state.stepClock = 0;
+    $$('.ed-node', els.viewport).forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-id') === id);
+    });
+    state.edges.forEach(function (edge) {
+      edge.path.classList.toggle('is-hot', edge.from === id || edge.to === id);
+    });
+    renderInfo(D.nodes[idx]);
+    updateExplore();
+    if (!fromStep) updateStepUI();
+  }
+
+  function updateStepUI() {
+    var n = D.nodes.length, nd = D.nodes[state.step];
+    els.stepCount.textContent = (state.step + 1) + ' / ' + n;
+    els.prev.disabled = state.step === 0;
+    els.next.disabled = state.step === n - 1;
+    $$('button', els.steps).forEach(function (b, i) { b.classList.toggle('is-active', i === state.step); });
+    els.caption.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = (state.step + 1) + '. ' + nd.name;
+    els.caption.appendChild(strong);
+    els.caption.appendChild(document.createTextNode(' — ' + nd.role));
+  }
+
+  function setStep(i) {
+    if (state.playing) pause();
+    var n = D.nodes.length;
+    var next = Math.max(0, Math.min(n - 1, i));
+    selectNode(D.nodes[next].id, true);
+    updateStepUI();
+  }
+
+  function hideDots() {
+    state.edges.forEach(function (edge) { edge.dot.style.opacity = '0'; });
+  }
+
+  function pause() {
+    state.playing = false;
+    els.play.textContent = 'Play';
+    els.play.setAttribute('aria-pressed', 'false');
+    hideDots();
+    updateStepUI();
+  }
+
+  function frame(ts) {
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = Math.min((ts - state.last) / 1000, 0.08);
+    state.last = ts;
+    state.t += dt * state.speed;
+    state.stepClock += dt * state.speed;
+    if (state.stepClock > 2.4) {
+      state.stepClock = 0;
+      var next = (state.step + 1) % D.nodes.length;
+      selectNode(D.nodes[next].id, true);
+      updateStepUI();
+    }
+    state.edges.forEach(function (edge, i) {
+      if (!edge.len) return;
+      var p = (state.t * 0.33 + i * 0.17) % 1;
+      var pt = edge.path.getPointAtLength(p * edge.len);
+      edge.dot.setAttribute('cx', pt.x.toFixed(1));
+      edge.dot.setAttribute('cy', pt.y.toFixed(1));
+      edge.dot.style.opacity = '1';
+    });
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function togglePlay() {
+    if (state.playing) { pause(); return; }
+    state.playing = true;
+    state.last = 0;
+    state.stepClock = 0;
+    els.play.textContent = 'Pause';
+    els.play.setAttribute('aria-pressed', 'true');
+    updateStepUI();
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function setupTour() {
+    els.steps.innerHTML = '';
+    D.nodes.forEach(function (nd, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = nd.name;
+      b.addEventListener('click', function () { setStep(i); });
+      li.appendChild(b);
+      els.steps.appendChild(li);
+    });
+    els.play.addEventListener('click', togglePlay);
+    els.prev.addEventListener('click', function () { setStep(state.step - 1); });
+    els.next.addEventListener('click', function () { setStep(state.step + 1); });
+    els.speed.addEventListener('input', function () {
+      state.speed = parseFloat(this.value) || 1;
+      els.speedVal.textContent = (state.speed === Math.floor(state.speed) ? state.speed.toFixed(0) : state.speed.toFixed(2).replace(/0$/, '')) + '×';
+    });
+    updateStepUI();
+  }
+
+  function markChapter() {
+    if (!D.chapterKey) return false;
+    try {
+      var prog = JSON.parse(localStorage.getItem('consica-progress') || '{}') || {};
+      if (!prog[D.chapterKey]) {
+        prog[D.chapterKey] = 1;
+        localStorage.setItem('consica-progress', JSON.stringify(prog));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateQuizUI() {
+    var total = D.quiz.length;
+    els.quizScore.textContent = state.correct + ' of ' + total + ' correct';
+    els.quizMeter.style.width = Math.round(state.answered / total * 100) + '%';
+    if (state.answered >= total) showQuizResult();
+  }
+
+  function showQuizResult() {
+    var total = D.quiz.length, allRight = state.correct === total;
+    var saved = markChapter();
+    els.result.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = allRight ? 'Challenge complete: ' + total + ' of ' + total : 'You scored ' + state.correct + ' of ' + total;
+    var p = document.createElement('p');
+    p.textContent = allRight
+      ? 'You explored the diagram and answered every question correctly.' + (saved ? ' This chapter is marked complete.' : '')
+      : 'Review the tour above, then try again to improve your score.' + (saved ? ' This chapter is marked complete.' : '');
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'ed-btn ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', resetQuiz);
+    acts.appendChild(retry);
+    els.result.appendChild(h);
+    els.result.appendChild(p);
+    els.result.appendChild(acts);
+    els.result.hidden = false;
+  }
+
+  function resetQuiz() {
+    state.answered = 0;
+    state.correct = 0;
+    els.result.hidden = true;
+    $$('.ed-q', els.quiz).forEach(function (qEl) {
+      qEl.classList.remove('is-locked');
+      $$('label', qEl).forEach(function (l) {
+        l.classList.remove('is-right', 'is-wrong');
+        var input = $('input', l);
+        if (input) input.disabled = false;
+      });
+      var why = $('.why', qEl);
+      if (why) { why.hidden = true; why.textContent = ''; }
+    });
+    updateQuizUI();
+  }
+
+  function setupQuiz() {
+    if (!D.quiz || !D.quiz.length) { els.quizWrap.hidden = true; return; }
+    els.quiz.innerHTML = '';
+    D.quiz.forEach(function (q, qi) {
+      var qEl = document.createElement('div');
+      qEl.className = 'ed-q';
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.id = 'ed-q-' + qi;
+      p.textContent = (qi + 1) + '. ' + q.q;
+      qEl.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-labelledby', p.id);
+      var labels = [];
+      q.opts.forEach(function (opt, oi) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'ed-q-' + qi;
+        input.value = String(oi);
+        var span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        input.addEventListener('change', function () {
+          if (qEl.classList.contains('is-locked')) return;
+          qEl.classList.add('is-locked');
+          labels.forEach(function (l, li) {
+            var inp = $('input', l);
+            if (inp) inp.disabled = true;
+            if (li === q.a) l.classList.add('is-right');
+            if (li === oi && oi !== q.a) l.classList.add('is-wrong');
+          });
+          var why = $('.why', qEl);
+          why.hidden = false;
+          why.textContent = (oi === q.a ? 'Correct. ' : 'Not quite. The answer is “' + q.opts[q.a] + '”. ') + (q.why || '');
+          state.answered += 1;
+          if (oi === q.a) state.correct += 1;
+          updateQuizUI();
+        });
+        labels.push(label);
+        opts.appendChild(label);
+      });
+      qEl.appendChild(opts);
+      var why = document.createElement('p');
+      why.className = 'why';
+      why.hidden = true;
+      qEl.appendChild(why);
+      els.quiz.appendChild(qEl);
+    });
+    updateQuizUI();
+  }
+
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem('consica-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+    }
+    return t;
+  }
+
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    els.theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    els.theme.setAttribute('title', t === 'dark' ? 'Light theme' : 'Dark theme');
+    if (save) { try { localStorage.setItem('consica-theme', t); } catch (e) {} }
+  }
+
+  function setup() {
+    els = {
+      svg: $('#diagram'), viewport: $('#viewport'), theme: $('#theme-toggle'),
+      play: $('#play'), prev: $('#prev'), next: $('#next'), stepCount: $('#step-count'),
+      speed: $('#speed'), speedVal: $('#speed-val'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'),
+      zoomReset: $('#zoom-reset'), zoomVal: $('#zoom-val'), caption: $('#caption'),
+      info: $('#info'), steps: $('#steps'), exploreCount: $('#explore-count'), exploreMeter: $('#explore-meter'),
+      quizWrap: $('#quiz-section'), quiz: $('#quiz'), quizScore: $('#quiz-score'), quizMeter: $('#quiz-meter'),
+      result: $('#quiz-result'), splash: $('#splash'), error: $('#error'), errorText: $('#error-text')
+    };
+    applyTheme(loadTheme(), false);
+    els.theme.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+    });
+    setupZoomPan();
+    buildDiagram();
+    setupTour();
+    setupQuiz();
+    selectNode(D.nodes[0].id, false);
+    updateStepUI();
+    els.splash.hidden = true;
+    if (reduceMotion) els.speed.value = '1';
+  }
+
+  function showError(e) {
+    if (els.splash) els.splash.hidden = true;
+    if (els.error) {
+      els.error.hidden = false;
+      els.errorText.textContent = 'The diagram could not start. Reload the page to try again.';
+    }
+    try { console.error('Diagram error:', e); } catch (err) {}
+  }
+
+  function init() {
+    try { setup(); } catch (e) { showError(e); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

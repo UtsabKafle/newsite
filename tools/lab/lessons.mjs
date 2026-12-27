@@ -7,6 +7,7 @@ import { page } from './layout.mjs';
 import { lockup } from './icons.mjs';
 import { COURSE, READER_CSS, chapterPage } from './course.mjs';
 import { BUILDER_COURSE, builderChapterPage, builderDiagramFiles } from './builder-course.mjs';
+import { buildExplorerDiagrams } from './explorer-diagrams.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LESSONS = path.join(ROOT, 'products/courses/lessons');
@@ -55,6 +56,9 @@ for (const m of BUILDER_COURSE) {
   }
 }
 
+// ---- explorer pack diagrams modules 3-10 (generated from tools/lab/explorer-content/*.mjs) ----
+await buildExplorerDiagrams();
+
 // ---- diagrams ----
 // Fonts come from this site. Whatever a page asked Google for goes.
 const ownFonts = (s) => s.replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/g, '').replace(/@import url\(['"]?https:\/\/fonts\.googleapis[^)]*\);?\s*/g, '');
@@ -70,9 +74,16 @@ for (const file of walk(LESSONS).filter((f) => { const p = f.split(path.sep).joi
   const relPath = rel(file);
   const builderSlug = relPath.startsWith('products/courses/lessons/builder/') ? relPath.split('/')[4] : null;
   const overview = fs.readdirSync(moduleDir).find((n) => n.endsWith('.html') && !n.startsWith('chapter-'));
-  const backHref = builderSlug ? `../../../../../builder/${builderSlug}.html` : overview ? `../../${overview}` : '../../../../';
+  let backHref = builderSlug ? `../../../../../builder/${builderSlug}.html` : overview ? `../../${overview}` : '../../../../';
+  let backLabel = 'Module';
+  const chapterMatch = s.match(/data-chapter="m(\d+)c(\d+)"/);
+  if (!builderSlug && chapterMatch) {
+    const mod = COURSE.find((x) => x.n === Number(chapterMatch[1]));
+    const ch = mod && mod.chapters.find((x) => x.n === Number(chapterMatch[2]));
+    if (ch) { backHref = `../../${ch.file}`; backLabel = 'Chapter'; }
+  }
   const headBlock = `<!--lab:head-->\n${icons(root)}\n<meta name="theme-color" content="#ffffff">\n<link rel="stylesheet" href="${root}shared/lab/css/diagram.css">\n<!--/lab:head-->\n`;
-  const barBlock = `<!--lab:bar-->\n<div class="lab-bar"><a class="lab-home" href="${root}index.html" aria-label="Consica Labs home">${logo}</a><a href="${backHref}">${back}Module</a></div>\n<!--/lab:bar-->\n`;
+  const barBlock = `<!--lab:bar-->\n<div class="lab-bar"><a class="lab-home" href="${root}index.html" aria-label="Consica Labs home">${logo}</a><a href="${backHref}">${back}${backLabel}</a></div>\n<!--/lab:bar-->\n`;
   // diagram.css must come after the diagram's own styles.css, so it goes just before </head>
   s = s.replace('</head>', headBlock + '</head>').replace(/<body([^>]*)>\n?/, (m) => m + barBlock);
   fs.writeFileSync(file, s);

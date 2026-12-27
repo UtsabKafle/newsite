@@ -1,479 +1,548 @@
-(function(){
-'use strict';
-var D=document,W=window,$=function(s,p){return(p||D).querySelector(s)},
-$$=function(s,p){return Array.from((p||D).querySelectorAll(s))},
-NS='http://www.w3.org/2000/svg',CA=cancelAnimationFrame,RA=requestAnimationFrame;
+(function () {
+  'use strict';
+  var D = {"slug":"diagram-08-routers","title":"Routers and Data Paths","desc":"How data finds its way across the Internet","chapterKey":"m1c8","layout":"","nodes":[{"id":"source","name":"Source Network","role":"The source network contains the device initiating communication, with traffic leaving through its default gateway.","how":"Devices on this network communicate directly using ARP for local traffic, and send packets to their default gateway for external destinations. The source is where all routed traffic begins its journey Routing is only needed when traffic crosses network boundaries","analogy":"Like a neighborhood where a delivery truck starts its route","fact":"Traffic between two devices on the same network never needs a router","mistake":""},{"id":"router","name":"Network Router","role":"The router examines each packets destination IP, consults its routing table, and forwards the packet to the next hop.","how":"The router performs a longest prefix match on the destination IP against its routing table containing direct, static, and dynamic routes. Routers are the decision-makers that direct traffic across networks Routers make forwarding decisions one hop at a time","analogy":"Like a GPS navigation system that chooses which road to take","fact":"Routers can update their routing tables dynamically using BGP and OSPF","mistake":""},{"id":"switch","name":"Network Switch","role":"The switch learns MAC addresses and forwards Ethernet frames only to the specific port that needs them.","how":"Switches build a MAC address table by examining source MAC addresses on incoming frames and forwarding based on destination MAC. Switches enable efficient communication between many devices on a LAN Switches create direct, efficient paths within a network","analogy":"Like a smart mail sorter in an office that puts letters in the right persons mailbox","fact":"Switches operate at Layer 2, while routers operate at Layer 3 of the OSI model","mistake":""},{"id":"firewall","name":"Network Firewall","role":"The firewall inspects packets entering or leaving the network and allows or blocks them based on rules.","how":"Firewalls can be stateful (tracking connection state) or stateless, and next-generation firewalls add deep packet inspection and intrusion prevention. Firewalls are the first line of defense against network attacks Firewalls use rules to permit or deny traffic based on multiple criteria","analogy":"Like a security guard who checks IDs at the building entrance","fact":"Firewalls have been protecting networks since the late 1980s","mistake":""},{"id":"destination","name":"Destination Network","role":"The destination networks router receives the incoming packet and forwards it to the specific device.","how":"The destination networks router strips the packet from the WAN interface and forwards it to the internal network via the switch. The destination network is where the data finally arrives and is consumed Reaching the destination network isnt the end the packet still needs to reach the specific device","analogy":"Like the delivery address where a package is dropped off and opened","fact":"The destination networks router also serves as a firewall for incoming traffic","mistake":""}],"conns":[["source","router"],["router","switch"],["switch","firewall"],["firewall","destination"]],"quiz":[{"q":"At which OSI layer does a router operate?","opts":["Layer 1 (Physical)","Layer 2 (Data Link)","Layer 3 (Network)","Layer 7 (Application)"],"a":2,"why":"Routers operate at Layer 3 (Network layer) making forwarding decisions based on IP addresses."},{"q":"At which OSI layer does a switch operate?","opts":["Layer 1","Layer 2","Layer 3","Layer 4"],"a":1,"why":"Switches operate at Layer 2 (Data Link layer) forwarding based on MAC addresses."},{"q":"What does a switch use to forward frames?","opts":["IP addresses","MAC addresses","Domain names","Port numbers"],"a":1,"why":"Switches use MAC addresses to forward Ethernet frames to the correct port."},{"q":"What is the primary purpose of a firewall?","opts":["Route packets","Filter traffic based on security rules","Connect networks","Amplify signals"],"a":1,"why":"Firewalls inspect packets and allow or block them based on configured security rules."},{"q":"What is a stateful firewall?","opts":["Blocks all traffic","Tracks connection state to make filtering decisions","Only filters based on IP","Works at Layer 2"],"a":1,"why":"Stateful firewalls track the state of active connections to make informed filtering decisions."},{"q":"What is a next-generation firewall (NGFW)?","opts":["A faster router","Adds deep packet inspection and IPS","A software firewall","A DNS filter"],"a":1,"why":"NGFWs combine traditional packet filtering with deep packet inspection and intrusion prevention."},{"q":"What routing protocol is commonly used within an autonomous system?","opts":["BGP","OSPF","RIP","EIGRP"],"a":1,"why":"OSPF (Open Shortest Path First) is commonly used as an Interior Gateway Protocol within an AS."},{"q":"What does ARP do?","opts":["Resolves domain names","Maps IP addresses to MAC addresses","Routes packets","Encrypts data"],"a":1,"why":"ARP (Address Resolution Protocol) maps IP addresses to MAC addresses on a local network."},{"q":"When does traffic not need routing?","opts":["When it goes to the Internet","When it stays within the same network","When it uses HTTPS","When its UDP"],"a":1,"why":"Traffic between devices on the same network is switched, not routed."},{"q":"What does a firewall use to match traffic against rules?","opts":["File names","IP, port, and protocol","User names","Website content"],"a":1,"why":"Firewalls filter traffic based on criteria like source/destination IP, port numbers, and protocol."}]};
 
-/* --- DATA --- */
-var NODES=[{"id": "source", "name": "Source Network", "cat": "Network", "icon": "💻", "x": 60, "y": 140, "desc": "The source network contains the device initiating communication, with traffic leaving through its default gateway.", "how": "Devices on this network communicate directly using ARP for local traffic, and send packets to their default gateway for external destinations.", "why": "The source is where all routed traffic begins its journey", "analogy": "Like a neighborhood where a delivery truck starts its route", "fun": "Traffic between two devices on the same network never needs a router", "take": "Routing is only needed when traffic crosses network boundaries"}, {"id": "router", "name": "Network Router", "cat": "Network", "icon": "📡", "x": 220, "y": 60, "desc": "The router examines each packets destination IP, consults its routing table, and forwards the packet to the next hop.", "how": "The router performs a longest prefix match on the destination IP against its routing table containing direct, static, and dynamic routes.", "why": "Routers are the decision-makers that direct traffic across networks", "analogy": "Like a GPS navigation system that chooses which road to take", "fun": "Routers can update their routing tables dynamically using BGP and OSPF", "take": "Routers make forwarding decisions one hop at a time"}, {"id": "switch", "name": "Network Switch", "cat": "Network", "icon": "🔁", "x": 220, "y": 200, "desc": "The switch learns MAC addresses and forwards Ethernet frames only to the specific port that needs them.", "how": "Switches build a MAC address table by examining source MAC addresses on incoming frames and forwarding based on destination MAC.", "why": "Switches enable efficient communication between many devices on a LAN", "analogy": "Like a smart mail sorter in an office that puts letters in the right persons mailbox", "fun": "Switches operate at Layer 2, while routers operate at Layer 3 of the OSI model", "take": "Switches create direct, efficient paths within a network"}, {"id": "firewall", "name": "Network Firewall", "cat": "Security", "icon": "🛡️", "x": 430, "y": 60, "desc": "The firewall inspects packets entering or leaving the network and allows or blocks them based on rules.", "how": "Firewalls can be stateful (tracking connection state) or stateless, and next-generation firewalls add deep packet inspection and intrusion prevention.", "why": "Firewalls are the first line of defense against network attacks", "analogy": "Like a security guard who checks IDs at the building entrance", "fun": "Firewalls have been protecting networks since the late 1980s", "take": "Firewalls use rules to permit or deny traffic based on multiple criteria"}, {"id": "destination", "name": "Destination Network", "cat": "Network", "icon": "🖥️", "x": 620, "y": 140, "desc": "The destination networks router receives the incoming packet and forwards it to the specific device.", "how": "The destination networks router strips the packet from the WAN interface and forwards it to the internal network via the switch.", "why": "The destination network is where the data finally arrives and is consumed", "analogy": "Like the delivery address where a package is dropped off and opened", "fun": "The destination networks router also serves as a firewall for incoming traffic", "take": "Reaching the destination network isnt the end the packet still needs to reach the specific device"}];
-var CONNECTIONS=[{"from": "source", "to": "router", "type": "fiber"}, {"from": "router", "to": "switch", "type": "fiber"}, {"from": "switch", "to": "firewall", "type": "fiber"}, {"from": "firewall", "to": "destination", "type": "fiber"}];
-var ROUTES={"A": {"name": "Network Path", "color": "#3b82f6", "path": ["source", "router", "switch", "firewall", "destination"]}};
-var CHALLENGES=[{"q": "At which OSI layer does a router operate?", "opts": ["Layer 1 (Physical)", "Layer 2 (Data Link)", "Layer 3 (Network)", "Layer 7 (Application)"], "ans": 2, "exp": "Routers operate at Layer 3 (Network layer) making forwarding decisions based on IP addresses."}, {"q": "At which OSI layer does a switch operate?", "opts": ["Layer 1", "Layer 2", "Layer 3", "Layer 4"], "ans": 1, "exp": "Switches operate at Layer 2 (Data Link layer) forwarding based on MAC addresses."}, {"q": "What does a switch use to forward frames?", "opts": ["IP addresses", "MAC addresses", "Domain names", "Port numbers"], "ans": 1, "exp": "Switches use MAC addresses to forward Ethernet frames to the correct port."}, {"q": "What is the primary purpose of a firewall?", "opts": ["Route packets", "Filter traffic based on security rules", "Connect networks", "Amplify signals"], "ans": 1, "exp": "Firewalls inspect packets and allow or block them based on configured security rules."}, {"q": "What is a stateful firewall?", "opts": ["Blocks all traffic", "Tracks connection state to make filtering decisions", "Only filters based on IP", "Works at Layer 2"], "ans": 1, "exp": "Stateful firewalls track the state of active connections to make informed filtering decisions."}, {"q": "What is a next-generation firewall (NGFW)?", "opts": ["A faster router", "Adds deep packet inspection and IPS", "A software firewall", "A DNS filter"], "ans": 1, "exp": "NGFWs combine traditional packet filtering with deep packet inspection and intrusion prevention."}, {"q": "What routing protocol is commonly used within an autonomous system?", "opts": ["BGP", "OSPF", "RIP", "EIGRP"], "ans": 1, "exp": "OSPF (Open Shortest Path First) is commonly used as an Interior Gateway Protocol within an AS."}, {"q": "What does ARP do?", "opts": ["Resolves domain names", "Maps IP addresses to MAC addresses", "Routes packets", "Encrypts data"], "ans": 1, "exp": "ARP (Address Resolution Protocol) maps IP addresses to MAC addresses on a local network."}, {"q": "When does traffic not need routing?", "opts": ["When it goes to the Internet", "When it stays within the same network", "When it uses HTTPS", "When its UDP"], "ans": 1, "exp": "Traffic between devices on the same network is switched, not routed."}, {"q": "What does a firewall use to match traffic against rules?", "opts": ["File names", "IP, port, and protocol", "User names", "Website content"], "ans": 1, "exp": "Firewalls filter traffic based on criteria like source/destination IP, port numbers, and protocol."}];
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-/* --- STATE --- */
-var S={
-  selected:null,packetCount:0,sending:false,route:null,
-  packets:[],traffic:[],particles:[],time:0,
-  sentPackets:0,hasCompleted:false,
-  speedMult:1,theme:'dark',challengeIdx:0,score:0,challengeDone:false
-};
-var rafId=null,lastTime=0,ts=0,DOM={};
-
-/* --- UTILITIES --- */
-function lerp(a,b,t){return a+(b-a)*t}
-function bezier(ax,ay,bx,by,cx,cy,dx,dy,t){
-  var mt=1-t,mt2=mt*mt,mt3=mt2*mt,t2=t*t,t3=t2*t;
-  return {x:mt3*ax+3*mt2*t*bx+3*mt*t2*cx+t3*dx,y:mt3*ay+3*mt2*t*by+3*mt*t2*cy+t3*dy};
-}
-function rand(a,b){return a+Math.random()*(b-a)}
-function randid(){return Math.floor(Math.random()*9000+1000)}
-function esc(s){var d=D.createElement('div');d.textContent=s;return d.innerHTML}
-
-/* --- SPEED --- */
-function setSpeed(val){
-  S.speedMult=0.25+(val/16)*3.75;
-  $('#speedDisplay').textContent=S.speedMult.toFixed(2).replace(/\.?0+$/,'')+'\u00d7';
-}
-
-/* --- SVG BUILDERS --- */
-function buildVisual(){
-  var bg=$('#background');
-  NODES.forEach(function(n){
-    var g=D.createElementNS(NS,'g');
-    g.setAttribute('class','node');g.dataset.id=n.id;
-    g.setAttribute('role','button');g.setAttribute('tabindex','0');
-    g.setAttribute('aria-label','Select '+n.name);
-    var glow=D.createElementNS(NS,'circle');
-    glow.setAttribute('cx',n.x);glow.setAttribute('cy',n.y-4);
-    glow.setAttribute('r','22');glow.setAttribute('fill','url(#nodeGlow)');
-    g.appendChild(glow);
-    var bgEl=D.createElementNS(NS,'rect');
-    bgEl.setAttribute('x',n.x-24);bgEl.setAttribute('y',n.y-24);
-    bgEl.setAttribute('width','48');bgEl.setAttribute('height','48');
-    bgEl.setAttribute('rx','12');bgEl.setAttribute('class','node-bg');
-    g.appendChild(bgEl);
-    var txt=D.createElementNS(NS,'text');
-    txt.setAttribute('x',n.x);txt.setAttribute('y',n.y+1);
-    txt.setAttribute('text-anchor','middle');txt.setAttribute('font-size','20');
-    txt.setAttribute('class','node-icon');txt.textContent=n.icon;
-    g.appendChild(txt);
-    var lbl=D.createElementNS(NS,'text');
-    lbl.setAttribute('x',n.x);lbl.setAttribute('y',n.y+34);
-    lbl.setAttribute('class','node-label');lbl.textContent=n.name;
-    g.appendChild(lbl);
-    var slbl=D.createElementNS(NS,'text');
-    slbl.setAttribute('x',n.x);slbl.setAttribute('y',n.y+46);
-    slbl.setAttribute('class','node-sublabel');slbl.textContent=n.cat;
-    g.appendChild(slbl);
-    bg.appendChild(g);
-  });
-}
-
-function buildConnections(){
-  var cg=$('#connections');
-  CONNECTIONS.forEach(function(c){
-    var f=NODES.find(function(n){return n.id===c.from});
-    var t=NODES.find(function(n){return n.id===c.to});
-    if(!f||!t)return;
-    var p=D.createElementNS(NS,'path');
-    var mx=(f.x+t.x)/2,my=(f.y+t.y)/2;
-    var cy=c.type==='cable'?Math.max(f.y,t.y)+20:my;
-    p.setAttribute('d','M'+f.x+','+(f.y-4)+' Q'+mx+','+cy+' '+t.x+','+(t.y-4));
-    p.setAttribute('class','connection '+c.type);
-    cg.appendChild(p);
-  });
-}
-
-function buildTrafficDots(){
-  var tg=$('#trafficDots');
-  CONNECTIONS.forEach(function(c,i){
-    var f=NODES.find(function(n){return n.id===c.from});
-    var t=NODES.find(function(n){return n.id===c.to});
-    if(!f||!t)return;
-    for(var j=0;j<3;j++){
-      var d=D.createElementNS(NS,'circle');
-      d.setAttribute('r','2');d.setAttribute('class','traffic-dot');
-      d.setAttribute('data-conn',i);d.setAttribute('data-offset',j/3+Math.random()*0.1);
-      d.setAttribute('fill',c.type==='fiber'?'#3b82f6':'#06b6d4');
-      tg.appendChild(d);
-    }
-  });
-}
-
-/* --- PARTICLES --- */
-var pCtx=null;
-function initParticles(){
-  var canvas=$('#particles'),ctx=canvas.getContext('2d');
-  var mc=$('#mapWrap');
-  function resize(){
-    canvas.width=mc.offsetWidth;canvas.height=mc.offsetHeight;
-  }
-  resize();W.addEventListener('resize',resize,{passive:true});
-  var count=Math.min(60,Math.floor(canvas.width*canvas.height/15000));
-  S.particles=Array.from({length:count},function(){
-    return{x:rand(0,canvas.width),y:rand(0,canvas.height),vx:rand(-0.3,0.3),vy:rand(-0.3,0.3),r:rand(0.5,1.5),o:rand(0.1,0.3)};
-  });
-  return ctx;
-}
-function drawParticles(ctx,time){
-  if(!ctx)return;
-  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
-  S.particles.forEach(function(p){
-    p.x+=p.vx*S.speedMult;p.y+=p.vy*S.speedMult;
-    if(p.x<0)p.x=ctx.canvas.width;if(p.x>ctx.canvas.width)p.x=0;
-    if(p.y<0)p.y=ctx.canvas.height;if(p.y>ctx.canvas.height)p.y=0;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle='rgba(59,130,246,'+p.o*(0.8+0.2*Math.sin(time*0.001+p.x*0.01))+')';
-    ctx.fill();
-  });
-}
-
-/* --- TRAFFIC --- */
-function getConnNodes(){
-  return CONNECTIONS.map(function(c){
-    var f=NODES.find(function(n){return n.id===c.from});
-    var t=NODES.find(function(n){return n.id===c.to});
-    return{from:f?{x:f.x,y:f.y-4}:{x:0,y:0},to:t?{x:t.x,y:t.y-4}:{x:0,y:0},type:c.type};
-  });
-}
-function animateTraffic(time){
-  var dots=$$('.traffic-dot');
-  var conns=getConnNodes();
-  dots.forEach(function(dot){
-    var ci=parseInt(dot.dataset.conn);
-    if(ci>=conns.length)return;
-    var c=conns[ci],off=parseFloat(dot.dataset.offset);
-    var t=(time*0.0001*S.speedMult+off)%1;
-    dot.setAttribute('cx',lerp(c.from.x,c.to.x,t));
-    dot.setAttribute('cy',lerp(c.from.y,c.to.y,t));
-  });
-}
-
-/* --- PACKETS --- */
-function getNodePos(id){
-  var n=NODES.find(function(n){return n.id===id});
-  return n?{x:n.x,y:n.y-4}:{x:0,y:0};
-}
-function getPathPoints(routeId){
-  var r=ROUTES[routeId];
-  if(!r||!r.path)return[];
-  return r.path.map(function(id){return getNodePos(id)});
-}
-function sendPacket(){
-  if(S.sending)return;
-  var routes=Object.keys(ROUTES);
-  var chosen=routes[Math.floor(Math.random()*routes.length)];
-  S.route=ROUTES[chosen];
-  var pts=getPathPoints(chosen);
-  if(pts.length<2)return;
-  S.sending=true;S.sentPackets++;
-  var btn=$('#sendBtn');
-  btn.disabled=true;
-  btn.innerHTML='<span style="display:inline-block;animation:spin 0.8s linear infinite">\u26A1</span> Traveling...';
-  var id=randid();
-  var packet={
-    id:id,points:pts,t:0,speed:(0.004+Math.random()*0.002)*S.speedMult,
-    baseSpeed:0.004+Math.random()*0.002,routeName:S.route.name,
-    color:S.route.color,forward:true,el:null,trailEls:[]
+  var state = {
+    playing: false, speed: 1, t: 0, step: 0, selected: null,
+    explored: {}, answered: 0, correct: 0,
+    zoom: 1, panX: 0, panY: 0,
+    pos: {}, edges: [], words: [], raf: 0, last: 0, stepClock: 0,
+    suppressClick: false
   };
-  var pg=$('#packets');
-  var g=D.createElementNS(NS,'g');
-  for(var i=0;i<5;i++){
-    var tr=D.createElementNS(NS,'circle');
-    tr.setAttribute('r',2.5-i*0.4);tr.setAttribute('class','packet-trail');
-    tr.setAttribute('opacity',0.2-i*0.035);tr.setAttribute('fill',packet.color);
-    g.appendChild(tr);packet.trailEls.push(tr);
-  }
-  var dot=D.createElementNS(NS,'circle');
-  dot.setAttribute('r','6');dot.setAttribute('class','packet');
-  dot.setAttribute('fill',packet.color);dot.setAttribute('filter','url(#glow)');
-  g.appendChild(dot);packet.el=dot;
-  pg.appendChild(g);
-  S.packets.push(packet);
-  var ri=$('#routeInfo');
-  ri.innerHTML='<span style="color:'+packet.color+';font-weight:700">Route:</span> '+esc(S.route.name);
-  ri.classList.add('visible');
-}
-function hideTooltip(){var tt=$('#tooltip');tt.classList.remove('visible');}
+  var els = {};
 
-/* --- PACKET ANIMATION --- */
-function updatePackets(){
-  var pg=$('#packets');
-  S.packets.forEach(function(pkt,i){
-    var pts=pkt.points;
-    if(!pts||pts.length<2)return;
-    pkt.t+=pkt.speed*S.speedMult;
-    if(pkt.t>=1){
-      if(pkt.forward){
-        pkt.t=0;pkt.forward=false;
-        pkt.points=[].concat(pts).reverse();
-      }else{
-        S.packets.splice(i,1);
-        if(pkt.el&&pkt.el.parentNode)pg.removeChild(pkt.el.parentNode);
-        S.sending=false;
-        showCompletion();
-        return;
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+
+  function wrapText(str, max, maxLines) {
+    str = String(str || '').replace(/\s+/g, ' ').trim();
+    if (!str) return [];
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length > max) {
+        if (cur) { lines.push(cur); cur = ''; }
+        while (w.length > max) { lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+        cur = w;
+        continue;
+      }
+      if (!cur) cur = w;
+      else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.length >= max ? last.slice(0, max - 2) + '…' : last + '…';
+    }
+    return lines;
+  }
+
+  function isChain(nodes, conns) {
+    if (!conns || conns.length !== nodes.length - 1) return false;
+    for (var i = 0; i < conns.length; i++) {
+      if (conns[i][0] !== nodes[i].id || conns[i][1] !== nodes[i + 1].id) return false;
+    }
+    return true;
+  }
+
+  function computePositions() {
+    var nodes = D.nodes, conns = D.conns || [], pos = {}, kind = D.layout || '';
+    if (!kind) {
+      if (isChain(nodes, conns)) kind = nodes.length > 5 ? 'grid' : 'flow';
+      else if (nodes.length > 5) kind = 'grid';
+      else {
+        var out = {};
+        conns.forEach(function (c) { out[c[0]] = (out[c[0]] || 0) + 1; });
+        var maxOut = 0;
+        Object.keys(out).forEach(function (k) { if (out[k] > maxOut) maxOut = out[k]; });
+        kind = maxOut >= Math.max(2, nodes.length - 2) ? 'hub' : 'flow';
       }
     }
-    var t=pkt.t,segTotal=pts.length-1;
-    var seg=Math.min(Math.floor(t*segTotal),segTotal-1);
-    var segT=(t*segTotal)-seg;
-    var p0=pts[Math.max(0,seg-1)],p1=pts[seg];
-    var p2=pts[Math.min(segTotal,seg+1)],p3=pts[Math.min(segTotal,seg+2)];
-    var cx=bezier(p0.x,p0.y,p1.x,p1.y,p2.x,p2.y,p3.x,p3.y,segT);
-    pkt.trailEls.forEach(function(te,j){
-      var trailT=Math.max(0,t-(j+1)*0.02);
-      var seg2=Math.min(Math.floor(trailT*segTotal),segTotal-1);
-      var segT2=(trailT*segTotal)-seg2;
-      var idx=Math.max(0,+seg2-1);
-      var p0t=pts[Math.min(idx,pts.length-1)];
-      var p1t=pts[Math.min(seg2,pts.length-1)];
-      var p2t=pts[Math.min(seg2+1,pts.length-1)];
-      var p3t=pts[Math.min(seg2+2,pts.length-1)];
-      var ct=bezier(p0t.x,p0t.y,p1t.x,p1t.y,p2t.x,p2t.y,p3t.x,p3t.y,segT2);
-      te.setAttribute('cx',ct.x);te.setAttribute('cy',ct.y);
-    });
-    pkt.el.setAttribute('cx',cx.x);pkt.el.setAttribute('cy',cx.y);
-  });
-}
-
-/* --- COMPLETION --- */
-function showCompletion(){
-  if(S.hasCompleted)return;
-  S.hasCompleted=true;S.sending=false;
-  hideTooltip();
-  var btn=$('#sendBtn');
-  btn.disabled=false;
-  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2v20M2 12h20"/></svg> Start Journey';
-  var dist=Math.floor(rand(500,3000)),time=Math.floor(rand(20,200));
-  var hops=S.route?S.route.path.length-1:5;
-  $('#statDist').textContent=dist.toLocaleString();
-  $('#statTime').textContent=time;
-  $('#statHops').textContent=hops;
-  var cp=$('#overlayPath');
-  var path=S.route?S.route.path:Object.values(ROUTES)[0].path;
-  var html='';
-  path.forEach(function(id,i){
-    var n=NODES.find(function(n){return n.id===id});
-    if(i>0)html+='<span style="margin:0 2px;color:var(--text-faint)">\u2192</span>';
-    html+='<span style="color:'+(i===0||i===path.length-1?'var(--success)':'var(--text)')+'">'+(n?esc(n.name):id)+'</span>';
-  });
-  cp.innerHTML=html;
-  setTimeout(function(){$('#completionOverlay').removeAttribute('hidden')},300);
-}
-function hideCompletion(){
-  S.hasCompleted=false;S.sentPackets=0;
-  S.packets.forEach(function(p){if(p.el&&p.el.parentNode)p.el.parentNode.remove()});
-  S.packets=[];
-  $('#completionOverlay').setAttribute('hidden','');
-}
-
-/* --- INFO PANEL --- */
-function showInfo(id){
-  var n=NODES.find(function(n){return n.id===id});
-  if(!n)return;
-  var panel=$('#infoPanel');
-  $('#panelCat').textContent=n.cat||'Component';
-  $('#panelTitle').textContent=n.name;
-  $('#panelDesc').textContent=n.desc||'';
-  var html='';
-  if(n.how)html+='<div class="panel-section"><div class="panel-section-label">How It Works</div><div class="panel-section-value">'+esc(n.how)+'</div></div>';
-  if(n.why)html+='<div class="panel-section"><div class="panel-section-label">Why It Matters</div><div class="panel-section-value">'+esc(n.why)+'</div></div>';
-  if(n.analogy)html+='<div class="panel-section"><div class="panel-section-label">Real-World Analogy</div><div class="panel-section-value">'+esc(n.analogy)+'</div></div>';
-  if(n.fun)html+='<div class="panel-section"><div class="panel-section-label">Fun Fact</div><div class="panel-section-value">'+esc(n.fun)+'</div></div>';
-  if(n.take)html+='<div class="panel-section"><div class="panel-section-label">Key Takeaway</div><div class="panel-section-value">'+esc(n.take)+'</div></div>';
-  $('#panelSections').innerHTML=html;
-  panel.classList.add('open');panel.setAttribute('aria-hidden','false');
-  S.selected=id;
-  $$('.node.selected').forEach(function(el){el.classList.remove('selected')});
-  var nodeEl=$('[data-id="'+id+'"]');
-  if(nodeEl)nodeEl.classList.add('selected');
-}
-function hideInfo(){
-  var panel=$('#infoPanel');
-  panel.classList.remove('open');panel.setAttribute('aria-hidden','true');
-  S.selected=null;
-  $$('.node.selected').forEach(function(el){el.classList.remove('selected')});
-}
-
-/* --- THEME --- */
-function toggleTheme(){
-  var html=D.documentElement;
-  var current=html.getAttribute('data-theme');
-  var next=current==='light'?'dark':'light';
-  html.setAttribute('data-theme',next);
-  S.theme=next;
-  try{localStorage.setItem('consica-theme',next)}catch(e){}
-  var btn=$('#themeBtn');
-  btn.innerHTML=next==='dark'
-    ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
-    :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
-  btn.setAttribute('aria-label',next==='dark'?'Switch to light mode':'Switch to dark mode');
-}
-function initTheme(){
-  var saved='dark';
-  try{saved=localStorage.getItem('consica-theme')||'dark'}catch(e){}
-  D.documentElement.setAttribute('data-theme',saved);
-  S.theme=saved;
-}
-
-/* --- CHALLENGE --- */
-function startChallenge(){
-  S.challengeIdx=0;S.score=0;S.challengeDone=false;
-  showQuestion();
-}
-function showQuestion(){
-  var cc=$('#challengeContent');
-  if(S.challengeIdx>=CHALLENGES.length||S.challengeDone){
-    cc.innerHTML='<div class="challenge-body"><div class="challenge-score">Quiz Complete! You scored '+S.score+'/'+CHALLENGES.length+'</div><button class="challenge-retry" id="challengeRetry">Retry Quiz</button></div>';
-    var rb=$('#challengeRetry');
-    if(rb)rb.addEventListener('click',startChallenge);
-    return;
-  }
-  var q=CHALLENGES[S.challengeIdx];
-  var html='<div class="challenge-body"><div class="challenge-q">'+(S.challengeIdx+1)+'. '+esc(q.q)+'</div><div class="challenge-opts">';
-  q.opts.forEach(function(o,i){
-    html+='<button class="challenge-opt" data-idx="'+i+'">'+esc(o)+'</button>';
-  });
-  html+='</div><div id="challengeFb"></div></div>';
-  cc.innerHTML=html;
-  $$('.challenge-opt').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      if(btn.disabled)return;
-      var idx=parseInt(btn.dataset.idx);
-      var correct=idx===CHALLENGES[S.challengeIdx].ans;
-      $$('.challenge-opt').forEach(function(b){b.disabled=true});
-      $$('.challenge-opt').forEach(function(b,i2){
-        b.classList.add(i2===CHALLENGES[S.challengeIdx].ans?'correct':'wrong');
+    var w = 170, h = 86, n = nodes.length;
+    if (kind === 'hub' && n >= 4) {
+      pos[nodes[0].id] = { x: 500, y: 280, w: 190, h: 94, index: 0 };
+      var rest = nodes.slice(1), rx = 330, ry = 165;
+      rest.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / rest.length;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * rx, y: 280 + Math.sin(ang) * ry, w: w, h: h, index: i + 1 };
       });
-      if(correct)S.score++;
-      var fb=$('#challengeFb');
-      fb.innerHTML='<div class="challenge-feedback '+(correct?'correct':'wrong')+'">'+(correct?'\u2713 Correct! ':'\u2717 Incorrect. ')+esc(CHALLENGES[S.challengeIdx].exp)+'</div>';
-      fb.style.display='block';
-      setTimeout(function(){
-        S.challengeIdx++;
-        showQuestion();
-      },2000);
-    });
-  });
-}
-
-/* --- RESET --- */
-function resetDiagram(){
-  S.sending=false;
-  S.packets.forEach(function(p){if(p.el&&p.el.parentNode)p.el.parentNode.remove()});
-  S.packets=[];S.sentPackets=0;S.hasCompleted=false;S.selected=null;
-  $('#routeInfo').classList.remove('visible');$('#routeInfo').innerHTML='';
-  $$('.node.selected').forEach(function(el){el.classList.remove('selected')});
-  hideCompletion();hideInfo();hideTooltip();
-  var btn=$('#sendBtn');
-  btn.disabled=false;
-  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2v20M2 12h20"/></svg> Start Journey';
-}
-
-/* --- ANIMATION LOOP --- */
-function loop(time){
-  ts=time||0;
-  drawParticles(pCtx,time||0);
-  animateTraffic(time||0);
-  updatePackets();
-  rafId=RA(loop);
-}
-
-/* --- EVENTS --- */
-function bindEvents(){
-  var mc=$('#mapWrap');
-  mc.addEventListener('click',function(e){
-    var g=e.target.closest('[data-id]');
-    if(g){showInfo(g.dataset.id);return;}
-    var nd=e.target.closest('.node');
-    if(!nd)hideInfo();
-  });
-  mc.addEventListener('keydown',function(e){
-    if(e.key==='Enter'||e.key===' '){
-      var g=e.target.closest('[data-id]');
-      if(g){e.preventDefault();showInfo(g.dataset.id);}
+    } else if (kind === 'cycle' && n >= 3) {
+      nodes.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * 330, y: 280 + Math.sin(ang) * 160, w: w, h: h, index: i };
+      });
+    } else if ((kind === 'grid' || n > 5) && n >= 4) {
+      var cols = n <= 4 ? 2 : Math.ceil(n / 2);
+      var row1 = nodes.slice(0, cols), row2 = nodes.slice(cols);
+      function rowXs(count, snakeRightToLeft) {
+        var xs = [], margin = 150, span = 700;
+        if (count === 1) return [500];
+        for (var j = 0; j < count; j++) xs.push(margin + j * span / (count - 1));
+        if (snakeRightToLeft) xs.reverse();
+        return xs;
+      }
+      var xs1 = rowXs(row1.length, false), xs2 = rowXs(row2.length, true);
+      row1.forEach(function (nd, i) { pos[nd.id] = { x: xs1[i], y: 170, w: w, h: h, index: i }; });
+      row2.forEach(function (nd, i) { pos[nd.id] = { x: xs2[i], y: 390, w: w, h: h, index: cols + i }; });
+    } else {
+      var spacing = n <= 4 ? 245 : 198;
+      nodes.forEach(function (nd, i) {
+        pos[nd.id] = { x: 500 + (i - (n - 1) / 2) * spacing, y: 280, w: w, h: h, index: i };
+      });
     }
-  });
-  $('#sendBtn').addEventListener('click',sendPacket);
-  $('#panelClose').addEventListener('click',hideInfo);
-  D.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){hideInfo();hideCompletion()}
-  });
-  $('#overlayClose').addEventListener('click',hideCompletion);
-  $('#resetBtn').addEventListener('click',resetDiagram);
-  var slider=$('#speedSlider');
-  slider.addEventListener('input',function(){setSpeed(parseInt(this.value))});
-  setSpeed(parseInt(slider.value));
-  $('#themeBtn').addEventListener('click',toggleTheme);
-  var panel=$('#infoPanel');
-  var startY=0;
-  panel.addEventListener('touchstart',function(e){startY=e.touches[0].clientY},{passive:true});
-  panel.addEventListener('touchmove',function(e){
-    var dy=e.touches[0].clientY-startY;
-    if(dy>100)hideInfo();
-  },{passive:true});
-  startChallenge();
-}
+    return pos;
+  }
 
-/* --- SKELETON FADE --- */
-function hideSkeleton(){
-  var skel=$('#skeleton');
-  if(!skel)return;
-  skel.style.opacity='0';
-  setTimeout(function(){if(skel.parentNode)skel.parentNode.removeChild(skel)},350);
-}
+  function boundaryPoint(from, to) {
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var hw = from.w / 2 + 4, hh = from.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 0.0001);
+    return { x: from.x + dx * scale, y: from.y + dy * scale };
+  }
 
+  function edgePath(a, b) {
+    var s = boundaryPoint(a, b), e = boundaryPoint(b, a);
+    var dx = e.x - s.x, dy = e.y - s.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (s.x + e.x) / 2, my = (s.y + e.y) / 2;
+    var bend = Math.min(46, len * 0.16);
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    return 'M' + s.x.toFixed(1) + ',' + s.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1);
+  }
 
-function initZoomPan(){
-  var svg=$('#mapSvg'),wrap=$('#mapWrap');
-  if(!svg||svg.querySelector('#zoom-group'))return;
-  var zoomG=D.createElementNS(NS,'g');
-  zoomG.setAttribute('id','zoom-group');
-  var kids=[];
-  for(var i=0;i<svg.children.length;i++){var kid=svg.children[i];if(kid.tagName!=='defs'&&kid.id!=='zoom-group'&&kid.tagName!=='rect')kids.push(kid)}
-  for(var i=0;i<kids.length;i++)zoomG.appendChild(kids[i]);
-  svg.appendChild(zoomG);
-  var zoom=1,panX=0,panY=0,drg=false,sx,sy,spx,spy,zoom_listeners=[];
-  function apply(){zoomG.setAttribute('transform','translate('+panX+','+panY+') scale('+zoom+')');var zd=document.getElementById('zoomDisplay');if(zd)zd.textContent=Math.round(zoom*100)+'%'}
-  function wheelHandler(e){e.preventDefault();var r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,oz=zoom;zoom*=e.deltaY<0?1.1:0.9;zoom=Math.max(0.5,Math.min(4,zoom));panX=mx-(mx-panX)*zoom/oz;panY=my-(my-panY)*zoom/oz;apply()}
-  function mdHandler(e){if(e.button!==0)return;if(e.target.closest('.node,.ctrl,.panel,.challenge-opt,.challenge-next,.overlay-btn,.btn-primary,.btn-sm,.btn-theme,.toggle-btn'))return;drg=true;sx=e.clientX;sy=e.clientY;spx=panX;spy=panY;zoomG.classList.add('panning')}
-  function mmHandler(e){if(!drg)return;panX=spx+(e.clientX-sx);panY=spy+(e.clientY-sy);apply()}
-  function muHandler(){if(drg){drg=false;zoomG.classList.remove('panning')}}
-  var touches=null;
-  function tsHandler(e){if(e.touches.length===1){drg=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;spx=panX;spy=panY}else if(e.touches.length===2){touches=[{x:e.touches[0].clientX,y:e.touches[0].clientY},{x:e.touches[1].clientX,y:e.touches[1].clientY}]}}
-  function tmHandler(e){if(e.touches.length===1&&drg){panX=spx+(e.touches[0].clientX-sx);panY=spy+(e.touches[0].clientY-sy);apply()}else if(e.touches.length===2&&touches){var p1=e.touches[0],p2=e.touches[1];var od=Math.hypot(touches[0].x-touches[1].x,touches[0].y-touches[1].y);var nd=Math.hypot(p1.clientX-p2.clientX,p1.clientY-p2.clientY);var oz=zoom;zoom*=nd/od;zoom=Math.max(0.5,Math.min(4,zoom));apply();touches=[{x:p1.clientX,y:p1.clientY},{x:p2.clientX,y:p2.clientY}]}}
-  function teHandler(){drg=false;touches=null}
-  svg.addEventListener('wheel',wheelHandler,{passive:false});zoom_listeners.push({el:svg,type:'wheel',fn:wheelHandler});
-  svg.addEventListener('mousedown',mdHandler);zoom_listeners.push({el:svg,type:'mousedown',fn:mdHandler});
-  document.addEventListener('mousemove',mmHandler);zoom_listeners.push({el:document,type:'mousemove',fn:mmHandler});
-  document.addEventListener('mouseup',muHandler);zoom_listeners.push({el:document,type:'mouseup',fn:muHandler});
-  svg.addEventListener('touchstart',tsHandler,{passive:true});zoom_listeners.push({el:svg,type:'touchstart',fn:tsHandler});
-  svg.addEventListener('touchmove',tmHandler,{passive:true});zoom_listeners.push({el:svg,type:'touchmove',fn:tmHandler});
-  svg.addEventListener('touchend',teHandler);zoom_listeners.push({el:svg,type:'touchend',fn:teHandler});
-  var zoomInBtn=document.getElementById('zoomIn');if(zoomInBtn)zoomInBtn.addEventListener('click',function(){zoom=Math.min(4,zoom*1.3);apply()});
-  var zoomOutBtn=document.getElementById('zoomOut');if(zoomOutBtn)zoomOutBtn.addEventListener('click',function(){zoom=Math.max(0.5,zoom/1.3);apply()});
-  var zoomResetBtn=document.getElementById('zoomReset');if(zoomResetBtn)zoomResetBtn.addEventListener('click',function(){zoom=1;panX=0;panY=0;apply()});
-}
+  function buildDiagram() {
+    var vp = els.viewport;
+    while (vp.firstChild) vp.removeChild(vp.firstChild);
+    state.pos = computePositions();
+    state.edges = [];
+    var conns = D.conns && D.conns.length ? D.conns : D.nodes.slice(1).map(function (n, i) { return [D.nodes[i].id, n.id]; });
+    conns.forEach(function (pair) {
+      var a = state.pos[pair[0]], b = state.pos[pair[1]];
+      if (!a || !b) return;
+      var path = svgEl('path', { d: edgePath(a, b), class: 'ed-edge', 'marker-end': 'url(#ed-arrow)' });
+      vp.appendChild(path);
+      var dot = svgEl('circle', { r: 4.5, class: 'ed-dot', cx: 0, cy: 0 });
+      vp.appendChild(dot);
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      state.edges.push({ from: pair[0], to: pair[1], path: path, dot: dot, len: len });
+    });
+    D.nodes.forEach(function (nd, i) {
+      var p = state.pos[nd.id];
+      if (!p) return;
+      var g = svgEl('g', { class: 'ed-node', 'data-id': nd.id, tabindex: '0', role: 'button', 'aria-label': nd.name + ': ' + nd.role });
+      g.appendChild(svgEl('rect', { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 16 }));
+      var bx = p.x - p.w / 2 + 23;
+      g.appendChild(svgEl('circle', { cx: bx, cy: p.y, r: 12, class: 'ed-badge-bg' }));
+      var num = svgEl('text', { x: bx, y: p.y + 4, 'text-anchor': 'middle', 'font-size': '11', class: 'ed-badge-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      var tx = p.x - p.w / 2 + 42;
+      var nameLines = wrapText(nd.name, 15, 2);
+      var roleLines = wrapText(nd.role, 22, 2);
+      var lhName = 17, lhRole = 13.5;
+      var total = nameLines.length * lhName + (roleLines.length ? 4 + roleLines.length * lhRole : 0);
+      var startY = p.y - total / 2 + 12.5;
+      var nameEl = svgEl('text', { x: tx, 'text-anchor': 'start', class: 'ed-name', 'font-size': '14' });
+      nameLines.forEach(function (line, li) {
+        var ts = svgEl('tspan', { x: tx, y: startY + li * lhName });
+        ts.textContent = line;
+        nameEl.appendChild(ts);
+      });
+      g.appendChild(nameEl);
+      roleLines.forEach(function (line, li) {
+        var rt = svgEl('text', { x: tx, y: startY + nameLines.length * lhName + 2 + li * lhRole, 'text-anchor': 'start', class: 'ed-role', 'font-size': '10.5' });
+        rt.textContent = line;
+        g.appendChild(rt);
+      });
+      g.addEventListener('click', function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        selectNode(nd.id, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(nd.id, false); }
+      });
+      vp.appendChild(g);
+    });
+    applyView();
+  }
 
-/* --- INIT --- */
-try{
-  buildVisual();buildConnections();buildTrafficDots();
-    initZoomPan();
-  var ml=$('#mapLabel');if(ml)ml.remove();
-  pCtx=initParticles();
-  initTheme();
-  bindEvents();
-  rafId=RA(loop);
-  hideSkeleton();
-}catch(e){
-  console.error('Diagram init error:',e);
-  var err=D.createElement('div');
-  err.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#0a0e1a;color:#ef4444;font-family:sans-serif;padding:40px;text-align:center';
-  err.innerHTML='<div><h2 style="font-size:18px;margin-bottom:8px">Diagram Error</h2><p style="font-size:13px;color:#94a3b8">'+esc(e.message||'Unknown error')+'</p></div>';
-  D.body.appendChild(err);
-}
+  function applyView() {
+    var cx = 500, cy = 280;
+    els.viewport.setAttribute('transform', 'translate(' + (cx + state.panX).toFixed(1) + ' ' + (cy + state.panY).toFixed(1) + ') scale(' + state.zoom.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    els.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+  }
 
-/* --- CLEANUP --- */
-W.addEventListener('beforeunload',function(){if(rafId)CA(rafId)});
+  function zoomAt(factor, mx, my) {
+    var nz = Math.max(0.6, Math.min(2.6, state.zoom * factor));
+    if (Math.abs(nz - state.zoom) < 0.001) return;
+    var cx = 500, cy = 280, ratio = nz / state.zoom;
+    state.panX = (mx - cx) - (mx - cx - state.panX) * ratio;
+    state.panY = (my - cy) - (my - cy - state.panY) * ratio;
+    state.zoom = nz;
+    applyView();
+  }
+
+  function setupZoomPan() {
+    els.zoomIn.addEventListener('click', function () { zoomAt(1.22, 500, 280); });
+    els.zoomOut.addEventListener('click', function () { zoomAt(0.82, 500, 280); });
+    els.zoomReset.addEventListener('click', function () { state.zoom = 1; state.panX = 0; state.panY = 0; applyView(); });
+    els.svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = els.svg.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) / rect.width * 1000;
+      var my = (e.clientY - rect.top) / rect.height * 560;
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, mx, my);
+    }, { passive: false });
+    var drag = null;
+    els.svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.ed-node')) return;
+      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+      els.svg.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var rect = els.svg.getBoundingClientRect();
+      state.panX = drag.panX + (e.clientX - drag.x) * (1000 / rect.width);
+      state.panY = drag.panY + (e.clientY - drag.y) * (560 / rect.height);
+      applyView();
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      els.svg.classList.remove('is-dragging');
+    });
+  }
+
+  function renderInfo(nd) {
+    var box = els.info;
+    box.innerHTML = '';
+    var h = document.createElement('h2');
+    h.textContent = nd.name;
+    box.appendChild(h);
+    if (nd.role) {
+      var role = document.createElement('p');
+      role.className = 'ed-role';
+      role.textContent = nd.role;
+      box.appendChild(role);
+    }
+    var rows = [
+      ['How it works', nd.how],
+      ['Analogy', nd.analogy],
+      ['Did you know', nd.fact],
+      ['Common mistake', nd.mistake]
+    ].filter(function (r) { return r[1] && String(r[1]).trim(); });
+    if (!rows.length) return;
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) {
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    box.appendChild(dl);
+  }
+
+  function updateExplore() {
+    var n = D.nodes.length;
+    var ex = Object.keys(state.explored).filter(function (k) { return state.explored[k]; }).length;
+    els.exploreCount.textContent = 'Explored ' + ex + ' of ' + n + ' parts';
+    els.exploreMeter.style.width = Math.round(ex / n * 100) + '%';
+  }
+
+  function selectNode(id, fromStep) {
+    var idx = -1;
+    D.nodes.forEach(function (n, i) { if (n.id === id) idx = i; });
+    if (idx < 0) return;
+    state.selected = id;
+    state.step = idx;
+    state.explored[id] = true;
+    state.stepClock = 0;
+    $$('.ed-node', els.viewport).forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-id') === id);
+    });
+    state.edges.forEach(function (edge) {
+      edge.path.classList.toggle('is-hot', edge.from === id || edge.to === id);
+    });
+    renderInfo(D.nodes[idx]);
+    updateExplore();
+    if (!fromStep) updateStepUI();
+  }
+
+  function updateStepUI() {
+    var n = D.nodes.length, nd = D.nodes[state.step];
+    els.stepCount.textContent = (state.step + 1) + ' / ' + n;
+    els.prev.disabled = state.step === 0;
+    els.next.disabled = state.step === n - 1;
+    $$('button', els.steps).forEach(function (b, i) { b.classList.toggle('is-active', i === state.step); });
+    els.caption.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = (state.step + 1) + '. ' + nd.name;
+    els.caption.appendChild(strong);
+    els.caption.appendChild(document.createTextNode(' — ' + nd.role));
+  }
+
+  function setStep(i) {
+    if (state.playing) pause();
+    var n = D.nodes.length;
+    var next = Math.max(0, Math.min(n - 1, i));
+    selectNode(D.nodes[next].id, true);
+    updateStepUI();
+  }
+
+  function hideDots() {
+    state.edges.forEach(function (edge) { edge.dot.style.opacity = '0'; });
+  }
+
+  function pause() {
+    state.playing = false;
+    els.play.textContent = 'Play';
+    els.play.setAttribute('aria-pressed', 'false');
+    hideDots();
+    updateStepUI();
+  }
+
+  function frame(ts) {
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = Math.min((ts - state.last) / 1000, 0.08);
+    state.last = ts;
+    state.t += dt * state.speed;
+    state.stepClock += dt * state.speed;
+    if (state.stepClock > 2.4) {
+      state.stepClock = 0;
+      var next = (state.step + 1) % D.nodes.length;
+      selectNode(D.nodes[next].id, true);
+      updateStepUI();
+    }
+    state.edges.forEach(function (edge, i) {
+      if (!edge.len) return;
+      var p = (state.t * 0.33 + i * 0.17) % 1;
+      var pt = edge.path.getPointAtLength(p * edge.len);
+      edge.dot.setAttribute('cx', pt.x.toFixed(1));
+      edge.dot.setAttribute('cy', pt.y.toFixed(1));
+      edge.dot.style.opacity = '1';
+    });
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function togglePlay() {
+    if (state.playing) { pause(); return; }
+    state.playing = true;
+    state.last = 0;
+    state.stepClock = 0;
+    els.play.textContent = 'Pause';
+    els.play.setAttribute('aria-pressed', 'true');
+    updateStepUI();
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function setupTour() {
+    els.steps.innerHTML = '';
+    D.nodes.forEach(function (nd, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = nd.name;
+      b.addEventListener('click', function () { setStep(i); });
+      li.appendChild(b);
+      els.steps.appendChild(li);
+    });
+    els.play.addEventListener('click', togglePlay);
+    els.prev.addEventListener('click', function () { setStep(state.step - 1); });
+    els.next.addEventListener('click', function () { setStep(state.step + 1); });
+    els.speed.addEventListener('input', function () {
+      state.speed = parseFloat(this.value) || 1;
+      els.speedVal.textContent = (state.speed === Math.floor(state.speed) ? state.speed.toFixed(0) : state.speed.toFixed(2).replace(/0$/, '')) + '×';
+    });
+    updateStepUI();
+  }
+
+  function markChapter() {
+    if (!D.chapterKey) return false;
+    try {
+      var prog = JSON.parse(localStorage.getItem('consica-progress') || '{}') || {};
+      if (!prog[D.chapterKey]) {
+        prog[D.chapterKey] = 1;
+        localStorage.setItem('consica-progress', JSON.stringify(prog));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateQuizUI() {
+    var total = D.quiz.length;
+    els.quizScore.textContent = state.correct + ' of ' + total + ' correct';
+    els.quizMeter.style.width = Math.round(state.answered / total * 100) + '%';
+    if (state.answered >= total) showQuizResult();
+  }
+
+  function showQuizResult() {
+    var total = D.quiz.length, allRight = state.correct === total;
+    var saved = markChapter();
+    els.result.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = allRight ? 'Challenge complete: ' + total + ' of ' + total : 'You scored ' + state.correct + ' of ' + total;
+    var p = document.createElement('p');
+    p.textContent = allRight
+      ? 'You explored the diagram and answered every question correctly.' + (saved ? ' This chapter is marked complete.' : '')
+      : 'Review the tour above, then try again to improve your score.' + (saved ? ' This chapter is marked complete.' : '');
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'ed-btn ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', resetQuiz);
+    acts.appendChild(retry);
+    els.result.appendChild(h);
+    els.result.appendChild(p);
+    els.result.appendChild(acts);
+    els.result.hidden = false;
+  }
+
+  function resetQuiz() {
+    state.answered = 0;
+    state.correct = 0;
+    els.result.hidden = true;
+    $$('.ed-q', els.quiz).forEach(function (qEl) {
+      qEl.classList.remove('is-locked');
+      $$('label', qEl).forEach(function (l) {
+        l.classList.remove('is-right', 'is-wrong');
+        var input = $('input', l);
+        if (input) input.disabled = false;
+      });
+      var why = $('.why', qEl);
+      if (why) { why.hidden = true; why.textContent = ''; }
+    });
+    updateQuizUI();
+  }
+
+  function setupQuiz() {
+    if (!D.quiz || !D.quiz.length) { els.quizWrap.hidden = true; return; }
+    els.quiz.innerHTML = '';
+    D.quiz.forEach(function (q, qi) {
+      var qEl = document.createElement('div');
+      qEl.className = 'ed-q';
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.id = 'ed-q-' + qi;
+      p.textContent = (qi + 1) + '. ' + q.q;
+      qEl.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-labelledby', p.id);
+      var labels = [];
+      q.opts.forEach(function (opt, oi) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'ed-q-' + qi;
+        input.value = String(oi);
+        var span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        input.addEventListener('change', function () {
+          if (qEl.classList.contains('is-locked')) return;
+          qEl.classList.add('is-locked');
+          labels.forEach(function (l, li) {
+            var inp = $('input', l);
+            if (inp) inp.disabled = true;
+            if (li === q.a) l.classList.add('is-right');
+            if (li === oi && oi !== q.a) l.classList.add('is-wrong');
+          });
+          var why = $('.why', qEl);
+          why.hidden = false;
+          why.textContent = (oi === q.a ? 'Correct. ' : 'Not quite. The answer is “' + q.opts[q.a] + '”. ') + (q.why || '');
+          state.answered += 1;
+          if (oi === q.a) state.correct += 1;
+          updateQuizUI();
+        });
+        labels.push(label);
+        opts.appendChild(label);
+      });
+      qEl.appendChild(opts);
+      var why = document.createElement('p');
+      why.className = 'why';
+      why.hidden = true;
+      qEl.appendChild(why);
+      els.quiz.appendChild(qEl);
+    });
+    updateQuizUI();
+  }
+
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem('consica-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+    }
+    return t;
+  }
+
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    els.theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    els.theme.setAttribute('title', t === 'dark' ? 'Light theme' : 'Dark theme');
+    if (save) { try { localStorage.setItem('consica-theme', t); } catch (e) {} }
+  }
+
+  function setup() {
+    els = {
+      svg: $('#diagram'), viewport: $('#viewport'), theme: $('#theme-toggle'),
+      play: $('#play'), prev: $('#prev'), next: $('#next'), stepCount: $('#step-count'),
+      speed: $('#speed'), speedVal: $('#speed-val'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'),
+      zoomReset: $('#zoom-reset'), zoomVal: $('#zoom-val'), caption: $('#caption'),
+      info: $('#info'), steps: $('#steps'), exploreCount: $('#explore-count'), exploreMeter: $('#explore-meter'),
+      quizWrap: $('#quiz-section'), quiz: $('#quiz'), quizScore: $('#quiz-score'), quizMeter: $('#quiz-meter'),
+      result: $('#quiz-result'), splash: $('#splash'), error: $('#error'), errorText: $('#error-text')
+    };
+    applyTheme(loadTheme(), false);
+    els.theme.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+    });
+    setupZoomPan();
+    buildDiagram();
+    setupTour();
+    setupQuiz();
+    selectNode(D.nodes[0].id, false);
+    updateStepUI();
+    els.splash.hidden = true;
+    if (reduceMotion) els.speed.value = '1';
+  }
+
+  function showError(e) {
+    if (els.splash) els.splash.hidden = true;
+    if (els.error) {
+      els.error.hidden = false;
+      els.errorText.textContent = 'The diagram could not start. Reload the page to try again.';
+    }
+    try { console.error('Diagram error:', e); } catch (err) {}
+  }
+
+  function init() {
+    try { setup(); } catch (e) { showError(e); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

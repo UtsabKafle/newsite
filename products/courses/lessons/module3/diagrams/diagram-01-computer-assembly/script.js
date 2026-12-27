@@ -1,65 +1,548 @@
-(function(){'use strict';
-const DATA=[
-{id:"case",name:"Computer Case",icon:"\uD83D\uDDA5\uFE0F",color:"#3b82f6",purpose:"Houses and protects all internal computer components",desc:"The case provides a rigid frame where the motherboard, drives, and power supply mount, with airflow channels and front panel access.",analogy:"Like a car chassis that holds everything together",fun:"Cases come in ATX, Micro-ATX, and Mini-ITX form factors",take:"Choose a case that fits your motherboard size and has good airflow",mistake:"A bigger case doesn't always mean better cooling\u2014airflow design matters more"},
-{id:"mb",name:"Motherboard",icon:"\uD83D\uDCDF",color:"#a855f7",purpose:"Main circuit board connecting all components",desc:"The motherboard has sockets and slots for the CPU, RAM, storage, and expansion cards. It's the central nervous system of the PC.",analogy:"Like the foundation and wiring of a house",fun:"The first PC motherboard had only 24 chips",take:"All components connect to the motherboard\u2014it determines what hardware is compatible",mistake:"Not all CPUs fit all motherboards\u2014check socket compatibility"},
-{id:"cpu",name:"CPU Processor",icon:"\u26A1",color:"#ef4444",purpose:"Executes instructions and performs calculations",desc:"The CPU interprets program instructions, performs arithmetic, and coordinates data flow through the system.",analogy:"Like the engine of a car that provides all the power",fun:"Modern CPUs contain billions of transistors on a chip the size of a fingernail",take:"CPU choice determines overall system performance for most tasks",mistake:"A faster CPU alone doesn't guarantee better performance\u2014RAM and storage also matter"},
-{id:"ram",name:"RAM Memory",icon:"\uD83D\uDCBE",color:"#10b981",purpose:"Temporary high-speed storage for active programs",desc:"RAM modules plug into motherboard slots and provide the working memory where the OS and applications run.",analogy:"Like your desk space\u2014more room lets you work with more documents simultaneously",fun:"DDR5 RAM can transfer data at speeds up to 6400 MT/s",take:"More RAM allows more multitasking and larger applications to run",mistake:"RAM is volatile\u2014all data is lost when power is turned off"},
-{id:"storage",name:"Storage Drive",icon:"\uD83D\uDCBF",color:"#eab308",purpose:"Permanently stores the OS, applications, and user files",desc:"SSD or HDD connects to the motherboard via SATA or M.2 and provides non-volatile data retention.",analogy:"Like a filing cabinet that keeps documents even when you leave the room",fun:"NVMe SSDs are up to 7x faster than SATA SSDs",take:"Use an SSD for the OS and programs, HDD for bulk file storage",mistake:"Storage speed affects boot times and program loading more than processing speed"},
-{id:"psu",name:"Power Supply",icon:"\uD83D\uDD0C",color:"#f97316",purpose:"Converts wall AC power into regulated DC voltages for all components",desc:"The PSU takes 120V/240V AC from the wall and converts it to +3.3V, +5V, and +12V DC power.",analogy:"Like the heart that pumps power to all parts of the body",fun:"80 Plus certification indicates PSU efficiency, with Titanium being the best",take:"A quality PSU is critical for system stability and component safety",mistake:"A higher wattage PSU doesn't always mean better\u2014quality and efficiency matter more"}
-];
-const CHALLENGE=[
-{q:"What is the first component typically installed when building a PC?",o:["Power Supply","CPU","Computer Case","RAM"],c:2,t:"Assembly Order",fb:"Correct! The case is the foundation everything mounts in.",fw:"The case comes first\u2014everything else mounts inside it."},
-{q:"Which component is considered the brain of the computer?",o:["RAM","Hard Drive","CPU","Motherboard"],c:2,t:"Components",fb:"Yes! The CPU processes all instructions.",fw:"The CPU (Central Processing Unit) is the brain of the computer."},
-{q:"What does RAM stand for?",o:["Read Access Memory","Random Access Memory","Rapid Action Module","Remote Access Memory"],c:1,t:"Memory",fb:"Random Access Memory! It provides fast temporary storage.",fw:"RAM = Random Access Memory."},
-{q:"Which storage type is fastest?",o:["SATA SSD","HDD","NVMe SSD","Flash Drive"],c:2,t:"Storage",fb:"NVMe SSDs use PCIe lanes for speeds up to 14GB/s!",fw:"NVMe SSDs are the fastest, using PCIe direct connection."},
-{q:"What does 80 Plus certification indicate?",o:["CPU speed","PSU efficiency","RAM speed","Case airflow"],c:1,t:"Power Supply",fb:"80 Plus certifies power supply efficiency.",fw:"80 Plus rates how efficiently a PSU converts AC to DC."},
-{q:"What should you do before touching components to prevent ESD?",o:["Wash hands","Wear anti-static wrist strap","Unplug the PSU","Remove RAM"],c:1,t:"Safety",fb:"An anti-static wrist strap prevents ESD damage.",fw:"Always wear an anti-static wrist strap when handling PC components."}
-];
-const COMP_MAP={};DATA.forEach(function(c){COMP_MAP[c.id]=c});
+(function () {
+  'use strict';
+  var D = {"slug":"diagram-01-computer-assembly","title":"What Is Computer Assembly?","desc":"Introduction to building a PC from components","chapterKey":"m3c1","layout":"","nodes":[{"id":"case","name":"Computer Case","role":"Houses and protects all internal computer components","how":"The case provides a rigid frame where the motherboard, drives, and power supply mount, with airflow channels and front panel access. Choose a case that fits your motherboard size and has good airflow","analogy":"Like a car chassis that holds everything together","fact":"Cases come in ATX, Micro-ATX, and Mini-ITX form factors","mistake":"A bigger case doesn't always mean better cooling—airflow design matters more"},{"id":"mb","name":"Motherboard","role":"Main circuit board connecting all components","how":"The motherboard has sockets and slots for the CPU, RAM, storage, and expansion cards. It's the central nervous system of the PC. All components connect to the motherboard—it determines what hardware is compatible","analogy":"Like the foundation and wiring of a house","fact":"The first PC motherboard had only 24 chips","mistake":"Not all CPUs fit all motherboards—check socket compatibility"},{"id":"cpu","name":"CPU Processor","role":"Executes instructions and performs calculations","how":"The CPU interprets program instructions, performs arithmetic, and coordinates data flow through the system. CPU choice determines overall system performance for most tasks","analogy":"Like the engine of a car that provides all the power","fact":"Modern CPUs contain billions of transistors on a chip the size of a fingernail","mistake":"A faster CPU alone doesn't guarantee better performance—RAM and storage also matter"},{"id":"ram","name":"RAM Memory","role":"Temporary high-speed storage for active programs","how":"RAM modules plug into motherboard slots and provide the working memory where the OS and applications run. More RAM allows more multitasking and larger applications to run","analogy":"Like your desk space—more room lets you work with more documents simultaneously","fact":"DDR5 RAM can transfer data at speeds up to 6400 MT/s","mistake":"RAM is volatile—all data is lost when power is turned off"},{"id":"storage","name":"Storage Drive","role":"Permanently stores the OS, applications, and user files","how":"SSD or HDD connects to the motherboard via SATA or M.2 and provides non-volatile data retention. Use an SSD for the OS and programs, HDD for bulk file storage","analogy":"Like a filing cabinet that keeps documents even when you leave the room","fact":"NVMe SSDs are up to 7x faster than SATA SSDs","mistake":"Storage speed affects boot times and program loading more than processing speed"},{"id":"psu","name":"Power Supply","role":"Converts wall AC power into regulated DC voltages for all components","how":"The PSU takes 120V/240V AC from the wall and converts it to +3.3V, +5V, and +12V DC power. A quality PSU is critical for system stability and component safety","analogy":"Like the heart that pumps power to all parts of the body","fact":"80 Plus certification indicates PSU efficiency, with Titanium being the best","mistake":"A higher wattage PSU doesn't always mean better—quality and efficiency matter more"}],"conns":[["case","mb"],["mb","cpu"],["cpu","ram"],["ram","storage"],["storage","psu"]],"quiz":[{"q":"What is the first component typically installed when building a PC?","opts":["Power Supply","CPU","Computer Case","RAM"],"a":2,"why":"Correct! The case is the foundation everything mounts in."},{"q":"Which component is considered the brain of the computer?","opts":["RAM","Hard Drive","CPU","Motherboard"],"a":2,"why":"Yes! The CPU processes all instructions."},{"q":"What does RAM stand for?","opts":["Read Access Memory","Random Access Memory","Rapid Action Module","Remote Access Memory"],"a":1,"why":"Random Access Memory! It provides fast temporary storage."},{"q":"Which storage type is fastest?","opts":["SATA SSD","HDD","NVMe SSD","Flash Drive"],"a":2,"why":"NVMe SSDs use PCIe lanes for speeds up to 14GB/s!"},{"q":"What does 80 Plus certification indicate?","opts":["CPU speed","PSU efficiency","RAM speed","Case airflow"],"a":1,"why":"80 Plus certifies power supply efficiency."},{"q":"What should you do before touching components to prevent ESD?","opts":["Wash hands","Wear anti-static wrist strap","Unplug the PSU","Remove RAM"],"a":1,"why":"An anti-static wrist strap prevents ESD damage."}]};
 
-function C(){var self=this;this.t=0;this.sp=1;this.run=true;this.sel=null;this.th='dark';this.af=null;this.done=false;this.ci=0;this.cs=0;this.cd=false;
-try{this._init()}catch(e){this._err(e)}}
-C.prototype={_init:function(){var self=this;
-self.th=localStorage.getItem('consica-diagram-theme')||'dark';
-document.documentElement.setAttribute('data-theme',self.th);
-self._ui();self._ev();self._lp();
-setTimeout(function(){var s=document.getElementById('loading-skeleton');if(s)s.classList.add('hide');var a=document.getElementById('app');if(a)a.classList.add('ready')},500)},
-_ui:function(){var a=document.getElementById('app');if(!a)return;
-a.innerHTML='<header class="toolbar" role="toolbar"><div class="toolbar-title"><span>\uD83D\uDDA5\uFE0F</span><span>Computer Assembly</span><span class="badge">Module 3</span></div><div class="toolbar-controls"><label for="spd">Speed</label><input type="range" id="spd" min="0.25" max="4" step="0.25" value="1" aria-label="Animation speed"><select id="challenge-select" class="toolbar-btn"><option>Challenge</option><option>Start Quiz</option></select><button class="toolbar-btn" id="theme-btn" aria-label="Toggle theme">'+(this.th==='dark'?'\u2600\uFE0F':'\uD83C\uDF19')+'</button></div></header><div class="viz-area" id="viz-area" role="main"><div id="viz-content" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;"><svg class="viz-exploded" viewBox="0 0 600 450" aria-label="Exploded computer assembly view"><line class="node-conn" x1="300" y1="80" x2="300" y2="140"/><line class="node-conn" x1="300" y1="140" x2="300" y2="200"/><line class="node-conn" x1="300" y1="200" x2="300" y2="270"/><line class="node-conn" x1="300" y1="270" x2="300" y2="340"/><line class="node-conn" x1="300" y1="340" x2="300" y2="400"/><circle class="flow-p" r="3" opacity="0.6" id="fp1"><animate attributeName="cy" values="80;140;200;270;340;400" dur="3s" repeatCount="indefinite"/></circle><circle class="flow-p" r="2" opacity="0.4" id="fp2"><animate attributeName="cy" values="80;140;200;270;340;400" dur="3s" begin="0.5s" repeatCount="indefinite"/></circle><g class="comp-node" data-id="case" transform="translate(300,80)"><rect x="-80" y="-30" width="160" height="60" rx="8" fill="var(--surface)" stroke="#3b82f6" stroke-width="2"/><rect x="-70" y="-22" width="50" height="44" rx="4" fill="var(--bg2)" stroke="var(--border)" stroke-width="1"/><text class="lbl" y="6">Computer Case</text><text class="slbl" y="18">Foundation</text></g><g class="comp-node" data-id="mb" transform="translate(300,140)"><rect x="-75" y="-28" width="150" height="56" rx="6" fill="var(--surface)" stroke="#a855f7" stroke-width="2"/><rect x="-65" y="-20" width="40" height="40" rx="3" fill="var(--bg2)" stroke="var(--border)" stroke-width="1"/><text class="lbl" y="6">Motherboard</text><text class="slbl" y="18">Central Hub</text></g><g class="comp-node" data-id="cpu" transform="translate(300,200)"><rect x="-60" y="-25" width="120" height="50" rx="4" fill="var(--surface)" stroke="#ef4444" stroke-width="2"/><rect x="-50" y="-17" width="100" height="34" rx="2" fill="var(--bg2)"/><text class="lbl" y="6">CPU Processor</text><text class="slbl" y="18">Brain</text></g><g class="comp-node" data-id="ram" transform="translate(300,270)"><rect x="-55" y="-22" width="110" height="44" rx="4" fill="var(--surface)" stroke="#10b981" stroke-width="2"/><rect x="-45" y="-14" width="20" height="28" rx="2" fill="var(--bg2)"/><rect x="-20" y="-14" width="20" height="28" rx="2" fill="var(--bg2)"/><text class="lbl" y="6">RAM Memory</text><text class="slbl" y="18">Working Memory</text></g><g class="comp-node" data-id="storage" transform="translate(300,340)"><rect x="-65" y="-25" width="130" height="50" rx="6" fill="var(--surface)" stroke="#eab308" stroke-width="2"/><rect x="-55" y="-17" width="60" height="34" rx="3" fill="var(--bg2)" stroke="var(--border)" stroke-width="1"/><text class="lbl" y="6">Storage Drive</text><text class="slbl" y="18">Permanent Storage</text></g><g class="comp-node" data-id="psu" transform="translate(300,400)"><rect x="-70" y="-25" width="140" height="50" rx="6" fill="var(--surface)" stroke="#f97316" stroke-width="2"/><rect x="-60" y="-17" width="40" height="34" rx="2" fill="var(--bg2)"/><text class="lbl" y="6">Power Supply</text><text class="slbl" y="18">Energy Source</text></g></svg></div><div id="viz-status" style="position:absolute;bottom:8px;left:16px;font-size:11px;color:var(--text3);font-weight:500;pointer-events:none;">Click a component to learn more</div></div><div class="info-panel" id="info-panel" role="dialog" aria-label="Component info"><button class="info-panel-close" id="info-close" aria-label="Close">&times;</button><div class="info-panel-title" id="info-title"></div><div class="info-panel-sub" id="info-sub"></div><div class="info-panel-body" id="info-body"></div></div><div class="completion-overlay" id="completion-overlay"><div class="completion-card"><div class="icon">\uD83C\uDF89</div><h2>Build Complete!</h2><p>You built a complete PC! All components installed and system ready for boot.</p><button class="btn" id="completion-btn">Continue</button></div></div><div class="challenge-modal" id="challenge-modal"><div class="challenge-card" id="challenge-card"></div></div>'},
-_ev:function(){var self=this;
-document.getElementById('theme-btn').addEventListener('click',function(){self.th=self.th==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',self.th);localStorage.setItem('consica-diagram-theme',self.th);this.textContent=self.th==='dark'?'\u2600\uFE0F':'\uD83C\uDF19'});
-document.getElementById('spd').addEventListener('input',function(e){self.sp=parseFloat(e.target.value)});
-document.getElementById('info-close').addEventListener('click',function(){document.getElementById('info-panel').classList.remove('open')});
-document.getElementById('challenge-select').addEventListener('change',function(e){if(e.target.value==='Start Quiz'){self._sq();e.target.value='Challenge'}});
-document.getElementById('completion-btn').addEventListener('click',function(){document.getElementById('completion-overlay').classList.remove('show')});
-document.querySelectorAll('.comp-node').forEach(function(el){el.addEventListener('click',function(){var id=this.dataset.id;if(id)self._sel(id)})})},
-_sel:function(id){var c=COMP_MAP[id];if(!c)return;this.sel=id;
-document.querySelectorAll('.comp-node').forEach(function(n){n.classList.remove('selected')});
-var el=document.querySelector('.comp-node[data-id="'+id+'"]');if(el)el.classList.add('selected');
-var p=document.getElementById('info-panel');
-document.getElementById('info-title').textContent=c.name;
-document.getElementById('info-sub').textContent=c.purpose.substring(0,80);
-document.getElementById('info-body').innerHTML='<div><span class="label">Purpose</span><div class="value">'+c.purpose+'</div></div><div><span class="label">How It Works</span><div class="value">'+c.desc+'</div></div><div><span class="label">Analogy</span><div class="value">'+c.analogy+'</div></div><div><span class="label">Fun Fact</span><div class="value">'+c.fun+'</div></div><div><span class="label">Key Takeaway</span><div class="value">'+c.take+'</div></div><div><span class="label">Common Mistake</span><div class="value">'+c.mistake+'</div></div>';
-p.classList.add('open');
-document.getElementById('viz-status').textContent=c.name},
-_lp:function(){var self=this;var last=0;
-function loop(now){if(!last)last=now;var dt=(now-last)/1000;last=now;if(self.run){self.t+=dt*self.sp;self._an(dt)}self.af=requestAnimationFrame(loop)}
-self.af=requestAnimationFrame(loop)},
-_an:function(){var self=this;var fps=document.querySelectorAll('.flow-p');if(!fps.length)return;
-fps.forEach(function(p,i){var t=(self.t*0.5+i*0.3)%1;p.style.opacity=t>0.8?(1-t)*5:t*1.2})},
-mc:function(){if(this.done)return;this.done=true;var self=this;setTimeout(function(){var o=document.getElementById('completion-overlay');if(o)o.classList.add('show')},500)},
-_sq:function(){if(this.cd){this.ci=0;this.cs=0;this.cd=false}this._sc()},
-_sc:function(){var self=this;var card=document.getElementById('challenge-card');var qs=CHALLENGE;
-if(this.ci>=qs.length){var p=Math.round((this.cs/qs.length)*100);card.innerHTML='<h2>Quiz Complete!</h2><p class="sub">You scored '+this.cs+'/'+qs.length+' ('+p+'%)</p><div class="challenge-score">'+(p>=70?'Great job!':p>=40?'Keep practicing!':'Review the material')+'</div><div style="display:flex;gap:8px;justify-content:center"><button class="toolbar-btn" onclick="document.getElementById(\'challenge-modal\').classList.remove(\'show\')">Close</button><button class="toolbar-btn" onclick="location.reload()">Retry</button></div>';this.cd=true;if(p>=70)this.mc();return}
-var q=qs[this.ci];var oh='';q.o.forEach(function(o,i){oh+='<button data-idx="'+i+'" class="challenge-opt-btn">'+o+'</button>'});
-card.innerHTML='<h2>Question '+(this.ci+1)+'</h2><p class="sub">'+(q.t||'Knowledge Check')+'</p><div class="challenge-q">'+q.q+'</div><div class="challenge-opts" id="challenge-opts">'+oh+'</div><div class="challenge-feedback" id="challenge-feedback" style="display:none"></div><div class="challenge-progress">Question '+(this.ci+1)+' of '+qs.length+' | Score: '+this.cs+'</div>';
-card.querySelectorAll('.challenge-opt-btn').forEach(function(btn,idx){btn.addEventListener('click',function(){if(btn.disabled)return;card.querySelectorAll('.challenge-opt-btn').forEach(function(b){b.disabled=true});var fb=document.getElementById('challenge-feedback');
-if(idx===q.c){btn.classList.add('correct');self.cs++;fb.style.display='block';fb.style.background='rgba(16,185,129,0.1)';fb.style.color='var(--success)';fb.style.border='1px solid var(--success)';fb.textContent=q.fb||'Correct!';
-}else{btn.classList.add('wrong');fb.style.display='block';fb.style.background='rgba(239,68,68,0.1)';fb.style.color='var(--error)';fb.style.border='1px solid var(--error)';fb.textContent=q.fw||'Not quite.'+(q.c!==undefined?' Answer: '+q.o[q.c]:'')}
-setTimeout(function(){self.ci++;self._sc()},1800)})});
-document.getElementById('challenge-modal').classList.add('show')},
-_err:function(e){var eb=document.getElementById('error-boundary');var msg=document.getElementById('error-msg');if(eb)eb.classList.add('show');if(msg)msg.textContent=e.message||'An error occurred.';var s=document.getElementById('loading-skeleton');if(s)s.classList.add('hide');var a=document.getElementById('app');if(a)a.classList.remove('ready');console.error('Error:',e)}
-};
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-try{new C()}catch(e){var eb=document.getElementById('error-boundary');if(eb)eb.classList.add('show');document.getElementById('loading-skeleton')?.classList.add('hide');console.error('Init:',e)}
+  var state = {
+    playing: false, speed: 1, t: 0, step: 0, selected: null,
+    explored: {}, answered: 0, correct: 0,
+    zoom: 1, panX: 0, panY: 0,
+    pos: {}, edges: [], words: [], raf: 0, last: 0, stepClock: 0,
+    suppressClick: false
+  };
+  var els = {};
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+
+  function wrapText(str, max, maxLines) {
+    str = String(str || '').replace(/\s+/g, ' ').trim();
+    if (!str) return [];
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length > max) {
+        if (cur) { lines.push(cur); cur = ''; }
+        while (w.length > max) { lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+        cur = w;
+        continue;
+      }
+      if (!cur) cur = w;
+      else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.length >= max ? last.slice(0, max - 2) + '…' : last + '…';
+    }
+    return lines;
+  }
+
+  function isChain(nodes, conns) {
+    if (!conns || conns.length !== nodes.length - 1) return false;
+    for (var i = 0; i < conns.length; i++) {
+      if (conns[i][0] !== nodes[i].id || conns[i][1] !== nodes[i + 1].id) return false;
+    }
+    return true;
+  }
+
+  function computePositions() {
+    var nodes = D.nodes, conns = D.conns || [], pos = {}, kind = D.layout || '';
+    if (!kind) {
+      if (isChain(nodes, conns)) kind = nodes.length > 5 ? 'grid' : 'flow';
+      else if (nodes.length > 5) kind = 'grid';
+      else {
+        var out = {};
+        conns.forEach(function (c) { out[c[0]] = (out[c[0]] || 0) + 1; });
+        var maxOut = 0;
+        Object.keys(out).forEach(function (k) { if (out[k] > maxOut) maxOut = out[k]; });
+        kind = maxOut >= Math.max(2, nodes.length - 2) ? 'hub' : 'flow';
+      }
+    }
+    var w = 170, h = 86, n = nodes.length;
+    if (kind === 'hub' && n >= 4) {
+      pos[nodes[0].id] = { x: 500, y: 280, w: 190, h: 94, index: 0 };
+      var rest = nodes.slice(1), rx = 330, ry = 165;
+      rest.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / rest.length;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * rx, y: 280 + Math.sin(ang) * ry, w: w, h: h, index: i + 1 };
+      });
+    } else if (kind === 'cycle' && n >= 3) {
+      nodes.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * 330, y: 280 + Math.sin(ang) * 160, w: w, h: h, index: i };
+      });
+    } else if ((kind === 'grid' || n > 5) && n >= 4) {
+      var cols = n <= 4 ? 2 : Math.ceil(n / 2);
+      var row1 = nodes.slice(0, cols), row2 = nodes.slice(cols);
+      function rowXs(count, snakeRightToLeft) {
+        var xs = [], margin = 150, span = 700;
+        if (count === 1) return [500];
+        for (var j = 0; j < count; j++) xs.push(margin + j * span / (count - 1));
+        if (snakeRightToLeft) xs.reverse();
+        return xs;
+      }
+      var xs1 = rowXs(row1.length, false), xs2 = rowXs(row2.length, true);
+      row1.forEach(function (nd, i) { pos[nd.id] = { x: xs1[i], y: 170, w: w, h: h, index: i }; });
+      row2.forEach(function (nd, i) { pos[nd.id] = { x: xs2[i], y: 390, w: w, h: h, index: cols + i }; });
+    } else {
+      var spacing = n <= 4 ? 245 : 198;
+      nodes.forEach(function (nd, i) {
+        pos[nd.id] = { x: 500 + (i - (n - 1) / 2) * spacing, y: 280, w: w, h: h, index: i };
+      });
+    }
+    return pos;
+  }
+
+  function boundaryPoint(from, to) {
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var hw = from.w / 2 + 4, hh = from.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 0.0001);
+    return { x: from.x + dx * scale, y: from.y + dy * scale };
+  }
+
+  function edgePath(a, b) {
+    var s = boundaryPoint(a, b), e = boundaryPoint(b, a);
+    var dx = e.x - s.x, dy = e.y - s.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (s.x + e.x) / 2, my = (s.y + e.y) / 2;
+    var bend = Math.min(46, len * 0.16);
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    return 'M' + s.x.toFixed(1) + ',' + s.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1);
+  }
+
+  function buildDiagram() {
+    var vp = els.viewport;
+    while (vp.firstChild) vp.removeChild(vp.firstChild);
+    state.pos = computePositions();
+    state.edges = [];
+    var conns = D.conns && D.conns.length ? D.conns : D.nodes.slice(1).map(function (n, i) { return [D.nodes[i].id, n.id]; });
+    conns.forEach(function (pair) {
+      var a = state.pos[pair[0]], b = state.pos[pair[1]];
+      if (!a || !b) return;
+      var path = svgEl('path', { d: edgePath(a, b), class: 'ed-edge', 'marker-end': 'url(#ed-arrow)' });
+      vp.appendChild(path);
+      var dot = svgEl('circle', { r: 4.5, class: 'ed-dot', cx: 0, cy: 0 });
+      vp.appendChild(dot);
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      state.edges.push({ from: pair[0], to: pair[1], path: path, dot: dot, len: len });
+    });
+    D.nodes.forEach(function (nd, i) {
+      var p = state.pos[nd.id];
+      if (!p) return;
+      var g = svgEl('g', { class: 'ed-node', 'data-id': nd.id, tabindex: '0', role: 'button', 'aria-label': nd.name + ': ' + nd.role });
+      g.appendChild(svgEl('rect', { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 16 }));
+      var bx = p.x - p.w / 2 + 23;
+      g.appendChild(svgEl('circle', { cx: bx, cy: p.y, r: 12, class: 'ed-badge-bg' }));
+      var num = svgEl('text', { x: bx, y: p.y + 4, 'text-anchor': 'middle', 'font-size': '11', class: 'ed-badge-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      var tx = p.x - p.w / 2 + 42;
+      var nameLines = wrapText(nd.name, 15, 2);
+      var roleLines = wrapText(nd.role, 22, 2);
+      var lhName = 17, lhRole = 13.5;
+      var total = nameLines.length * lhName + (roleLines.length ? 4 + roleLines.length * lhRole : 0);
+      var startY = p.y - total / 2 + 12.5;
+      var nameEl = svgEl('text', { x: tx, 'text-anchor': 'start', class: 'ed-name', 'font-size': '14' });
+      nameLines.forEach(function (line, li) {
+        var ts = svgEl('tspan', { x: tx, y: startY + li * lhName });
+        ts.textContent = line;
+        nameEl.appendChild(ts);
+      });
+      g.appendChild(nameEl);
+      roleLines.forEach(function (line, li) {
+        var rt = svgEl('text', { x: tx, y: startY + nameLines.length * lhName + 2 + li * lhRole, 'text-anchor': 'start', class: 'ed-role', 'font-size': '10.5' });
+        rt.textContent = line;
+        g.appendChild(rt);
+      });
+      g.addEventListener('click', function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        selectNode(nd.id, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(nd.id, false); }
+      });
+      vp.appendChild(g);
+    });
+    applyView();
+  }
+
+  function applyView() {
+    var cx = 500, cy = 280;
+    els.viewport.setAttribute('transform', 'translate(' + (cx + state.panX).toFixed(1) + ' ' + (cy + state.panY).toFixed(1) + ') scale(' + state.zoom.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    els.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+  }
+
+  function zoomAt(factor, mx, my) {
+    var nz = Math.max(0.6, Math.min(2.6, state.zoom * factor));
+    if (Math.abs(nz - state.zoom) < 0.001) return;
+    var cx = 500, cy = 280, ratio = nz / state.zoom;
+    state.panX = (mx - cx) - (mx - cx - state.panX) * ratio;
+    state.panY = (my - cy) - (my - cy - state.panY) * ratio;
+    state.zoom = nz;
+    applyView();
+  }
+
+  function setupZoomPan() {
+    els.zoomIn.addEventListener('click', function () { zoomAt(1.22, 500, 280); });
+    els.zoomOut.addEventListener('click', function () { zoomAt(0.82, 500, 280); });
+    els.zoomReset.addEventListener('click', function () { state.zoom = 1; state.panX = 0; state.panY = 0; applyView(); });
+    els.svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = els.svg.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) / rect.width * 1000;
+      var my = (e.clientY - rect.top) / rect.height * 560;
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, mx, my);
+    }, { passive: false });
+    var drag = null;
+    els.svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.ed-node')) return;
+      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+      els.svg.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var rect = els.svg.getBoundingClientRect();
+      state.panX = drag.panX + (e.clientX - drag.x) * (1000 / rect.width);
+      state.panY = drag.panY + (e.clientY - drag.y) * (560 / rect.height);
+      applyView();
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      els.svg.classList.remove('is-dragging');
+    });
+  }
+
+  function renderInfo(nd) {
+    var box = els.info;
+    box.innerHTML = '';
+    var h = document.createElement('h2');
+    h.textContent = nd.name;
+    box.appendChild(h);
+    if (nd.role) {
+      var role = document.createElement('p');
+      role.className = 'ed-role';
+      role.textContent = nd.role;
+      box.appendChild(role);
+    }
+    var rows = [
+      ['How it works', nd.how],
+      ['Analogy', nd.analogy],
+      ['Did you know', nd.fact],
+      ['Common mistake', nd.mistake]
+    ].filter(function (r) { return r[1] && String(r[1]).trim(); });
+    if (!rows.length) return;
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) {
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    box.appendChild(dl);
+  }
+
+  function updateExplore() {
+    var n = D.nodes.length;
+    var ex = Object.keys(state.explored).filter(function (k) { return state.explored[k]; }).length;
+    els.exploreCount.textContent = 'Explored ' + ex + ' of ' + n + ' parts';
+    els.exploreMeter.style.width = Math.round(ex / n * 100) + '%';
+  }
+
+  function selectNode(id, fromStep) {
+    var idx = -1;
+    D.nodes.forEach(function (n, i) { if (n.id === id) idx = i; });
+    if (idx < 0) return;
+    state.selected = id;
+    state.step = idx;
+    state.explored[id] = true;
+    state.stepClock = 0;
+    $$('.ed-node', els.viewport).forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-id') === id);
+    });
+    state.edges.forEach(function (edge) {
+      edge.path.classList.toggle('is-hot', edge.from === id || edge.to === id);
+    });
+    renderInfo(D.nodes[idx]);
+    updateExplore();
+    if (!fromStep) updateStepUI();
+  }
+
+  function updateStepUI() {
+    var n = D.nodes.length, nd = D.nodes[state.step];
+    els.stepCount.textContent = (state.step + 1) + ' / ' + n;
+    els.prev.disabled = state.step === 0;
+    els.next.disabled = state.step === n - 1;
+    $$('button', els.steps).forEach(function (b, i) { b.classList.toggle('is-active', i === state.step); });
+    els.caption.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = (state.step + 1) + '. ' + nd.name;
+    els.caption.appendChild(strong);
+    els.caption.appendChild(document.createTextNode(' — ' + nd.role));
+  }
+
+  function setStep(i) {
+    if (state.playing) pause();
+    var n = D.nodes.length;
+    var next = Math.max(0, Math.min(n - 1, i));
+    selectNode(D.nodes[next].id, true);
+    updateStepUI();
+  }
+
+  function hideDots() {
+    state.edges.forEach(function (edge) { edge.dot.style.opacity = '0'; });
+  }
+
+  function pause() {
+    state.playing = false;
+    els.play.textContent = 'Play';
+    els.play.setAttribute('aria-pressed', 'false');
+    hideDots();
+    updateStepUI();
+  }
+
+  function frame(ts) {
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = Math.min((ts - state.last) / 1000, 0.08);
+    state.last = ts;
+    state.t += dt * state.speed;
+    state.stepClock += dt * state.speed;
+    if (state.stepClock > 2.4) {
+      state.stepClock = 0;
+      var next = (state.step + 1) % D.nodes.length;
+      selectNode(D.nodes[next].id, true);
+      updateStepUI();
+    }
+    state.edges.forEach(function (edge, i) {
+      if (!edge.len) return;
+      var p = (state.t * 0.33 + i * 0.17) % 1;
+      var pt = edge.path.getPointAtLength(p * edge.len);
+      edge.dot.setAttribute('cx', pt.x.toFixed(1));
+      edge.dot.setAttribute('cy', pt.y.toFixed(1));
+      edge.dot.style.opacity = '1';
+    });
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function togglePlay() {
+    if (state.playing) { pause(); return; }
+    state.playing = true;
+    state.last = 0;
+    state.stepClock = 0;
+    els.play.textContent = 'Pause';
+    els.play.setAttribute('aria-pressed', 'true');
+    updateStepUI();
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function setupTour() {
+    els.steps.innerHTML = '';
+    D.nodes.forEach(function (nd, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = nd.name;
+      b.addEventListener('click', function () { setStep(i); });
+      li.appendChild(b);
+      els.steps.appendChild(li);
+    });
+    els.play.addEventListener('click', togglePlay);
+    els.prev.addEventListener('click', function () { setStep(state.step - 1); });
+    els.next.addEventListener('click', function () { setStep(state.step + 1); });
+    els.speed.addEventListener('input', function () {
+      state.speed = parseFloat(this.value) || 1;
+      els.speedVal.textContent = (state.speed === Math.floor(state.speed) ? state.speed.toFixed(0) : state.speed.toFixed(2).replace(/0$/, '')) + '×';
+    });
+    updateStepUI();
+  }
+
+  function markChapter() {
+    if (!D.chapterKey) return false;
+    try {
+      var prog = JSON.parse(localStorage.getItem('consica-progress') || '{}') || {};
+      if (!prog[D.chapterKey]) {
+        prog[D.chapterKey] = 1;
+        localStorage.setItem('consica-progress', JSON.stringify(prog));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateQuizUI() {
+    var total = D.quiz.length;
+    els.quizScore.textContent = state.correct + ' of ' + total + ' correct';
+    els.quizMeter.style.width = Math.round(state.answered / total * 100) + '%';
+    if (state.answered >= total) showQuizResult();
+  }
+
+  function showQuizResult() {
+    var total = D.quiz.length, allRight = state.correct === total;
+    var saved = markChapter();
+    els.result.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = allRight ? 'Challenge complete: ' + total + ' of ' + total : 'You scored ' + state.correct + ' of ' + total;
+    var p = document.createElement('p');
+    p.textContent = allRight
+      ? 'You explored the diagram and answered every question correctly.' + (saved ? ' This chapter is marked complete.' : '')
+      : 'Review the tour above, then try again to improve your score.' + (saved ? ' This chapter is marked complete.' : '');
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'ed-btn ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', resetQuiz);
+    acts.appendChild(retry);
+    els.result.appendChild(h);
+    els.result.appendChild(p);
+    els.result.appendChild(acts);
+    els.result.hidden = false;
+  }
+
+  function resetQuiz() {
+    state.answered = 0;
+    state.correct = 0;
+    els.result.hidden = true;
+    $$('.ed-q', els.quiz).forEach(function (qEl) {
+      qEl.classList.remove('is-locked');
+      $$('label', qEl).forEach(function (l) {
+        l.classList.remove('is-right', 'is-wrong');
+        var input = $('input', l);
+        if (input) input.disabled = false;
+      });
+      var why = $('.why', qEl);
+      if (why) { why.hidden = true; why.textContent = ''; }
+    });
+    updateQuizUI();
+  }
+
+  function setupQuiz() {
+    if (!D.quiz || !D.quiz.length) { els.quizWrap.hidden = true; return; }
+    els.quiz.innerHTML = '';
+    D.quiz.forEach(function (q, qi) {
+      var qEl = document.createElement('div');
+      qEl.className = 'ed-q';
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.id = 'ed-q-' + qi;
+      p.textContent = (qi + 1) + '. ' + q.q;
+      qEl.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-labelledby', p.id);
+      var labels = [];
+      q.opts.forEach(function (opt, oi) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'ed-q-' + qi;
+        input.value = String(oi);
+        var span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        input.addEventListener('change', function () {
+          if (qEl.classList.contains('is-locked')) return;
+          qEl.classList.add('is-locked');
+          labels.forEach(function (l, li) {
+            var inp = $('input', l);
+            if (inp) inp.disabled = true;
+            if (li === q.a) l.classList.add('is-right');
+            if (li === oi && oi !== q.a) l.classList.add('is-wrong');
+          });
+          var why = $('.why', qEl);
+          why.hidden = false;
+          why.textContent = (oi === q.a ? 'Correct. ' : 'Not quite. The answer is “' + q.opts[q.a] + '”. ') + (q.why || '');
+          state.answered += 1;
+          if (oi === q.a) state.correct += 1;
+          updateQuizUI();
+        });
+        labels.push(label);
+        opts.appendChild(label);
+      });
+      qEl.appendChild(opts);
+      var why = document.createElement('p');
+      why.className = 'why';
+      why.hidden = true;
+      qEl.appendChild(why);
+      els.quiz.appendChild(qEl);
+    });
+    updateQuizUI();
+  }
+
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem('consica-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+    }
+    return t;
+  }
+
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    els.theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    els.theme.setAttribute('title', t === 'dark' ? 'Light theme' : 'Dark theme');
+    if (save) { try { localStorage.setItem('consica-theme', t); } catch (e) {} }
+  }
+
+  function setup() {
+    els = {
+      svg: $('#diagram'), viewport: $('#viewport'), theme: $('#theme-toggle'),
+      play: $('#play'), prev: $('#prev'), next: $('#next'), stepCount: $('#step-count'),
+      speed: $('#speed'), speedVal: $('#speed-val'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'),
+      zoomReset: $('#zoom-reset'), zoomVal: $('#zoom-val'), caption: $('#caption'),
+      info: $('#info'), steps: $('#steps'), exploreCount: $('#explore-count'), exploreMeter: $('#explore-meter'),
+      quizWrap: $('#quiz-section'), quiz: $('#quiz'), quizScore: $('#quiz-score'), quizMeter: $('#quiz-meter'),
+      result: $('#quiz-result'), splash: $('#splash'), error: $('#error'), errorText: $('#error-text')
+    };
+    applyTheme(loadTheme(), false);
+    els.theme.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+    });
+    setupZoomPan();
+    buildDiagram();
+    setupTour();
+    setupQuiz();
+    selectNode(D.nodes[0].id, false);
+    updateStepUI();
+    els.splash.hidden = true;
+    if (reduceMotion) els.speed.value = '1';
+  }
+
+  function showError(e) {
+    if (els.splash) els.splash.hidden = true;
+    if (els.error) {
+      els.error.hidden = false;
+      els.errorText.textContent = 'The diagram could not start. Reload the page to try again.';
+    }
+    try { console.error('Diagram error:', e); } catch (err) {}
+  }
+
+  function init() {
+    try { setup(); } catch (e) { showError(e); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

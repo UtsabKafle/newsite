@@ -1,23 +1,548 @@
-(function(){'use strict';
-try{
-var D=[{"id":"apifetch","name":"API Fetch","cat":"Data","purpose":"Requests weather data from external meteorological services","howItWorks":"The app uses the fetch API to make GET requests to a weather service, passing latitude, longitude, and API key as query parameters.","why":"External weather data is the essential lifeblood of any weather application.","analogy":"Calling a weather hotline to get the latest local forecast and conditions.","funFact":"OpenWeatherMap serves over 500 million API calls every single day.","takeaway":"Always implement graceful error handling — weather services can and do go offline.","mistake":"Hardcoding API keys in client-side JavaScript exposes them to anyone viewing the page source."},{"id":"geoloc","name":"Geolocation","cat":"Input","purpose":"Detects the user’s current geographic position for localized weather","howItWorks":"The Geolocation API requests user permission, then returns latitude and longitude coordinates used to query weather data for that specific location.","why":"Automatic location detection provides instant, relevant weather data without manual input.","analogy":"GPS in a car navigation system telling the map exactly where you are located.","funFact":"The W3C Geolocation API specification was first published as a working draft in 2008.","takeaway":"Always ask for permission gracefully and provide a manual location entry fallback.","mistake":"Not handling the case where the user denies geolocation permission."},{"id":"display","name":"Weather Display","cat":"UI","purpose":"Shows current weather conditions with icons, temperature, and key metrics","howItWorks":"The main display prominently shows temperature, feels-like, humidity, wind speed, and a weather condition icon that updates with each API response.","why":"Weather data must be visually scannable at a glance for quick decision making.","analogy":"A car dashboard showing speed, fuel level, and engine temperature at a single glance.","funFact":"The first set of standardized weather icons was designed for the Apple Macintosh in 1984.","takeaway":"Temperature is the primary metric and should be the most visually prominent element.","mistake":"Overwhelming users with too many metrics and data points at the same time."},{"id":"forecast","name":"Forecast Cards","cat":"UI","purpose":"Multi-day weather forecast displayed in a card layout","howItWorks":"Each forecast card displays the day name, date, weather icon, high and low temperatures, and precipitation probability in a compact card format.","why":"Enables users to plan ahead by understanding future weather conditions.","analogy":"Checking next week’s weather before planning outdoor activities or travel.","funFact":"The first 7-day weather forecast was introduced by meteorologists in 1985.","takeaway":"Forecast data empowers users to make informed decisions about future activities.","mistake":"Not indicating the confidence level or uncertainty range of extended forecasts."},{"id":"alerts","name":"Weather Alerts","cat":"Safety","purpose":"Severe weather warnings with color-coded severity levels","howItWorks":"The app checks for active weather alerts from government services and displays them with severity color coding from advisory (yellow) to watch (orange) to warning (red).","why":"Timely weather warnings can save lives and protect property from damage.","analogy":"A smoke detector that alerts you to danger before a fire has time to spread.","funFact":"NOAA’s Weather Radio network has been broadcasting continuous weather information since the 1950s.","takeaway":"Alert severity colors must be unambiguous and universally understood — red means danger.","mistake":"Not refreshing alert data frequently enough during rapidly evolving severe weather events."},{"id":"history","name":"Weather History","cat":"Analytics","purpose":"Past weather data, trends, and record comparisons for pattern analysis","howItWorks":"Historical weather data is stored locally or fetched from archives. Charts visualize temperature trends, rainfall totals, and comparisons to historical averages.","why":"Understanding past weather patterns helps predict and prepare for future conditions.","analogy":"A personal yearbook showing what the weather was like on this date in previous years.","funFact":"The highest temperature recorded on Earth was 134°F (56.7°C) in Death Valley, 1913.","takeaway":"Historical context makes current weather data more meaningful and actionable.","mistake":"Comparing local weather data directly to global averages without proper regional context."}],C=[{"q":"What HTTP method does a weather app use to request API data?","o":["POST to submit data","PUT to update data","GET to retrieve data","DELETE to remove data"],"a":2},{"q":"What must happen before using the Geolocation API?","o":["Make a test API call","Ask for user permission","Load a map component","Calculate rough coordinates"],"a":1},{"q":"What should a weather app do if the user denies location permission?","o":["Show an error and stop","Provide a manual city search","Use a default location silently","Close the application"],"a":1},{"q":"Which metric should be most prominent on a weather display?","o":["Humidity percentage","Wind speed","Temperature reading","Ultraviolet index"],"a":2},{"q":"What does a red weather warning typically indicate?","o":["Inconvenient conditions","Potentially dangerous conditions","Severe danger imminent","No action needed"],"a":2},{"q":"Which agency operates the US Weather Radio network?","o":["FEMA","NOAA National Weather Service","NASA","USGS"],"a":1}],SP=1,AN=null,th=localStorage.getItem('consica-theme')||'dark',RID=null,ft=0,pts=[],res={};
-document.documentElement.setAttribute('data-theme',th);
-var sk=document.getElementById('skeleton'),mc=document.getElementById('main-content');
-setTimeout(function(){sk.hidden=true;mc.removeAttribute('hidden')},600);
-document.getElementById('theme-toggle').addEventListener('click',function(){th=th==='light'?'dark':'light';localStorage.setItem('consica-theme',th);document.documentElement.setAttribute('data-theme',th);this.textContent=th==='light'?'\uD83C\uDF19':'\uD83C\uDF13'});
-document.getElementById('theme-toggle').textContent=th==='light'?'\uD83C\uDF19':'\uD83C\uDF13';
-document.getElementById('speed-slider').addEventListener('input',function(){SP=parseFloat(this.value)});
-document.querySelectorAll('.node-btn').forEach(function(b){b.addEventListener('click',function(){var id=this.getAttribute('data-node');AN=id;document.querySelectorAll('.node-btn').forEach(function(x){x.setAttribute('aria-selected',x.getAttribute('data-node')===id?'true':'false')});var n=D.find(function(x){return x.id===id});if(!n)return;var p=document.getElementById('info-panel');p.innerHTML='<div class="info-title" style="color:var(--accent)">'+n.name+'</div><div class="info-section"><div class="info-section-label">Purpose</div><div class="info-section-text">'+n.purpose+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">How It Works</div><div class="info-section-text">'+n.howItWorks+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Why It Matters</div><div class="info-section-text">'+n.why+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Analogy</div><div class="info-section-text">'+n.analogy+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Fun Fact</div><div class="info-section-text">'+n.funFact+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Takeaway</div><div class="info-section-text">'+n.takeaway+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Mistake</div><div class="info-section-text">'+n.mistake+'</div></div>';p.scrollTop=0})});
-var svg=document.getElementById('diagram-svg');
-function initPts(){if(!svg)return;for(var i=0;i<12;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(1+Math.random()*2).toString());c.setAttribute('fill','var(--accent)');c.setAttribute('opacity','0.25');svg.appendChild(c);pts.push({x:40+Math.random()*700,y:40+Math.random()*380,vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*2,el:c})}}
-function anim(t){ft+=0.02*SP;if(svg){var ln=svg.querySelectorAll('line,polyline');ln.forEach(function(l,i){var s=l.getAttribute('stroke')||'';if(s.includes('border')||s.includes('--pal'))return;try{l.setAttribute('stroke-opacity',0.2+0.8*((Math.sin(ft+i*0.7)+1)/2))}catch(e){}})}
-pts.forEach(function(p){p.x+=p.vx*SP;p.y+=p.vy*SP;if(p.x>780||p.x<20){p.vx*=-1}if(p.y>440||p.y<20){p.vy*=-1}if(p.el){p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y)}});
-RID=requestAnimationFrame(anim)}
-initPts();RID=requestAnimationFrame(anim);
-var cc=document.getElementById('challenge-container');
-if(cc){var h='';C.forEach(function(c,i){h+='<div class="challenge-question" data-q="'+i+'"><div class="challenge-q-text">'+(i+1)+'. '+c.q+'</div><div class="challenge-options">';c.o.forEach(function(o,j){h+='<label class="challenge-option" data-q="'+i+'" data-a="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+o+'</span></label>'});h+='</div></div>'});cc.innerHTML=h;cc.querySelectorAll('.challenge-option').forEach(function(l){l.addEventListener('click',function(){var qi=this.getAttribute('data-q'),ai=this.getAttribute('data-a');this.closest('.challenge-question').querySelectorAll('.challenge-option').forEach(function(o){o.classList.remove('selected')});this.classList.add('selected');var r=this.querySelector('input[type=radio]');if(r)r.checked=true;res[qi]=parseInt(ai)})})}
-document.getElementById('submit-challenge').addEventListener('click',function(){var total=C.length,correct=0;var con=document.getElementById('challenge-container');C.forEach(function(c,i){var qe=con.querySelector('[data-q="'+i+'"]');qe.querySelectorAll('.challenge-option').forEach(function(o){var a=parseInt(o.getAttribute('data-a'));o.classList.remove('correct','incorrect');if(a===c.a)o.classList.add('correct');else if(res[i]!==undefined&&res[i]===a)o.classList.add('incorrect')})});for(var i=0;i<total;i++){if(res[i]!==undefined&&res[i]===C[i].a)correct++}var ov=document.getElementById('completion-overlay');document.getElementById('completion-score').textContent=correct+'/'+total;var msgs=['Keep learning! Try exploring each node for more details.','Good effort! Review the nodes to strengthen your knowledge.','Great job! A solid understanding of the material.','Perfect score! You mastered this topic!'];document.getElementById('completion-msg').textContent=correct===total?msgs[3]:correct>=total*0.7?msgs[2]:correct>=total*0.5?msgs[1]:msgs[0];ov.removeAttribute('hidden')});
-document.getElementById('completion-close').addEventListener('click',function(){document.getElementById('completion-overlay').hidden=true});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){var ov=document.getElementById('completion-overlay');if(!ov.hidden)ov.hidden=true}});
-}catch(e){document.getElementById('error-msg').textContent=e.message||'Fatal error';document.getElementById('error-boundary').removeAttribute('hidden')}
+(function () {
+  'use strict';
+  var D = {"slug":"diagram-05-operating-system-pro","title":"Operating System Project","desc":"See how an operating system manages processes, CPU time, memory, files and devices.","chapterKey":"m10c5","layout":"hub","nodes":[{"id":"os","name":"Operating System","role":"Manages hardware and runs programs","how":"The OS sits between applications and hardware and shares resources fairly.","analogy":"A school timetable manager coordinating classrooms and teachers.","fact":"The kernel is the core part that talks to hardware.","mistake":"Without an OS every program would need to drive hardware itself."},{"id":"process","name":"Process Manager","role":"Starts, pauses and stops programs","how":"The OS creates processes, tracks their states and cleans up when they finish.","analogy":"A receptionist assigning rooms to classes.","fact":"A process includes memory, registers and open files.","mistake":"Zombie processes remain in the table until the parent collects their status."},{"id":"sched","name":"CPU Scheduler","role":"Shares CPU time between runnable processes","how":"The scheduler rapidly switches which process uses the CPU to keep things responsive.","analogy":"A teacher rotating attention between groups.","fact":"Context switching saves and restores process state.","mistake":"Too many runnable processes can make a system sluggish."},{"id":"memory","name":"Memory Manager","role":"Allocates and protects RAM","how":"It gives each process its own memory space and maps virtual addresses to physical RAM.","analogy":"An usher showing each group to its own seats.","fact":"Virtual memory lets programs use more memory than physical RAM.","mistake":"A program running out of memory may be slowed or terminated."},{"id":"files","name":"File System","role":"Organises data into files and folders","how":"The file system tracks where blocks of a file are stored on disk.","analogy":"A library catalogue and shelf system.","fact":"Permissions decide who can read or write each file.","mistake":"Deleting a file removes its catalogue entry, not always the bytes immediately."},{"id":"drivers","name":"Device Drivers","role":"Translate OS commands for hardware","how":"Small programs let the kernel control printers, keyboards, graphics and network cards.","analogy":"A translator between a manager and specialist staff.","fact":"Hardware usually needs the right driver to work well.","mistake":"A missing or outdated driver can stop a device working."}],"conns":[["os","process"],["os","sched"],["os","memory"],["os","files"],["os","drivers"]],"quiz":[{"q":"What does a process contain?","opts":["Memory, registers, open files and execution state","Only a file name","Only a keyboard layout","A physical CPU chip"],"a":0,"why":"A process is a running program with its own memory, registers and resources."},{"q":"Why does the OS switch between processes?","opts":["To share CPU time and keep the system responsive","To delete their memory","To slow down the computer","To avoid using the file system"],"a":0,"why":"Scheduling gives runnable processes turns on the CPU so several can progress."},{"q":"What does virtual memory allow?","opts":["Programs to use more memory than physical RAM","Programs to ignore the OS","Files to delete themselves","Drivers to run without hardware"],"a":0,"why":"Virtual memory maps addresses to disk-backed storage when RAM is full."},{"q":"What is the job of a device driver?","opts":["Let the operating system control a hardware device","Replace the file system","Store user passwords","Draw the taskbar"],"a":0,"why":"Drivers translate general OS commands into device-specific operations."}]};
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var state = {
+    playing: false, speed: 1, t: 0, step: 0, selected: null,
+    explored: {}, answered: 0, correct: 0,
+    zoom: 1, panX: 0, panY: 0,
+    pos: {}, edges: [], words: [], raf: 0, last: 0, stepClock: 0,
+    suppressClick: false
+  };
+  var els = {};
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+
+  function wrapText(str, max, maxLines) {
+    str = String(str || '').replace(/\s+/g, ' ').trim();
+    if (!str) return [];
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length > max) {
+        if (cur) { lines.push(cur); cur = ''; }
+        while (w.length > max) { lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+        cur = w;
+        continue;
+      }
+      if (!cur) cur = w;
+      else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.length >= max ? last.slice(0, max - 2) + '…' : last + '…';
+    }
+    return lines;
+  }
+
+  function isChain(nodes, conns) {
+    if (!conns || conns.length !== nodes.length - 1) return false;
+    for (var i = 0; i < conns.length; i++) {
+      if (conns[i][0] !== nodes[i].id || conns[i][1] !== nodes[i + 1].id) return false;
+    }
+    return true;
+  }
+
+  function computePositions() {
+    var nodes = D.nodes, conns = D.conns || [], pos = {}, kind = D.layout || '';
+    if (!kind) {
+      if (isChain(nodes, conns)) kind = nodes.length > 5 ? 'grid' : 'flow';
+      else if (nodes.length > 5) kind = 'grid';
+      else {
+        var out = {};
+        conns.forEach(function (c) { out[c[0]] = (out[c[0]] || 0) + 1; });
+        var maxOut = 0;
+        Object.keys(out).forEach(function (k) { if (out[k] > maxOut) maxOut = out[k]; });
+        kind = maxOut >= Math.max(2, nodes.length - 2) ? 'hub' : 'flow';
+      }
+    }
+    var w = 170, h = 86, n = nodes.length;
+    if (kind === 'hub' && n >= 4) {
+      pos[nodes[0].id] = { x: 500, y: 280, w: 190, h: 94, index: 0 };
+      var rest = nodes.slice(1), rx = 330, ry = 165;
+      rest.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / rest.length;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * rx, y: 280 + Math.sin(ang) * ry, w: w, h: h, index: i + 1 };
+      });
+    } else if (kind === 'cycle' && n >= 3) {
+      nodes.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * 330, y: 280 + Math.sin(ang) * 160, w: w, h: h, index: i };
+      });
+    } else if ((kind === 'grid' || n > 5) && n >= 4) {
+      var cols = n <= 4 ? 2 : Math.ceil(n / 2);
+      var row1 = nodes.slice(0, cols), row2 = nodes.slice(cols);
+      function rowXs(count, snakeRightToLeft) {
+        var xs = [], margin = 150, span = 700;
+        if (count === 1) return [500];
+        for (var j = 0; j < count; j++) xs.push(margin + j * span / (count - 1));
+        if (snakeRightToLeft) xs.reverse();
+        return xs;
+      }
+      var xs1 = rowXs(row1.length, false), xs2 = rowXs(row2.length, true);
+      row1.forEach(function (nd, i) { pos[nd.id] = { x: xs1[i], y: 170, w: w, h: h, index: i }; });
+      row2.forEach(function (nd, i) { pos[nd.id] = { x: xs2[i], y: 390, w: w, h: h, index: cols + i }; });
+    } else {
+      var spacing = n <= 4 ? 245 : 198;
+      nodes.forEach(function (nd, i) {
+        pos[nd.id] = { x: 500 + (i - (n - 1) / 2) * spacing, y: 280, w: w, h: h, index: i };
+      });
+    }
+    return pos;
+  }
+
+  function boundaryPoint(from, to) {
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var hw = from.w / 2 + 4, hh = from.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 0.0001);
+    return { x: from.x + dx * scale, y: from.y + dy * scale };
+  }
+
+  function edgePath(a, b) {
+    var s = boundaryPoint(a, b), e = boundaryPoint(b, a);
+    var dx = e.x - s.x, dy = e.y - s.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (s.x + e.x) / 2, my = (s.y + e.y) / 2;
+    var bend = Math.min(46, len * 0.16);
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    return 'M' + s.x.toFixed(1) + ',' + s.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1);
+  }
+
+  function buildDiagram() {
+    var vp = els.viewport;
+    while (vp.firstChild) vp.removeChild(vp.firstChild);
+    state.pos = computePositions();
+    state.edges = [];
+    var conns = D.conns && D.conns.length ? D.conns : D.nodes.slice(1).map(function (n, i) { return [D.nodes[i].id, n.id]; });
+    conns.forEach(function (pair) {
+      var a = state.pos[pair[0]], b = state.pos[pair[1]];
+      if (!a || !b) return;
+      var path = svgEl('path', { d: edgePath(a, b), class: 'ed-edge', 'marker-end': 'url(#ed-arrow)' });
+      vp.appendChild(path);
+      var dot = svgEl('circle', { r: 4.5, class: 'ed-dot', cx: 0, cy: 0 });
+      vp.appendChild(dot);
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      state.edges.push({ from: pair[0], to: pair[1], path: path, dot: dot, len: len });
+    });
+    D.nodes.forEach(function (nd, i) {
+      var p = state.pos[nd.id];
+      if (!p) return;
+      var g = svgEl('g', { class: 'ed-node', 'data-id': nd.id, tabindex: '0', role: 'button', 'aria-label': nd.name + ': ' + nd.role });
+      g.appendChild(svgEl('rect', { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 16 }));
+      var bx = p.x - p.w / 2 + 23;
+      g.appendChild(svgEl('circle', { cx: bx, cy: p.y, r: 12, class: 'ed-badge-bg' }));
+      var num = svgEl('text', { x: bx, y: p.y + 4, 'text-anchor': 'middle', 'font-size': '11', class: 'ed-badge-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      var tx = p.x - p.w / 2 + 42;
+      var nameLines = wrapText(nd.name, 15, 2);
+      var roleLines = wrapText(nd.role, 22, 2);
+      var lhName = 17, lhRole = 13.5;
+      var total = nameLines.length * lhName + (roleLines.length ? 4 + roleLines.length * lhRole : 0);
+      var startY = p.y - total / 2 + 12.5;
+      var nameEl = svgEl('text', { x: tx, 'text-anchor': 'start', class: 'ed-name', 'font-size': '14' });
+      nameLines.forEach(function (line, li) {
+        var ts = svgEl('tspan', { x: tx, y: startY + li * lhName });
+        ts.textContent = line;
+        nameEl.appendChild(ts);
+      });
+      g.appendChild(nameEl);
+      roleLines.forEach(function (line, li) {
+        var rt = svgEl('text', { x: tx, y: startY + nameLines.length * lhName + 2 + li * lhRole, 'text-anchor': 'start', class: 'ed-role', 'font-size': '10.5' });
+        rt.textContent = line;
+        g.appendChild(rt);
+      });
+      g.addEventListener('click', function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        selectNode(nd.id, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(nd.id, false); }
+      });
+      vp.appendChild(g);
+    });
+    applyView();
+  }
+
+  function applyView() {
+    var cx = 500, cy = 280;
+    els.viewport.setAttribute('transform', 'translate(' + (cx + state.panX).toFixed(1) + ' ' + (cy + state.panY).toFixed(1) + ') scale(' + state.zoom.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    els.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+  }
+
+  function zoomAt(factor, mx, my) {
+    var nz = Math.max(0.6, Math.min(2.6, state.zoom * factor));
+    if (Math.abs(nz - state.zoom) < 0.001) return;
+    var cx = 500, cy = 280, ratio = nz / state.zoom;
+    state.panX = (mx - cx) - (mx - cx - state.panX) * ratio;
+    state.panY = (my - cy) - (my - cy - state.panY) * ratio;
+    state.zoom = nz;
+    applyView();
+  }
+
+  function setupZoomPan() {
+    els.zoomIn.addEventListener('click', function () { zoomAt(1.22, 500, 280); });
+    els.zoomOut.addEventListener('click', function () { zoomAt(0.82, 500, 280); });
+    els.zoomReset.addEventListener('click', function () { state.zoom = 1; state.panX = 0; state.panY = 0; applyView(); });
+    els.svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = els.svg.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) / rect.width * 1000;
+      var my = (e.clientY - rect.top) / rect.height * 560;
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, mx, my);
+    }, { passive: false });
+    var drag = null;
+    els.svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.ed-node')) return;
+      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+      els.svg.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var rect = els.svg.getBoundingClientRect();
+      state.panX = drag.panX + (e.clientX - drag.x) * (1000 / rect.width);
+      state.panY = drag.panY + (e.clientY - drag.y) * (560 / rect.height);
+      applyView();
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      els.svg.classList.remove('is-dragging');
+    });
+  }
+
+  function renderInfo(nd) {
+    var box = els.info;
+    box.innerHTML = '';
+    var h = document.createElement('h2');
+    h.textContent = nd.name;
+    box.appendChild(h);
+    if (nd.role) {
+      var role = document.createElement('p');
+      role.className = 'ed-role';
+      role.textContent = nd.role;
+      box.appendChild(role);
+    }
+    var rows = [
+      ['How it works', nd.how],
+      ['Analogy', nd.analogy],
+      ['Did you know', nd.fact],
+      ['Common mistake', nd.mistake]
+    ].filter(function (r) { return r[1] && String(r[1]).trim(); });
+    if (!rows.length) return;
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) {
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    box.appendChild(dl);
+  }
+
+  function updateExplore() {
+    var n = D.nodes.length;
+    var ex = Object.keys(state.explored).filter(function (k) { return state.explored[k]; }).length;
+    els.exploreCount.textContent = 'Explored ' + ex + ' of ' + n + ' parts';
+    els.exploreMeter.style.width = Math.round(ex / n * 100) + '%';
+  }
+
+  function selectNode(id, fromStep) {
+    var idx = -1;
+    D.nodes.forEach(function (n, i) { if (n.id === id) idx = i; });
+    if (idx < 0) return;
+    state.selected = id;
+    state.step = idx;
+    state.explored[id] = true;
+    state.stepClock = 0;
+    $$('.ed-node', els.viewport).forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-id') === id);
+    });
+    state.edges.forEach(function (edge) {
+      edge.path.classList.toggle('is-hot', edge.from === id || edge.to === id);
+    });
+    renderInfo(D.nodes[idx]);
+    updateExplore();
+    if (!fromStep) updateStepUI();
+  }
+
+  function updateStepUI() {
+    var n = D.nodes.length, nd = D.nodes[state.step];
+    els.stepCount.textContent = (state.step + 1) + ' / ' + n;
+    els.prev.disabled = state.step === 0;
+    els.next.disabled = state.step === n - 1;
+    $$('button', els.steps).forEach(function (b, i) { b.classList.toggle('is-active', i === state.step); });
+    els.caption.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = (state.step + 1) + '. ' + nd.name;
+    els.caption.appendChild(strong);
+    els.caption.appendChild(document.createTextNode(' — ' + nd.role));
+  }
+
+  function setStep(i) {
+    if (state.playing) pause();
+    var n = D.nodes.length;
+    var next = Math.max(0, Math.min(n - 1, i));
+    selectNode(D.nodes[next].id, true);
+    updateStepUI();
+  }
+
+  function hideDots() {
+    state.edges.forEach(function (edge) { edge.dot.style.opacity = '0'; });
+  }
+
+  function pause() {
+    state.playing = false;
+    els.play.textContent = 'Play';
+    els.play.setAttribute('aria-pressed', 'false');
+    hideDots();
+    updateStepUI();
+  }
+
+  function frame(ts) {
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = Math.min((ts - state.last) / 1000, 0.08);
+    state.last = ts;
+    state.t += dt * state.speed;
+    state.stepClock += dt * state.speed;
+    if (state.stepClock > 2.4) {
+      state.stepClock = 0;
+      var next = (state.step + 1) % D.nodes.length;
+      selectNode(D.nodes[next].id, true);
+      updateStepUI();
+    }
+    state.edges.forEach(function (edge, i) {
+      if (!edge.len) return;
+      var p = (state.t * 0.33 + i * 0.17) % 1;
+      var pt = edge.path.getPointAtLength(p * edge.len);
+      edge.dot.setAttribute('cx', pt.x.toFixed(1));
+      edge.dot.setAttribute('cy', pt.y.toFixed(1));
+      edge.dot.style.opacity = '1';
+    });
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function togglePlay() {
+    if (state.playing) { pause(); return; }
+    state.playing = true;
+    state.last = 0;
+    state.stepClock = 0;
+    els.play.textContent = 'Pause';
+    els.play.setAttribute('aria-pressed', 'true');
+    updateStepUI();
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function setupTour() {
+    els.steps.innerHTML = '';
+    D.nodes.forEach(function (nd, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = nd.name;
+      b.addEventListener('click', function () { setStep(i); });
+      li.appendChild(b);
+      els.steps.appendChild(li);
+    });
+    els.play.addEventListener('click', togglePlay);
+    els.prev.addEventListener('click', function () { setStep(state.step - 1); });
+    els.next.addEventListener('click', function () { setStep(state.step + 1); });
+    els.speed.addEventListener('input', function () {
+      state.speed = parseFloat(this.value) || 1;
+      els.speedVal.textContent = (state.speed === Math.floor(state.speed) ? state.speed.toFixed(0) : state.speed.toFixed(2).replace(/0$/, '')) + '×';
+    });
+    updateStepUI();
+  }
+
+  function markChapter() {
+    if (!D.chapterKey) return false;
+    try {
+      var prog = JSON.parse(localStorage.getItem('consica-progress') || '{}') || {};
+      if (!prog[D.chapterKey]) {
+        prog[D.chapterKey] = 1;
+        localStorage.setItem('consica-progress', JSON.stringify(prog));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateQuizUI() {
+    var total = D.quiz.length;
+    els.quizScore.textContent = state.correct + ' of ' + total + ' correct';
+    els.quizMeter.style.width = Math.round(state.answered / total * 100) + '%';
+    if (state.answered >= total) showQuizResult();
+  }
+
+  function showQuizResult() {
+    var total = D.quiz.length, allRight = state.correct === total;
+    var saved = markChapter();
+    els.result.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = allRight ? 'Challenge complete: ' + total + ' of ' + total : 'You scored ' + state.correct + ' of ' + total;
+    var p = document.createElement('p');
+    p.textContent = allRight
+      ? 'You explored the diagram and answered every question correctly.' + (saved ? ' This chapter is marked complete.' : '')
+      : 'Review the tour above, then try again to improve your score.' + (saved ? ' This chapter is marked complete.' : '');
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'ed-btn ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', resetQuiz);
+    acts.appendChild(retry);
+    els.result.appendChild(h);
+    els.result.appendChild(p);
+    els.result.appendChild(acts);
+    els.result.hidden = false;
+  }
+
+  function resetQuiz() {
+    state.answered = 0;
+    state.correct = 0;
+    els.result.hidden = true;
+    $$('.ed-q', els.quiz).forEach(function (qEl) {
+      qEl.classList.remove('is-locked');
+      $$('label', qEl).forEach(function (l) {
+        l.classList.remove('is-right', 'is-wrong');
+        var input = $('input', l);
+        if (input) input.disabled = false;
+      });
+      var why = $('.why', qEl);
+      if (why) { why.hidden = true; why.textContent = ''; }
+    });
+    updateQuizUI();
+  }
+
+  function setupQuiz() {
+    if (!D.quiz || !D.quiz.length) { els.quizWrap.hidden = true; return; }
+    els.quiz.innerHTML = '';
+    D.quiz.forEach(function (q, qi) {
+      var qEl = document.createElement('div');
+      qEl.className = 'ed-q';
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.id = 'ed-q-' + qi;
+      p.textContent = (qi + 1) + '. ' + q.q;
+      qEl.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-labelledby', p.id);
+      var labels = [];
+      q.opts.forEach(function (opt, oi) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'ed-q-' + qi;
+        input.value = String(oi);
+        var span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        input.addEventListener('change', function () {
+          if (qEl.classList.contains('is-locked')) return;
+          qEl.classList.add('is-locked');
+          labels.forEach(function (l, li) {
+            var inp = $('input', l);
+            if (inp) inp.disabled = true;
+            if (li === q.a) l.classList.add('is-right');
+            if (li === oi && oi !== q.a) l.classList.add('is-wrong');
+          });
+          var why = $('.why', qEl);
+          why.hidden = false;
+          why.textContent = (oi === q.a ? 'Correct. ' : 'Not quite. The answer is “' + q.opts[q.a] + '”. ') + (q.why || '');
+          state.answered += 1;
+          if (oi === q.a) state.correct += 1;
+          updateQuizUI();
+        });
+        labels.push(label);
+        opts.appendChild(label);
+      });
+      qEl.appendChild(opts);
+      var why = document.createElement('p');
+      why.className = 'why';
+      why.hidden = true;
+      qEl.appendChild(why);
+      els.quiz.appendChild(qEl);
+    });
+    updateQuizUI();
+  }
+
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem('consica-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+    }
+    return t;
+  }
+
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    els.theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    els.theme.setAttribute('title', t === 'dark' ? 'Light theme' : 'Dark theme');
+    if (save) { try { localStorage.setItem('consica-theme', t); } catch (e) {} }
+  }
+
+  function setup() {
+    els = {
+      svg: $('#diagram'), viewport: $('#viewport'), theme: $('#theme-toggle'),
+      play: $('#play'), prev: $('#prev'), next: $('#next'), stepCount: $('#step-count'),
+      speed: $('#speed'), speedVal: $('#speed-val'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'),
+      zoomReset: $('#zoom-reset'), zoomVal: $('#zoom-val'), caption: $('#caption'),
+      info: $('#info'), steps: $('#steps'), exploreCount: $('#explore-count'), exploreMeter: $('#explore-meter'),
+      quizWrap: $('#quiz-section'), quiz: $('#quiz'), quizScore: $('#quiz-score'), quizMeter: $('#quiz-meter'),
+      result: $('#quiz-result'), splash: $('#splash'), error: $('#error'), errorText: $('#error-text')
+    };
+    applyTheme(loadTheme(), false);
+    els.theme.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+    });
+    setupZoomPan();
+    buildDiagram();
+    setupTour();
+    setupQuiz();
+    selectNode(D.nodes[0].id, false);
+    updateStepUI();
+    els.splash.hidden = true;
+    if (reduceMotion) els.speed.value = '1';
+  }
+
+  function showError(e) {
+    if (els.splash) els.splash.hidden = true;
+    if (els.error) {
+      els.error.hidden = false;
+      els.errorText.textContent = 'The diagram could not start. Reload the page to try again.';
+    }
+    try { console.error('Diagram error:', e); } catch (err) {}
+  }
+
+  function init() {
+    try { setup(); } catch (e) { showError(e); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

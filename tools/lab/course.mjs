@@ -131,6 +131,15 @@ export function chapterPage(m, c, src) {
   const style = keepStyle((src.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1]);
   const prev = m.chapters[c.n - 2], next = m.chapters[c.n];
   const nextMod = COURSE[m.n], kc = secs.find((x) => x.id === 'knowledge-check'), art = MODULE_ART['explorer-pack'][m.n - 1];
+  // Re-rendering an already rendered page must not wrap Teacher Notes again:
+  // strip any outer <details> layers a previous run added before re-wrapping.
+  const unwrapTeacherNotes = (inner) => {
+    let s = inner.trim();
+    while (/^<details[^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>/.test(s) && /<\/details>\s*$/.test(s)) {
+      s = s.replace(/^<details[^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>/, '').replace(/<\/details>\s*$/, '').trim();
+    }
+    return s;
+  };
   const html = `<header class="wrap ch-top">
   <div>${crumbs([['Explorer Pack', `${root}products/courses/explorer-pack.html`], [esc(m.title), m.file], [`Chapter ${c.n} of ${m.chapters.length}`]])}
     <h1>${esc(c.title)}</h1><p>${esc(c.sub)}</p>
@@ -145,7 +154,7 @@ export function chapterPage(m, c, src) {
   </aside>
   <article class="ch-body" data-chapter="m${m.n}c${c.n}">
 ${secs.map((x) => x.id === 'teacher-notes'
-    ? `<section class="ch-sec ch-tn" id="${x.id}"><details><summary>Teacher notes ${icon('chevron')}</summary>${x.inner}</details></section>`
+    ? `<section class="ch-sec ch-tn" id="${x.id}"><details><summary>Teacher notes ${icon('chevron')}</summary>${unwrapTeacherNotes(x.inner)}</details></section>`
     : `<section class="ch-sec" id="${x.id}">${x.inner}</section>`).join('\n')}
 ${pager(prev ? [prev.file, prev.short || prev.title, 'Previous'] : [m.file, m.title, 'Module'], next ? [next.file, next.short || next.title, 'Next'] : nextMod ? [`../${nextMod.dir}/${nextMod.file}`, nextMod.title, 'Next module'] : [`${root}products/courses/builder-pack.html`, 'Builder Pack', 'Next pack'], ` data-complete="m${m.n}c${c.n}"`)}
   </article>

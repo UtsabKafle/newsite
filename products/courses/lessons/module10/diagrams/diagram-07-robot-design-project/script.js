@@ -1,23 +1,548 @@
-(function(){'use strict';
-try{
-var D=[{"id":"products","name":"Product Catalog","cat":"Store","purpose":"Browseable inventory with search, filter, and category navigation","howItWorks":"Products are stored with name, description, price, images, stock count, and category. The catalog supports pagination, search, and faceted filtering.","why":"The product catalog is the storefront that converts browsers into buyers.","analogy":"A physical retail store with organized aisles, shelves, and product displays.","funFact":"Amazon started as an online bookstore in 1994, selling books from Jeff Bezos’ garage.","takeaway":"High-quality product images and descriptions directly impact conversion rates.","mistake":"Not having proper inventory tracking, leading to overselling out-of-stock items."},{"id":"cart","name":"Shopping Cart","cat":"Checkout","purpose":"Temporary storage for items selected for purchase","howItWorks":"Users add products to cart with desired quantity. The cart persists across sessions, shows subtotal, tax, and total, and syncs across logged-in devices.","why":"The cart is the bridge between browsing products and completing a purchase.","analogy":"A physical shopping basket you carry through the store collecting items.","funFact":"The shopping cart metaphor was introduced by e-commerce pioneer WebVan in 1996.","takeaway":"Cart persistence prevents losing selected items if the user navigates away.","mistake":"Not showing the cart total prominently, causing surprise at checkout."},{"id":"checkout","name":"Checkout Flow","cat":"Purchase","purpose":"Multi-step process for shipping, payment, and order confirmation","howItWorks":"The checkout flow collects shipping address, payment information, and order review in clear steps with progress indicators and validation at each stage.","why":"A smooth checkout experience directly determines whether a sale is completed or abandoned.","analogy":"The checkout counter at a grocery store where you pay and receive your receipt.","funFact":"The average cart abandonment rate across e-commerce is nearly 70%.","takeaway":"Fewer form fields and guest checkout options significantly reduce abandonment.","mistake":"Requiring account creation before allowing checkout drives customers away."},{"id":"payment","name":"Payment Gateway","cat":"Finance","purpose":"Secure processing of credit card and digital wallet transactions","howItWorks":"The payment gateway encrypts sensitive card data and communicates with payment processors to authorize and capture funds without exposing details to the store.","why":"Secure, reliable payment processing is essential for customer trust and business operations.","analogy":"A secure vault where money is counted, verified, and deposited safely.","funFact":"PayPal was founded in 1998 and acquired by eBay for $1.5 billion in 2002.","takeaway":"PCI compliance is legally required for any business processing credit card payments.","mistake":"Storing full credit card numbers in your database creates massive security liability."},{"id":"orders","name":"Order Management","cat":"Admin","purpose":"Track, fulfill, manage, and update customer orders","howItWorks":"Orders are created after successful payment with status tracking: confirmed, processing, shipped, delivered. The admin panel allows status updates and customer communication.","why":"Order management ensures customers receive what they ordered when they expect it.","analogy":"A shipping department with packages organized by destination and delivery date.","funFact":"The first online purchase was a Sting CD sold through USENET in 1994.","takeaway":"Transparent order tracking significantly reduces customer support inquiries.","mistake":"Not sending order confirmation and shipping notification emails to customers."},{"id":"reviews","name":"Reviews and Ratings","cat":"Social","purpose":"Customer feedback with star ratings and written reviews","howItWorks":"Verified purchasers can leave star ratings and written reviews with photos. Reviews are displayed on product pages with sorting by most helpful, recent, or highest rated.","why":"Social proof from other customers heavily influences purchasing decisions.","analogy":"Asking friends for restaurant recommendations before making a reservation.","funFact":"Amazon customer reviews were introduced in 1995 and are considered key to its success.","takeaway":"Displaying reviews prominently builds trust and increases conversion rates.","mistake":"Deleting negative reviews removes credibility — both positive and negative feedback build trust."}],C=[{"q":"What was the first product category sold by Amazon?","o":["Electronics","Books","Clothing","Toys"],"a":1},{"q":"What is the approximate average cart abandonment rate?","o":["30%","50%","70%","90%"],"a":2},{"q":"What security requirement applies to all online stores?","o":["GDPR","PCI DSS compliance","HIPAA","SOC 2"],"a":1},{"q":"What Amazon feature introduced in 1995 is still key today?","o":["One-click checkout","Customer reviews","Prime shipping","Alexa"],"a":1},{"q":"What was the first item ever purchased online?","o":["A book","A Sting CD","A computer","A pizza"],"a":1},{"q":"What significantly reduces cart abandonment during checkout?","o":["More form fields","Guest checkout option","Account creation required","Email verification"],"a":1}],SP=1,AN=null,th=localStorage.getItem('consica-theme')||'dark',RID=null,ft=0,pts=[],res={};
-document.documentElement.setAttribute('data-theme',th);
-var sk=document.getElementById('skeleton'),mc=document.getElementById('main-content');
-setTimeout(function(){sk.hidden=true;mc.removeAttribute('hidden')},600);
-document.getElementById('theme-toggle').addEventListener('click',function(){th=th==='light'?'dark':'light';localStorage.setItem('consica-theme',th);document.documentElement.setAttribute('data-theme',th);this.textContent=th==='light'?'\uD83C\uDF19':'\uD83C\uDF13'});
-document.getElementById('theme-toggle').textContent=th==='light'?'\uD83C\uDF19':'\uD83C\uDF13';
-document.getElementById('speed-slider').addEventListener('input',function(){SP=parseFloat(this.value)});
-document.querySelectorAll('.node-btn').forEach(function(b){b.addEventListener('click',function(){var id=this.getAttribute('data-node');AN=id;document.querySelectorAll('.node-btn').forEach(function(x){x.setAttribute('aria-selected',x.getAttribute('data-node')===id?'true':'false')});var n=D.find(function(x){return x.id===id});if(!n)return;var p=document.getElementById('info-panel');p.innerHTML='<div class="info-title" style="color:var(--accent)">'+n.name+'</div><div class="info-section"><div class="info-section-label">Purpose</div><div class="info-section-text">'+n.purpose+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">How It Works</div><div class="info-section-text">'+n.howItWorks+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Why It Matters</div><div class="info-section-text">'+n.why+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Analogy</div><div class="info-section-text">'+n.analogy+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Fun Fact</div><div class="info-section-text">'+n.funFact+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Takeaway</div><div class="info-section-text">'+n.takeaway+'</div></div><div class="info-divider"></div><div class="info-section"><div class="info-section-label">Mistake</div><div class="info-section-text">'+n.mistake+'</div></div>';p.scrollTop=0})});
-var svg=document.getElementById('diagram-svg');
-function initPts(){if(!svg)return;for(var i=0;i<12;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',(1+Math.random()*2).toString());c.setAttribute('fill','var(--accent)');c.setAttribute('opacity','0.25');svg.appendChild(c);pts.push({x:40+Math.random()*700,y:40+Math.random()*380,vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*2,el:c})}}
-function anim(t){ft+=0.02*SP;if(svg){var ln=svg.querySelectorAll('line,polyline');ln.forEach(function(l,i){var s=l.getAttribute('stroke')||'';if(s.includes('border')||s.includes('--pal'))return;try{l.setAttribute('stroke-opacity',0.2+0.8*((Math.sin(ft+i*0.7)+1)/2))}catch(e){}})}
-pts.forEach(function(p){p.x+=p.vx*SP;p.y+=p.vy*SP;if(p.x>780||p.x<20){p.vx*=-1}if(p.y>440||p.y<20){p.vy*=-1}if(p.el){p.el.setAttribute('cx',p.x);p.el.setAttribute('cy',p.y)}});
-RID=requestAnimationFrame(anim)}
-initPts();RID=requestAnimationFrame(anim);
-var cc=document.getElementById('challenge-container');
-if(cc){var h='';C.forEach(function(c,i){h+='<div class="challenge-question" data-q="'+i+'"><div class="challenge-q-text">'+(i+1)+'. '+c.q+'</div><div class="challenge-options">';c.o.forEach(function(o,j){h+='<label class="challenge-option" data-q="'+i+'" data-a="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span>'+o+'</span></label>'});h+='</div></div>'});cc.innerHTML=h;cc.querySelectorAll('.challenge-option').forEach(function(l){l.addEventListener('click',function(){var qi=this.getAttribute('data-q'),ai=this.getAttribute('data-a');this.closest('.challenge-question').querySelectorAll('.challenge-option').forEach(function(o){o.classList.remove('selected')});this.classList.add('selected');var r=this.querySelector('input[type=radio]');if(r)r.checked=true;res[qi]=parseInt(ai)})})}
-document.getElementById('submit-challenge').addEventListener('click',function(){var total=C.length,correct=0;var con=document.getElementById('challenge-container');C.forEach(function(c,i){var qe=con.querySelector('[data-q="'+i+'"]');qe.querySelectorAll('.challenge-option').forEach(function(o){var a=parseInt(o.getAttribute('data-a'));o.classList.remove('correct','incorrect');if(a===c.a)o.classList.add('correct');else if(res[i]!==undefined&&res[i]===a)o.classList.add('incorrect')})});for(var i=0;i<total;i++){if(res[i]!==undefined&&res[i]===C[i].a)correct++}var ov=document.getElementById('completion-overlay');document.getElementById('completion-score').textContent=correct+'/'+total;var msgs=['Keep learning! Try exploring each node for more details.','Good effort! Review the nodes to strengthen your knowledge.','Great job! A solid understanding of the material.','Perfect score! You mastered this topic!'];document.getElementById('completion-msg').textContent=correct===total?msgs[3]:correct>=total*0.7?msgs[2]:correct>=total*0.5?msgs[1]:msgs[0];ov.removeAttribute('hidden')});
-document.getElementById('completion-close').addEventListener('click',function(){document.getElementById('completion-overlay').hidden=true});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){var ov=document.getElementById('completion-overlay');if(!ov.hidden)ov.hidden=true}});
-}catch(e){document.getElementById('error-msg').textContent=e.message||'Fatal error';document.getElementById('error-boundary').removeAttribute('hidden')}
+(function () {
+  'use strict';
+  var D = {"slug":"diagram-07-robot-design-project","title":"Robot Design Project","desc":"Follow a robot build from the task and chassis through sensors, control logic and testing.","chapterKey":"m10c7","layout":"flow","nodes":[{"id":"task","name":"Task and Requirements","role":"Define what the robot must do","how":"Write the task, environment and success test before choosing parts.","analogy":"Agreeing the job before hiring a helper.","fact":"A clear requirement like open a lid when a hand is near guides design.","mistake":"Too many goals make the build unreliable."},{"id":"body","name":"Chassis and Motors","role":"Build a body that can move or act","how":"Mount motors, wheels or servos firmly so movement is stable.","analogy":"The skeleton and muscles of the robot.","fact":"Different wheel sizes change speed and distance travelled.","mistake":"A loose motor mount wastes motion and drains power."},{"id":"sensors","name":"Sensors","role":"Add inputs that match the task","how":"Choose distance, light, touch or other sensors and position them with a clear view.","analogy":"The eyes and skin of the robot.","fact":"Ultrasonic sensors need a divider for 5 volt echo on ESP32.","mistake":"A sensor blocked by a wire gives false readings."},{"id":"logic","name":"Controller and Logic","role":"Write the decision rules and outputs","how":"The controller reads sensors, checks thresholds and drives actuators through drivers.","analogy":"The brain turning senses into actions.","fact":"A simple state machine keeps behaviour predictable.","mistake":"Driving a motor directly from a pin can damage the board."},{"id":"test","name":"Test and Improve","role":"Run trials and tune the design","how":"Test subsystems separately, then repeated full trials, and adjust one thing at a time.","analogy":"Practising until the robot performs reliably.","fact":"Record failures to find patterns in what breaks.","mistake":"Changing everything at once makes it hard to know what fixed the problem."}],"conns":[["task","body"],["body","sensors"],["sensors","logic"],["logic","test"]],"quiz":[{"q":"Why define the task and success test before building?","opts":["It guides which parts and behaviour the robot needs","It replaces the chassis","It removes the need for sensors","It makes motors faster"],"a":0,"why":"A clear task tells you which sensors, actuators and logic are actually needed."},{"q":"Why mount motors and wheels firmly?","opts":["Loose mounts waste movement and cause unstable driving","To make the robot heavier","To reduce battery voltage","To slow the controller"],"a":0,"why":"A rigid chassis transfers motor motion efficiently into movement."},{"q":"Why should testing start with each subsystem alone?","opts":["Faults are easier to find before parts are combined","It avoids writing code","It charges the battery faster","It makes sensors more accurate"],"a":0,"why":"Testing power, sensors and motors separately isolates problems quickly."},{"q":"What is a good improvement loop during testing?","opts":["Change one thing, test again, record the result","Change every part at once","Ignore failed trials","Add features without testing"],"a":0,"why":"Controlled changes show which adjustment actually improved the robot."}]};
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  var state = {
+    playing: false, speed: 1, t: 0, step: 0, selected: null,
+    explored: {}, answered: 0, correct: 0,
+    zoom: 1, panX: 0, panY: 0,
+    pos: {}, edges: [], words: [], raf: 0, last: 0, stepClock: 0,
+    suppressClick: false
+  };
+  var els = {};
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS(NS, tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { if (attrs[k] !== undefined && attrs[k] !== null) el.setAttribute(k, attrs[k]); });
+    return el;
+  }
+
+  function wrapText(str, max, maxLines) {
+    str = String(str || '').replace(/\s+/g, ' ').trim();
+    if (!str) return [];
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (w.length > max) {
+        if (cur) { lines.push(cur); cur = ''; }
+        while (w.length > max) { lines.push(w.slice(0, max - 1) + '-'); w = w.slice(max - 1); }
+        cur = w;
+        continue;
+      }
+      if (!cur) cur = w;
+      else if ((cur + ' ' + w).length <= max) cur += ' ' + w;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      lines[maxLines - 1] = last.length >= max ? last.slice(0, max - 2) + '…' : last + '…';
+    }
+    return lines;
+  }
+
+  function isChain(nodes, conns) {
+    if (!conns || conns.length !== nodes.length - 1) return false;
+    for (var i = 0; i < conns.length; i++) {
+      if (conns[i][0] !== nodes[i].id || conns[i][1] !== nodes[i + 1].id) return false;
+    }
+    return true;
+  }
+
+  function computePositions() {
+    var nodes = D.nodes, conns = D.conns || [], pos = {}, kind = D.layout || '';
+    if (!kind) {
+      if (isChain(nodes, conns)) kind = nodes.length > 5 ? 'grid' : 'flow';
+      else if (nodes.length > 5) kind = 'grid';
+      else {
+        var out = {};
+        conns.forEach(function (c) { out[c[0]] = (out[c[0]] || 0) + 1; });
+        var maxOut = 0;
+        Object.keys(out).forEach(function (k) { if (out[k] > maxOut) maxOut = out[k]; });
+        kind = maxOut >= Math.max(2, nodes.length - 2) ? 'hub' : 'flow';
+      }
+    }
+    var w = 170, h = 86, n = nodes.length;
+    if (kind === 'hub' && n >= 4) {
+      pos[nodes[0].id] = { x: 500, y: 280, w: 190, h: 94, index: 0 };
+      var rest = nodes.slice(1), rx = 330, ry = 165;
+      rest.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / rest.length;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * rx, y: 280 + Math.sin(ang) * ry, w: w, h: h, index: i + 1 };
+      });
+    } else if (kind === 'cycle' && n >= 3) {
+      nodes.forEach(function (nd, i) {
+        var ang = -Math.PI / 2 + i * 2 * Math.PI / n;
+        pos[nd.id] = { x: 500 + Math.cos(ang) * 330, y: 280 + Math.sin(ang) * 160, w: w, h: h, index: i };
+      });
+    } else if ((kind === 'grid' || n > 5) && n >= 4) {
+      var cols = n <= 4 ? 2 : Math.ceil(n / 2);
+      var row1 = nodes.slice(0, cols), row2 = nodes.slice(cols);
+      function rowXs(count, snakeRightToLeft) {
+        var xs = [], margin = 150, span = 700;
+        if (count === 1) return [500];
+        for (var j = 0; j < count; j++) xs.push(margin + j * span / (count - 1));
+        if (snakeRightToLeft) xs.reverse();
+        return xs;
+      }
+      var xs1 = rowXs(row1.length, false), xs2 = rowXs(row2.length, true);
+      row1.forEach(function (nd, i) { pos[nd.id] = { x: xs1[i], y: 170, w: w, h: h, index: i }; });
+      row2.forEach(function (nd, i) { pos[nd.id] = { x: xs2[i], y: 390, w: w, h: h, index: cols + i }; });
+    } else {
+      var spacing = n <= 4 ? 245 : 198;
+      nodes.forEach(function (nd, i) {
+        pos[nd.id] = { x: 500 + (i - (n - 1) / 2) * spacing, y: 280, w: w, h: h, index: i };
+      });
+    }
+    return pos;
+  }
+
+  function boundaryPoint(from, to) {
+    var dx = to.x - from.x, dy = to.y - from.y;
+    var hw = from.w / 2 + 4, hh = from.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / hw, Math.abs(dy) / hh, 0.0001);
+    return { x: from.x + dx * scale, y: from.y + dy * scale };
+  }
+
+  function edgePath(a, b) {
+    var s = boundaryPoint(a, b), e = boundaryPoint(b, a);
+    var dx = e.x - s.x, dy = e.y - s.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var mx = (s.x + e.x) / 2, my = (s.y + e.y) / 2;
+    var bend = Math.min(46, len * 0.16);
+    var cx = mx - dy / len * bend, cy = my + dx / len * bend;
+    return 'M' + s.x.toFixed(1) + ',' + s.y.toFixed(1) + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + e.x.toFixed(1) + ',' + e.y.toFixed(1);
+  }
+
+  function buildDiagram() {
+    var vp = els.viewport;
+    while (vp.firstChild) vp.removeChild(vp.firstChild);
+    state.pos = computePositions();
+    state.edges = [];
+    var conns = D.conns && D.conns.length ? D.conns : D.nodes.slice(1).map(function (n, i) { return [D.nodes[i].id, n.id]; });
+    conns.forEach(function (pair) {
+      var a = state.pos[pair[0]], b = state.pos[pair[1]];
+      if (!a || !b) return;
+      var path = svgEl('path', { d: edgePath(a, b), class: 'ed-edge', 'marker-end': 'url(#ed-arrow)' });
+      vp.appendChild(path);
+      var dot = svgEl('circle', { r: 4.5, class: 'ed-dot', cx: 0, cy: 0 });
+      vp.appendChild(dot);
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      state.edges.push({ from: pair[0], to: pair[1], path: path, dot: dot, len: len });
+    });
+    D.nodes.forEach(function (nd, i) {
+      var p = state.pos[nd.id];
+      if (!p) return;
+      var g = svgEl('g', { class: 'ed-node', 'data-id': nd.id, tabindex: '0', role: 'button', 'aria-label': nd.name + ': ' + nd.role });
+      g.appendChild(svgEl('rect', { x: p.x - p.w / 2, y: p.y - p.h / 2, width: p.w, height: p.h, rx: 16 }));
+      var bx = p.x - p.w / 2 + 23;
+      g.appendChild(svgEl('circle', { cx: bx, cy: p.y, r: 12, class: 'ed-badge-bg' }));
+      var num = svgEl('text', { x: bx, y: p.y + 4, 'text-anchor': 'middle', 'font-size': '11', class: 'ed-badge-num' });
+      num.textContent = String(i + 1);
+      g.appendChild(num);
+      var tx = p.x - p.w / 2 + 42;
+      var nameLines = wrapText(nd.name, 15, 2);
+      var roleLines = wrapText(nd.role, 22, 2);
+      var lhName = 17, lhRole = 13.5;
+      var total = nameLines.length * lhName + (roleLines.length ? 4 + roleLines.length * lhRole : 0);
+      var startY = p.y - total / 2 + 12.5;
+      var nameEl = svgEl('text', { x: tx, 'text-anchor': 'start', class: 'ed-name', 'font-size': '14' });
+      nameLines.forEach(function (line, li) {
+        var ts = svgEl('tspan', { x: tx, y: startY + li * lhName });
+        ts.textContent = line;
+        nameEl.appendChild(ts);
+      });
+      g.appendChild(nameEl);
+      roleLines.forEach(function (line, li) {
+        var rt = svgEl('text', { x: tx, y: startY + nameLines.length * lhName + 2 + li * lhRole, 'text-anchor': 'start', class: 'ed-role', 'font-size': '10.5' });
+        rt.textContent = line;
+        g.appendChild(rt);
+      });
+      g.addEventListener('click', function () {
+        if (state.suppressClick) { state.suppressClick = false; return; }
+        selectNode(nd.id, false);
+      });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectNode(nd.id, false); }
+      });
+      vp.appendChild(g);
+    });
+    applyView();
+  }
+
+  function applyView() {
+    var cx = 500, cy = 280;
+    els.viewport.setAttribute('transform', 'translate(' + (cx + state.panX).toFixed(1) + ' ' + (cy + state.panY).toFixed(1) + ') scale(' + state.zoom.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')');
+    els.zoomVal.textContent = Math.round(state.zoom * 100) + '%';
+  }
+
+  function zoomAt(factor, mx, my) {
+    var nz = Math.max(0.6, Math.min(2.6, state.zoom * factor));
+    if (Math.abs(nz - state.zoom) < 0.001) return;
+    var cx = 500, cy = 280, ratio = nz / state.zoom;
+    state.panX = (mx - cx) - (mx - cx - state.panX) * ratio;
+    state.panY = (my - cy) - (my - cy - state.panY) * ratio;
+    state.zoom = nz;
+    applyView();
+  }
+
+  function setupZoomPan() {
+    els.zoomIn.addEventListener('click', function () { zoomAt(1.22, 500, 280); });
+    els.zoomOut.addEventListener('click', function () { zoomAt(0.82, 500, 280); });
+    els.zoomReset.addEventListener('click', function () { state.zoom = 1; state.panX = 0; state.panY = 0; applyView(); });
+    els.svg.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var rect = els.svg.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) / rect.width * 1000;
+      var my = (e.clientY - rect.top) / rect.height * 560;
+      zoomAt(e.deltaY < 0 ? 1.12 : 0.89, mx, my);
+    }, { passive: false });
+    var drag = null;
+    els.svg.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('.ed-node')) return;
+      drag = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+      els.svg.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var rect = els.svg.getBoundingClientRect();
+      state.panX = drag.panX + (e.clientX - drag.x) * (1000 / rect.width);
+      state.panY = drag.panY + (e.clientY - drag.y) * (560 / rect.height);
+      applyView();
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      els.svg.classList.remove('is-dragging');
+    });
+  }
+
+  function renderInfo(nd) {
+    var box = els.info;
+    box.innerHTML = '';
+    var h = document.createElement('h2');
+    h.textContent = nd.name;
+    box.appendChild(h);
+    if (nd.role) {
+      var role = document.createElement('p');
+      role.className = 'ed-role';
+      role.textContent = nd.role;
+      box.appendChild(role);
+    }
+    var rows = [
+      ['How it works', nd.how],
+      ['Analogy', nd.analogy],
+      ['Did you know', nd.fact],
+      ['Common mistake', nd.mistake]
+    ].filter(function (r) { return r[1] && String(r[1]).trim(); });
+    if (!rows.length) return;
+    var dl = document.createElement('dl');
+    rows.forEach(function (r) {
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt');
+      dt.textContent = r[0];
+      var dd = document.createElement('dd');
+      dd.textContent = r[1];
+      wrap.appendChild(dt);
+      wrap.appendChild(dd);
+      dl.appendChild(wrap);
+    });
+    box.appendChild(dl);
+  }
+
+  function updateExplore() {
+    var n = D.nodes.length;
+    var ex = Object.keys(state.explored).filter(function (k) { return state.explored[k]; }).length;
+    els.exploreCount.textContent = 'Explored ' + ex + ' of ' + n + ' parts';
+    els.exploreMeter.style.width = Math.round(ex / n * 100) + '%';
+  }
+
+  function selectNode(id, fromStep) {
+    var idx = -1;
+    D.nodes.forEach(function (n, i) { if (n.id === id) idx = i; });
+    if (idx < 0) return;
+    state.selected = id;
+    state.step = idx;
+    state.explored[id] = true;
+    state.stepClock = 0;
+    $$('.ed-node', els.viewport).forEach(function (g) {
+      g.classList.toggle('is-active', g.getAttribute('data-id') === id);
+    });
+    state.edges.forEach(function (edge) {
+      edge.path.classList.toggle('is-hot', edge.from === id || edge.to === id);
+    });
+    renderInfo(D.nodes[idx]);
+    updateExplore();
+    if (!fromStep) updateStepUI();
+  }
+
+  function updateStepUI() {
+    var n = D.nodes.length, nd = D.nodes[state.step];
+    els.stepCount.textContent = (state.step + 1) + ' / ' + n;
+    els.prev.disabled = state.step === 0;
+    els.next.disabled = state.step === n - 1;
+    $$('button', els.steps).forEach(function (b, i) { b.classList.toggle('is-active', i === state.step); });
+    els.caption.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = (state.step + 1) + '. ' + nd.name;
+    els.caption.appendChild(strong);
+    els.caption.appendChild(document.createTextNode(' — ' + nd.role));
+  }
+
+  function setStep(i) {
+    if (state.playing) pause();
+    var n = D.nodes.length;
+    var next = Math.max(0, Math.min(n - 1, i));
+    selectNode(D.nodes[next].id, true);
+    updateStepUI();
+  }
+
+  function hideDots() {
+    state.edges.forEach(function (edge) { edge.dot.style.opacity = '0'; });
+  }
+
+  function pause() {
+    state.playing = false;
+    els.play.textContent = 'Play';
+    els.play.setAttribute('aria-pressed', 'false');
+    hideDots();
+    updateStepUI();
+  }
+
+  function frame(ts) {
+    if (!state.playing) return;
+    if (!state.last) state.last = ts;
+    var dt = Math.min((ts - state.last) / 1000, 0.08);
+    state.last = ts;
+    state.t += dt * state.speed;
+    state.stepClock += dt * state.speed;
+    if (state.stepClock > 2.4) {
+      state.stepClock = 0;
+      var next = (state.step + 1) % D.nodes.length;
+      selectNode(D.nodes[next].id, true);
+      updateStepUI();
+    }
+    state.edges.forEach(function (edge, i) {
+      if (!edge.len) return;
+      var p = (state.t * 0.33 + i * 0.17) % 1;
+      var pt = edge.path.getPointAtLength(p * edge.len);
+      edge.dot.setAttribute('cx', pt.x.toFixed(1));
+      edge.dot.setAttribute('cy', pt.y.toFixed(1));
+      edge.dot.style.opacity = '1';
+    });
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function togglePlay() {
+    if (state.playing) { pause(); return; }
+    state.playing = true;
+    state.last = 0;
+    state.stepClock = 0;
+    els.play.textContent = 'Pause';
+    els.play.setAttribute('aria-pressed', 'true');
+    updateStepUI();
+    state.raf = requestAnimationFrame(frame);
+  }
+
+  function setupTour() {
+    els.steps.innerHTML = '';
+    D.nodes.forEach(function (nd, i) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = nd.name;
+      b.addEventListener('click', function () { setStep(i); });
+      li.appendChild(b);
+      els.steps.appendChild(li);
+    });
+    els.play.addEventListener('click', togglePlay);
+    els.prev.addEventListener('click', function () { setStep(state.step - 1); });
+    els.next.addEventListener('click', function () { setStep(state.step + 1); });
+    els.speed.addEventListener('input', function () {
+      state.speed = parseFloat(this.value) || 1;
+      els.speedVal.textContent = (state.speed === Math.floor(state.speed) ? state.speed.toFixed(0) : state.speed.toFixed(2).replace(/0$/, '')) + '×';
+    });
+    updateStepUI();
+  }
+
+  function markChapter() {
+    if (!D.chapterKey) return false;
+    try {
+      var prog = JSON.parse(localStorage.getItem('consica-progress') || '{}') || {};
+      if (!prog[D.chapterKey]) {
+        prog[D.chapterKey] = 1;
+        localStorage.setItem('consica-progress', JSON.stringify(prog));
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function updateQuizUI() {
+    var total = D.quiz.length;
+    els.quizScore.textContent = state.correct + ' of ' + total + ' correct';
+    els.quizMeter.style.width = Math.round(state.answered / total * 100) + '%';
+    if (state.answered >= total) showQuizResult();
+  }
+
+  function showQuizResult() {
+    var total = D.quiz.length, allRight = state.correct === total;
+    var saved = markChapter();
+    els.result.innerHTML = '';
+    var h = document.createElement('h3');
+    h.textContent = allRight ? 'Challenge complete: ' + total + ' of ' + total : 'You scored ' + state.correct + ' of ' + total;
+    var p = document.createElement('p');
+    p.textContent = allRight
+      ? 'You explored the diagram and answered every question correctly.' + (saved ? ' This chapter is marked complete.' : '')
+      : 'Review the tour above, then try again to improve your score.' + (saved ? ' This chapter is marked complete.' : '');
+    var acts = document.createElement('div');
+    acts.className = 'acts';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'ed-btn ghost';
+    retry.textContent = 'Try again';
+    retry.addEventListener('click', resetQuiz);
+    acts.appendChild(retry);
+    els.result.appendChild(h);
+    els.result.appendChild(p);
+    els.result.appendChild(acts);
+    els.result.hidden = false;
+  }
+
+  function resetQuiz() {
+    state.answered = 0;
+    state.correct = 0;
+    els.result.hidden = true;
+    $$('.ed-q', els.quiz).forEach(function (qEl) {
+      qEl.classList.remove('is-locked');
+      $$('label', qEl).forEach(function (l) {
+        l.classList.remove('is-right', 'is-wrong');
+        var input = $('input', l);
+        if (input) input.disabled = false;
+      });
+      var why = $('.why', qEl);
+      if (why) { why.hidden = true; why.textContent = ''; }
+    });
+    updateQuizUI();
+  }
+
+  function setupQuiz() {
+    if (!D.quiz || !D.quiz.length) { els.quizWrap.hidden = true; return; }
+    els.quiz.innerHTML = '';
+    D.quiz.forEach(function (q, qi) {
+      var qEl = document.createElement('div');
+      qEl.className = 'ed-q';
+      var p = document.createElement('p');
+      p.className = 'q-text';
+      p.id = 'ed-q-' + qi;
+      p.textContent = (qi + 1) + '. ' + q.q;
+      qEl.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'q-opts';
+      opts.setAttribute('role', 'radiogroup');
+      opts.setAttribute('aria-labelledby', p.id);
+      var labels = [];
+      q.opts.forEach(function (opt, oi) {
+        var label = document.createElement('label');
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'ed-q-' + qi;
+        input.value = String(oi);
+        var span = document.createElement('span');
+        span.textContent = opt;
+        label.appendChild(input);
+        label.appendChild(span);
+        input.addEventListener('change', function () {
+          if (qEl.classList.contains('is-locked')) return;
+          qEl.classList.add('is-locked');
+          labels.forEach(function (l, li) {
+            var inp = $('input', l);
+            if (inp) inp.disabled = true;
+            if (li === q.a) l.classList.add('is-right');
+            if (li === oi && oi !== q.a) l.classList.add('is-wrong');
+          });
+          var why = $('.why', qEl);
+          why.hidden = false;
+          why.textContent = (oi === q.a ? 'Correct. ' : 'Not quite. The answer is “' + q.opts[q.a] + '”. ') + (q.why || '');
+          state.answered += 1;
+          if (oi === q.a) state.correct += 1;
+          updateQuizUI();
+        });
+        labels.push(label);
+        opts.appendChild(label);
+      });
+      qEl.appendChild(opts);
+      var why = document.createElement('p');
+      why.className = 'why';
+      why.hidden = true;
+      qEl.appendChild(why);
+      els.quiz.appendChild(qEl);
+    });
+    updateQuizUI();
+  }
+
+  function loadTheme() {
+    var t = null;
+    try { t = localStorage.getItem('consica-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      try { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } catch (e) { t = 'light'; }
+    }
+    return t;
+  }
+
+  function applyTheme(t, save) {
+    document.documentElement.setAttribute('data-theme', t);
+    els.theme.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    els.theme.setAttribute('title', t === 'dark' ? 'Light theme' : 'Dark theme');
+    if (save) { try { localStorage.setItem('consica-theme', t); } catch (e) {} }
+  }
+
+  function setup() {
+    els = {
+      svg: $('#diagram'), viewport: $('#viewport'), theme: $('#theme-toggle'),
+      play: $('#play'), prev: $('#prev'), next: $('#next'), stepCount: $('#step-count'),
+      speed: $('#speed'), speedVal: $('#speed-val'), zoomIn: $('#zoom-in'), zoomOut: $('#zoom-out'),
+      zoomReset: $('#zoom-reset'), zoomVal: $('#zoom-val'), caption: $('#caption'),
+      info: $('#info'), steps: $('#steps'), exploreCount: $('#explore-count'), exploreMeter: $('#explore-meter'),
+      quizWrap: $('#quiz-section'), quiz: $('#quiz'), quizScore: $('#quiz-score'), quizMeter: $('#quiz-meter'),
+      result: $('#quiz-result'), splash: $('#splash'), error: $('#error'), errorText: $('#error-text')
+    };
+    applyTheme(loadTheme(), false);
+    els.theme.addEventListener('click', function () {
+      var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+    });
+    setupZoomPan();
+    buildDiagram();
+    setupTour();
+    setupQuiz();
+    selectNode(D.nodes[0].id, false);
+    updateStepUI();
+    els.splash.hidden = true;
+    if (reduceMotion) els.speed.value = '1';
+  }
+
+  function showError(e) {
+    if (els.splash) els.splash.hidden = true;
+    if (els.error) {
+      els.error.hidden = false;
+      els.errorText.textContent = 'The diagram could not start. Reload the page to try again.';
+    }
+    try { console.error('Diagram error:', e); } catch (err) {}
+  }
+
+  function init() {
+    try { setup(); } catch (e) { showError(e); }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
