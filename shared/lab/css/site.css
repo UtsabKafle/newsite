@@ -321,12 +321,22 @@ html:not(.js) :is(.find-open,.theme-toggle,.seg) { display:none; }
 
 /* ---- People, each in their own shape. The shape behind turns under the pointer. */
 .pp-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2.5rem clamp(1rem,2.4vw,2.5rem); }
-.pp-pic { position:relative; width:min(100%,19rem); aspect-ratio:1; margin-bottom:1.125rem; }
+.depts { display:flex; flex-direction:row; align-items:flex-start; gap:clamp(1.5rem,2.5vw,2.5rem); }
+.dept { flex:var(--cols,1) 1 0; min-width:0; }
+.dept-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin-bottom:.8rem; }
+.dept-head .h3 { margin:0; font-size:1.05rem; }
+.dept-n { font-size:var(--t-small); color:var(--ink3); white-space:nowrap; }
+.dept .pp-row { grid-template-columns:repeat(var(--cols,1),minmax(0,1fr)); gap:1rem; }
+.pp-pic { position:relative; width:min(100%,12rem); aspect-ratio:1; margin-bottom:.7rem; }
 .pp-pic img { position:absolute; inset:5%; width:90%; height:90%; object-fit:cover; object-position:var(--at,50% 22%); }
 .pp-back { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:var(--tide); transition:rotate .9s var(--out); }
 .pp:hover .pp-back { rotate:45deg; }
 .pp p { margin-top:.125rem; font-size:var(--t-small); color:var(--ink2); }
-@media (max-width:900px) { .pp-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1rem; } }
+.pp .h3 { font-size:1.02rem; line-height:1.25; }
+.pp .pp-title { color:var(--ink); font-weight:500; font-size:.86rem; }
+.pp .pp-role { margin-top:.2rem; max-width:16rem; font-size:.8rem; line-height:1.4; }
+@media (max-width:900px) { .pp-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1rem; } .dept .pp-row { grid-template-columns:repeat(var(--cols,1),minmax(0,1fr)); gap:.9rem; } .pp-pic { width:min(100%,10rem); } }
+@media (max-width:640px) { .depts { flex-direction:column; gap:2rem; } .dept { flex:none; width:100%; } .dept .pp-row { grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:1.5rem .9rem; } .pp-pic { width:min(100%,11rem); } }
 
 /* ---- What it is built on: logos drifting past, still for those who ask for no motion */
 .stack { overflow:hidden; padding-block:.25rem; }
@@ -356,6 +366,14 @@ html:not(.js) :is(.find-open,.theme-toggle,.seg) { display:none; }
 .field :is(input,textarea):hover { background:var(--s2); }
 .field :is(input,textarea):focus { border-color:var(--ink); outline:1px solid var(--ink); outline-offset:0; }
 .form .button { justify-self:start; }
+.form-head { padding-bottom:0; }
+.form-foot { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; }
+.form-foot .button { justify-self:auto; }
+.form-foot .note { margin:0; }
+.note[data-state="error"] { color:var(--accent); }
+.field.is-invalid :is(input,textarea) { border-color:var(--accent); }
+.field-err { font-size:.8125rem; font-weight:400; color:var(--accent); line-height:1.35; }
+.field-err:empty { display:none; }
 .note { font-size:var(--t-small); color:var(--ink2); }
 .note:empty { display:none; }
 @media (max-width:900px) { .ct { grid-template-columns:minmax(0,1fr); } }

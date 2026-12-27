@@ -45,23 +45,40 @@ export function balls(list) {
 
 const shapes = JSON.parse(fs.readFileSync(new URL('./svg/shapes.json', import.meta.url), 'utf8'));
 const looks = [['m3-sunny', 'blue', '50% 0'], ['m3-clover8', 'pink', '50% 22%'], ['m3-squircle', 'green', '50% 40%'], ['m3-cookie6', 'amber', '50% 22%']];
-export const people = () => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${looks.map(([s]) => `<clipPath id="${s}" clipPathUnits="objectBoundingBox"><path d="${shapes[s]}"/></clipPath>`).join('')}</defs></svg>
-<ul class="pp-row">${TEAM.map(([n, r, img], i) => `<li class="pp tone-${looks[i][1]}"><div class="pp-pic"><svg class="pp-back" viewBox="0 0 1 1" aria-hidden="true"><path d="${shapes[looks[i][0]]}"/></svg><img src="assets/images/team/${img}.jpg" alt="${n}" width="560" height="560" loading="lazy" decoding="async" style="clip-path:url(#${looks[i][0]});--at:${looks[i][2]}"></div><h3 class="h3">${n}</h3><p>${r}</p></li>`).join('')}</ul>`;
+export const people = () => {
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${looks.map(([s]) => `<clipPath id="${s}" clipPathUnits="objectBoundingBox"><path d="${shapes[s]}"/></clipPath>`).join('')}</defs></svg>`;
+  const groups = [];
+  TEAM.forEach(([n, r, img, dept = 'Team', role = ''], i) => {
+    let g = groups.find((x) => x.name === dept);
+    if (!g) { g = { name: dept, members: [] }; groups.push(g); }
+    g.members.push({ n, r, img, role, look: looks[i % looks.length] });
+  });
+  const card = ({ n, r, img, role, look }) => `<li class="pp tone-${look[1]}"><div class="pp-pic"><svg class="pp-back" viewBox="0 0 1 1" aria-hidden="true"><path d="${shapes[look[0]]}"/></svg><img src="assets/images/team/${img}.jpg" alt="${n}" width="560" height="560" loading="lazy" decoding="async" style="clip-path:url(#${look[0]});--at:${look[2]}"></div><h3 class="h3">${n}</h3><p class="pp-title">${r}</p>${role ? `<p class="pp-role">${role}</p>` : ''}</li>`;
+  return `${defs}<div class="depts">${groups.map((g) => `<section class="dept" aria-label="${g.name}" style="--cols:${g.members.length}"><div class="dept-head"><h3 class="h3">${g.name}</h3><span class="dept-n">${g.members.length} ${g.members.length === 1 ? 'person' : 'people'}</span></div><ul class="pp-row">${g.members.map(card).join('')}</ul></section>`).join('')}</div>`;
+};
 
 const LOGO = { 'Node.js': 'nodejs' };
 const logo = (n) => { const f = LOGO[n] || n.toLowerCase(), one = (x, c) => `<img class="lg-i ${c}" src="assets/logos/${x}.svg" alt="" width="26" height="26" loading="lazy">`; return `<li>${one(f, 'l')}${one(f + '-dark', 'd')}${n}</li>`; };
 export const stackRun = () => `<div class="stack"><div class="stack-run"><ul aria-label="What we build with">${STACK.map(logo).join('')}</ul><ul aria-hidden="true">${STACK.map(logo).join('')}</ul></div></div>`;
 export const stackGrid = () => `<ul class="tags logos">${STACK.map(logo).join('')}</ul>`;
 
-export const contact = () => `<div class="ct-list">
+export const contact = () => {
+  const wa = SITE.whatsapp.replace(/^0+/, '');
+  const waDisplay = '+977 ' + wa.replace(/^(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3');
+  return `<div class="ct-list">
     <div><span>Location</span><b>${SITE.location}</b></div>
-    <a href="https://wa.me/977${SITE.whatsapp.replace(/^0+/, '')}"><span>WhatsApp</span><b>${SITE.whatsapp}</b></a>
+    <a href="https://wa.me/977${wa}" rel="noopener"><span>WhatsApp</span><b>${waDisplay}</b></a>
     <a href="mailto:${SITE.email}"><span>Email</span><b>${SITE.email}</b></a>
   </div>`;
+};
 export const form = () => `<form class="form two" id="contact-form" novalidate aria-label="Send a message">
-    <label class="field half">Name<input id="name" name="name" type="text" autocomplete="name" required></label>
-    <label class="field half">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
-    <label class="field">Message<textarea id="message" name="message" rows="4" required></textarea></label>
-    <button class="button" type="submit">Send message ${icon('arrow', 'arr')}</button>
-    <p class="note" id="form-note" role="status" aria-live="polite"></p>
+    <div class="head form-head"><h2 class="h2">Send a message</h2></div>
+    <label class="field half" for="name">Name<input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err"><span class="field-err" id="name-err" role="alert"></span></label>
+    <label class="field half" for="email">Email<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><span class="field-err" id="email-err" role="alert"></span></label>
+    <label class="field" for="subject">Subject<input id="subject" name="subject" type="text" autocomplete="off"></label>
+    <label class="field" for="message">Message<textarea id="message" name="message" rows="5" required aria-describedby="message-err"></textarea><span class="field-err" id="message-err" role="alert"></span></label>
+    <div class="form-foot">
+      <button class="button" type="submit">Send message ${icon('arrow', 'arr')}</button>
+      <p class="note" id="form-note" role="status" aria-live="polite"></p>
+    </div>
   </form>`;

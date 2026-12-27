@@ -100,14 +100,45 @@
     if (!find.hidden) closeFind(true); else if (menu.open) { menu.open = false; $('summary', menu).focus(); }
   });
 
-  // ---- Contact form: opens the visitor's own mail app with the message filled in.
+  // ---- Contact form: validates fields and opens the visitor's own mail app with the message filled in.
   const form = $('#contact-form');
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault(); const note = $('#form-note'), v = (n) => form.elements[n].value.trim(), name = v('name'), email = v('email'), message = v('message');
-    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) { note.textContent = 'Fill in every field with a valid email.'; form.elements[!name ? 'name' : !message && /^\S+@\S+\.\S+$/.test(email) ? 'message' : 'email'].focus(); return; }
-    location.href = `mailto:info@consicalabs.com?subject=${encodeURIComponent(`Message from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
-    note.textContent = 'Opening your mail app.'; form.reset();
-  });
+  if (form) {
+    const note = $('#form-note');
+    const fieldError = (name, msg) => {
+      const input = form.elements[name], err = $('#' + name + '-err');
+      input?.closest('.field')?.classList.toggle('is-invalid', !!msg);
+      input?.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg || '';
+    };
+    ['name', 'email', 'message'].forEach((name) => {
+      form.elements[name]?.addEventListener('input', () => {
+        fieldError(name, '');
+        if (note) { note.textContent = ''; note.removeAttribute('data-state'); }
+      });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (n) => (form.elements[n]?.value || '').trim();
+      const name = v('name'), email = v('email'), subject = v('subject'), message = v('message');
+      const invalid = [];
+      fieldError('name', ''); fieldError('email', ''); fieldError('message', '');
+      if (!name) { fieldError('name', 'Enter your name.'); invalid.push('name'); }
+      if (!email) { fieldError('email', 'Enter your email address.'); invalid.push('email'); }
+      else if (!/^\S+@\S+\.\S+$/.test(email)) { fieldError('email', 'Enter a valid email address.'); invalid.push('email'); }
+      if (!message) { fieldError('message', 'Write a message.'); invalid.push('message'); }
+      if (invalid.length) {
+        if (note) { note.dataset.state = 'error'; note.textContent = 'Please fix the highlighted fields.'; }
+        form.elements[invalid[0]].focus();
+        return;
+      }
+      const mailSubject = subject || `Message from ${name}`;
+      location.href = `mailto:info@consicalabs.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(`${message}\n\n${name}\n${email}`)}`;
+      if (note) {
+        note.removeAttribute('data-state');
+        note.textContent = 'Opening your mail app. If nothing happens, email info@consicalabs.com directly.';
+      }
+    });
+  }
 
   // ---- Pictures on cards and lines hold still until you point at them.
   const wake = (el) => { const c = $('canvas[data-rest]', el); if (!c) return; const on = (v) => c.toggleAttribute('data-rest', !v); el.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') on(true); }); el.addEventListener('pointerleave', () => on(false)); el.addEventListener('focusin', () => on(true)); el.addEventListener('focusout', () => on(false)); };

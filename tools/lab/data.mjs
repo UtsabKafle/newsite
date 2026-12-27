@@ -120,11 +120,12 @@ export const RESEARCH = [
 
 export const STACK = ['TypeScript', 'Python', 'Node.js', 'PostgreSQL', 'TensorFlow', 'OpenAI', 'AWS', 'Docker', 'Tailwind', 'Flutter', 'Dart', 'GraphQL', 'Kubernetes'];
 
+// [name, designation, photo, department, role]
 export const TEAM = [
-  ['Bikram Adhikari', 'Co-Founder and CEO', 'bikram-close'],
-  ['Utsab Kafle', 'Co-Founder and CTO', 'utsab'],
-  ['Nikit Hamal', 'COO', 'nikit'],
-  ['Sujan Kafle', 'Lead Accountant, Finance', 'sujan'],
+  ['Bikram Adhikari', 'Co-Founder and CEO', 'bikram-close', 'Leadership', 'Leads company strategy, partnerships and overall direction.'],
+  ['Utsab Kafle', 'Co-Founder and CTO', 'utsab', 'Leadership', 'Leads engineering, product architecture and technology.'],
+  ['Nikit Hamal', 'COO', 'nikit', 'Leadership', 'Oversees operations, delivery and team coordination.'],
+  ['Sujan Kafle', 'Lead Accountant', 'sujan', 'Finance', 'Handles accounting, billing and financial records.'],
 ];
 
 export const ACADEMY = {

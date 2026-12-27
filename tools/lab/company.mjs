@@ -28,14 +28,27 @@ export const servicesPage = () => page('services.html', 'Services | Consica Labs
 
 export const aboutPage = () => page('about.html', 'About | Consica Labs', 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', [
   intro({ title: 'Software should not be a set of isolated islands.', text: 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.', art: 'village', acts: talk }).replace('class="plate"', 'class="plate low"'),
-  sec(headed('Team') + people(), { id: 'team' }),
+  sec(headed('Company') + cols([
+    ['Based in Nepal', 'Consica Labs is a software, education technology and AI company based in Shivasatakshi, Nepal.'],
+    ['Education technology', 'NEBians gives students free notes, past papers and a forum, while Consica Academy teaches coding, robotics and AI through Explorer Pack for Class 5 to 7 and Builder Pack for Class 8 to 10.'],
+    ['Software systems and services', 'We build LMS platforms, school systems, SaaS tools and enterprise software, and take on web, mobile, learning platform and AI projects.'],
+    ['AI Lab', 'Our lab builds small Nepali speech, reading and writing models: Sakhiya TTS, Shrota ASR, Glyph OCR and Transliteration LM.'],
+  ]), { id: 'company' }),
   sec(headed('What we do') + cards([
     { name: 'NEBians', sum: 'Free study material and a forum for students in Nepal.', href: 'products/nebians.html', art: 'nebians', tone: 'blue' },
     { name: 'Consica Academy', sum: 'Coding, robotics and AI for school students.', href: 'products/academy.html', art: 'academy', tone: 'amber' },
     { name: 'Systems', sum: 'Learning, school, subscription and business software.', href: 'products/index.html', art: 'school', tone: 'red' },
     { name: 'Services', sum: 'Web, mobile and AI work for clients.', href: 'services.html', art: 'toolkit', tone: 'green' },
   ], { half: true })),
+  sec(headed('How we work') + cols([
+    ['One team from plan to support', 'We design, build and look after software for schools, businesses and startups, and the same team stays with a project after it goes live.'],
+    ['Built for Nepali users', 'Our courses, tools and AI models are made for students, schools and organizations in Nepal, with Nepali language support across the AI Lab.'],
+    ['Runs where you are', 'Academy tools open in the browser with no installs, and the AI Lab web demos keep voice, text and pictures on your device.'],
+  ]), { id: 'how-we-work' }),
+  sec(headed('Our stack') + stackGrid(), { id: 'stack' }),
   sec(headed('AI Lab', link('lab.html', 'More from the lab')) + models()),
+  sec(headed('Team') + people(), { id: 'team' }),
+  closing('Talk to us', button('contact.html', 'Contact') + button('services.html', 'Services', true)),
 ]);
 
 export const labPage = () => page('lab.html', 'AI Lab | Consica Labs', 'Small Nepali speech, reading and writing models from the Consica Labs AI Lab, and the research behind them.', [
@@ -55,8 +68,8 @@ export const labPage = () => page('lab.html', 'AI Lab | Consica Labs', 'Small Ne
 export const moved = [['team.html', 'about.html#team', 'Team'], ['careers.html', 'contact.html', 'Contact']];
 
 export const contactPage = () => page('contact.html', 'Contact | Consica Labs', 'Contact Consica Labs by email, WhatsApp or the form.', [
-  intro({ title: 'Contact', art: 'postbox' }),
-  sec(`<div class="ct">${contact()}${form()}</div>`),
+  intro({ title: 'Contact', text: 'Reach Consica Labs in Shivasatakshi by WhatsApp, email or the form below.', art: 'postbox' }),
+  sec(`<div class="ct"><div><div class="head"><h2 class="h2">Contact details</h2></div>${contact()}</div>${form()}</div>`),
 ]);
 
 export function privacyPage() {
